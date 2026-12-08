@@ -1,14 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0b1533"/></linearGradient></defs>
-<rect width="320" height="180" fill="url(#g)"/>
-<circle cx="30" cy="20" r="50" fill="#fff" opacity=".08"/><circle cx="300" cy="170" r="55" fill="#fff" opacity=".08"/>
-<path d="M70 70 Q70 52 92 52 H168 Q190 52 190 70 L204 124 Q208 142 190 142 Q178 142 170 126 L162 112 H98 L90 126 Q82 142 70 142 Q52 142 56 124 Z" fill="#fff"/>
-<circle cx="100" cy="82" r="11" fill="#1e3a8a"/><rect x="96" y="72" width="8" height="20" rx="2" fill="#fff"/><rect x="90" y="78" width="20" height="8" rx="2" fill="#fff"/>
-<g stroke="#1e3a8a" stroke-width="3.5" fill="none"><circle cx="160" cy="72" r="5"/><rect x="146" y="82" width="9" height="9"/><path d="M171 82 l8 8 m0 -8 l-8 8"/><path d="M160 92 l5 8 h-10 z"/></g>
-<rect x="222" y="40" width="74" height="30" rx="8" fill="#f97316"/>
-<text x="259" y="61" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="17" font-weight="800" fill="#0b1533" text-anchor="middle">PS5</text>
-<rect x="222" y="82" width="74" height="30" rx="8" fill="#ef4444"/>
-<text x="259" y="103" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="17" font-weight="800" fill="#fff" text-anchor="middle">-50%</text>
-<circle cx="258" cy="140" r="18" fill="#facc15" stroke="#ca8a04" stroke-width="3"/>
-<text x="258" y="147" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="800" fill="#a16207" text-anchor="middle">€</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#020617"/></linearGradient>
+<radialGradient id="luz" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#60a5fa" stop-opacity=".75"/><stop offset=".55" stop-color="#60a5fa" stop-opacity=".22"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/></radialGradient>
+<radialGradient id="vin" cx="0.5" cy="0.45" r="0.75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+<linearGradient id="brillo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="brilloR" cx=".35" cy=".25" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".7" stop-color="#cbd5e1" stop-opacity=".0"/><stop offset="1" stop-color="#94a3b8" stop-opacity=".45"/></radialGradient>
+<linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#facc15"/><stop offset="1" stop-color="#ca8a04"/></linearGradient>
+<linearGradient id="naranja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset=".45" stop-color="#f97316"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+<linearGradient id="verde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+<linearGradient id="rojo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+<linearGradient id="blanco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe3ef"/></linearGradient>
+<pattern id="puntos" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" opacity=".09"/></pattern>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".38"/></filter>
+<filter id="tsh" x="-10%" y="-30%" width="120%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<rect width="640" height="360" fill="url(#puntos)"/>
+<polygon points="300,0 420,0 250,360 130,360" fill="#fff" opacity=".045"/>
+<polygon points="440,0 470,0 300,360 270,360" fill="#fff" opacity=".04"/>
+<circle cx="478" cy="180" r="220" fill="url(#luz)"/>
+<circle cx="478" cy="180" r="150" fill="none" stroke="#fff" stroke-width="2" opacity=".12"/>
+<circle cx="478" cy="180" r="196" fill="none" stroke="#fff" stroke-width="1.5" opacity=".07" stroke-dasharray="6 10"/>
+<rect width="640" height="360" fill="url(#vin)"/>
+<g font-family="'Segoe UI', Roboto, Arial, sans-serif">
+<g filter="url(#tsh)"><rect x="36" y="70" width="124" height="34" rx="17" fill="#60a5fa"/>
+<text x="98" y="93" font-size="17" font-weight="900" fill="#0b1533" text-anchor="middle" letter-spacing=".5">GUÍA PS5</text></g>
+<g filter="url(#tsh)" font-weight="900">
+<text x="34" y="159" font-size="45" fill="#fff">PAGA MENOS</text>
+<text x="34" y="223" font-size="62" fill="#60a5fa">EN PS5</text></g>
+<rect x="36" y="241" width="64" height="6" rx="3" fill="#60a5fa"/>
+<text x="36" y="326" font-size="15" font-weight="800" fill="#fff" opacity=".6" letter-spacing="1">CHOLLOS<tspan fill="#60a5fa">GAMER</tspan></text>
+<g filter="url(#sh)"><path d="M389.5 155.0 Q389.5 130.0 420.8 130.0 L533.2 130.0 Q564.5 130.0 564.5 155.0 L599.5 255.0 Q608.2 286.2 579.5 290.0 Q558.2 292.5 542.0 267.5 L527.0 242.5 L427.0 242.5 L412.0 267.5 Q395.8 292.5 374.5 290.0 Q345.8 286.2 354.5 255.0 Z" fill="url(#blanco)"/><rect x="399.5" y="157.5" width="15.0" height="45.0" rx="3.8" fill="#1e293b"/><rect x="384.5" y="172.5" width="45.0" height="15.0" rx="3.8" fill="#1e293b"/><g fill="none" stroke-width="4.4" stroke-linecap="round"><path d="M539.5 155.0 l7.5 12.5 h-15.0z" stroke="#14b8a6"/><circle cx="564.5" cy="180.0" r="8.8" stroke="#ef4444"/><path d="M532.0 197.5 l15.0 15.0 m0 -15.0 l-15.0 15.0" stroke="#3b82f6"/><rect x="507.0" y="172.5" width="15.0" height="15.0" stroke="#ec4899"/></g><circle cx="445.8" cy="212.5" r="13.8" fill="#1e293b" opacity=".85"/><circle cx="508.2" cy="212.5" r="13.8" fill="#1e293b" opacity=".85"/></g><g transform="rotate(10 572.0 85.0)" filter="url(#sh)"><rect x="520" y="60" width="104" height="50" rx="14" fill="url(#rojo)" stroke="#fff" stroke-width="4"/><text x="572.0" y="95.8" font-size="30" font-weight="900" fill="#fff" text-anchor="middle">-50%</text></g><g transform="rotate(-8 415.0 94.0)" filter="url(#sh)"><rect x="360" y="74" width="110" height="40" rx="14" fill="#facc15" stroke="#fff" stroke-width="4"/><text x="415.0" y="101.2" font-size="20" font-weight="900" fill="#0b1533" text-anchor="middle">PS PLUS</text></g><g filter="url(#sh)"><circle cx="580" cy="300" r="26" fill="url(#oro)"/><circle cx="580" cy="300" r="21" fill="none" stroke="#a16207" stroke-width="2.5" opacity=".55"/><text x="580" y="309.36" font-size="27" font-weight="900" fill="#854d0e" text-anchor="middle">€</text></g><path d="M345 281 Q345 290 354 290 Q345 290 345 299 Q345 290 336 290 Q345 290 345 281Z" fill="#fff" opacity="0.7"/><path d="M620 152 Q620 160 628 160 Q620 160 620 168 Q620 160 612 160 Q620 160 620 152Z" fill="#fff" opacity="0.7"/>
+</g>
 </svg>

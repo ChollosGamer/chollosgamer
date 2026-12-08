@@ -1,12 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#e11d48"/></linearGradient></defs>
-  <rect width="320" height="180" fill="url(#g)"/>
-  <circle cx="290" cy="20" r="50" fill="#fff" opacity=".1"/>
-  <path d="M60 60 L130 60 L160 90 L130 120 L60 120 Z" fill="#fff"/>
-  <circle cx="74" cy="90" r="6" fill="#e11d48"/>
-  <text x="117" y="97" font-family="Segoe UI, sans-serif" font-size="19" font-weight="800" fill="#e11d48" text-anchor="middle">9,99€</text>
-  <circle cx="205" cy="82" r="38" fill="none" stroke="#fff" stroke-width="10"/>
-  <circle cx="205" cy="82" r="30" fill="#fff" opacity=".25"/>
-  <rect x="232" y="112" width="44" height="14" rx="7" fill="#fff" transform="rotate(45 232 112)"/>
-  <path d="M190 82 l10 10 l20 -22" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ea580c"/><stop offset="1" stop-color="#9f1239"/></linearGradient>
+<radialGradient id="luz" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fde68a" stop-opacity=".75"/><stop offset=".55" stop-color="#fde68a" stop-opacity=".22"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>
+<radialGradient id="vin" cx="0.5" cy="0.45" r="0.75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+<linearGradient id="brillo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="brilloR" cx=".35" cy=".25" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".7" stop-color="#cbd5e1" stop-opacity=".0"/><stop offset="1" stop-color="#94a3b8" stop-opacity=".45"/></radialGradient>
+<linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#facc15"/><stop offset="1" stop-color="#ca8a04"/></linearGradient>
+<linearGradient id="naranja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset=".45" stop-color="#f97316"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+<linearGradient id="verde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+<linearGradient id="rojo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+<linearGradient id="blanco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe3ef"/></linearGradient>
+<pattern id="puntos" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" opacity=".09"/></pattern>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".38"/></filter>
+<filter id="tsh" x="-10%" y="-30%" width="120%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<rect width="640" height="360" fill="url(#puntos)"/>
+<polygon points="300,0 420,0 250,360 130,360" fill="#fff" opacity=".045"/>
+<polygon points="440,0 470,0 300,360 270,360" fill="#fff" opacity=".04"/>
+<circle cx="478" cy="180" r="220" fill="url(#luz)"/>
+<circle cx="478" cy="180" r="150" fill="none" stroke="#fff" stroke-width="2" opacity=".12"/>
+<circle cx="478" cy="180" r="196" fill="none" stroke="#fff" stroke-width="1.5" opacity=".07" stroke-dasharray="6 10"/>
+<rect width="640" height="360" fill="url(#vin)"/>
+<g font-family="'Segoe UI', Roboto, Arial, sans-serif">
+<g filter="url(#tsh)"><rect x="36" y="70" width="252" height="34" rx="17" fill="#fff"/>
+<text x="162" y="93" font-size="17" font-weight="900" fill="#9f1239" text-anchor="middle" letter-spacing=".5">QUE NO TE LA CUELEN</text></g>
+<g filter="url(#tsh)" font-weight="900">
+<text x="34" y="164" font-size="50" fill="#fff">¿ES BUENA</text>
+<text x="34" y="210" font-size="45" fill="#fde047">LA OFERTA?</text></g>
+<rect x="36" y="228" width="64" height="6" rx="3" fill="#fde047"/>
+<text x="36" y="326" font-size="15" font-weight="800" fill="#fff" opacity=".6" letter-spacing="1">CHOLLOS<tspan fill="#fde047">GAMER</tspan></text>
+<g transform="rotate(-8 420 150)" filter="url(#sh)"><path d="M350 100 H470 L520 150 L470 200 H350 Q338 200 338 188 V112 Q338 100 350 100Z" fill="url(#blanco)"/><circle cx="362" cy="150" r="8" fill="#9f1239"/><text x="432" y="163" font-size="38" font-weight="900" fill="#e11d48" text-anchor="middle">9,99€</text><path d="M392 120 H470" stroke="#94a3b8" stroke-width="3"/><text x="432" y="117" font-size="14" font-weight="800" fill="#94a3b8" text-anchor="middle">29,99€</text></g><g filter="url(#sh)"><rect x="586" y="254" width="62" height="22" rx="11" fill="#1e293b" transform="rotate(45 586 254)"/><circle cx="548" cy="216" r="52" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="14"/></g><path d="M525.8 218 l16.72 16.72 l33.0 -35.2" fill="none" stroke="#16a34a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g transform="rotate(-3 430.0 272.0)" filter="url(#sh)"><rect x="350" y="252" width="160" height="40" rx="14" fill="#facc15" stroke="#fff" stroke-width="4"/><text x="430.0" y="277.76" font-size="16" font-weight="900" fill="#713f12" text-anchor="middle">MÍNIMO HISTÓRICO</text></g><path d="M600 77 Q600 90 613 90 Q600 90 600 103 Q600 90 587 90 Q600 90 600 77Z" fill="#fff" opacity="0.9"/><path d="M380 72 Q380 80 388 80 Q380 80 380 88 Q380 80 372 80 Q380 80 380 72Z" fill="#fff" opacity="0.8"/>
+</g>
 </svg>

@@ -1,8 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><circle cx="30" cy="160" r="60" fill="#fff" opacity=".06"/>
-<g font-family="Segoe UI, Roboto, Arial, sans-serif" font-weight="900" text-anchor="middle">
-<rect x="40" y="56" width="240" height="46" rx="10" fill="#fff"/><text x="160" y="86" font-size="18" fill="#0b1533" letter-spacing="1">XXXXX-XXXXX-XXXXX</text>
-<rect x="104" y="116" width="112" height="34" rx="8" fill="#f97316"/><text x="160" y="139" font-size="14" fill="#0b1533">ACTIVAR</text>
-<circle cx="268" cy="44" r="20" fill="#4ade80"/><path d="M258 44 l7 7 l13 -14" stroke="#0b1533" stroke-width="5" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+<radialGradient id="luz" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#22d3ee" stop-opacity=".75"/><stop offset=".55" stop-color="#22d3ee" stop-opacity=".22"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<radialGradient id="vin" cx="0.5" cy="0.45" r="0.75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+<linearGradient id="brillo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="brilloR" cx=".35" cy=".25" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".7" stop-color="#cbd5e1" stop-opacity=".0"/><stop offset="1" stop-color="#94a3b8" stop-opacity=".45"/></radialGradient>
+<linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#facc15"/><stop offset="1" stop-color="#ca8a04"/></linearGradient>
+<linearGradient id="naranja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset=".45" stop-color="#f97316"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+<linearGradient id="verde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+<linearGradient id="rojo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+<linearGradient id="blanco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe3ef"/></linearGradient>
+<pattern id="puntos" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" opacity=".09"/></pattern>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".38"/></filter>
+<filter id="tsh" x="-10%" y="-30%" width="120%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<rect width="640" height="360" fill="url(#puntos)"/>
+<polygon points="300,0 420,0 250,360 130,360" fill="#fff" opacity=".045"/>
+<polygon points="440,0 470,0 300,360 270,360" fill="#fff" opacity=".04"/>
+<circle cx="478" cy="180" r="220" fill="url(#luz)"/>
+<circle cx="478" cy="180" r="150" fill="none" stroke="#fff" stroke-width="2" opacity=".12"/>
+<circle cx="478" cy="180" r="196" fill="none" stroke="#fff" stroke-width="1.5" opacity=".07" stroke-dasharray="6 10"/>
+<rect width="640" height="360" fill="url(#vin)"/>
+<g font-family="'Segoe UI', Roboto, Arial, sans-serif">
+<g filter="url(#tsh)"><rect x="36" y="70" width="159" height="34" rx="17" fill="#f97316"/>
+<text x="116" y="93" font-size="17" font-weight="900" fill="#0b1533" text-anchor="middle" letter-spacing=".5">PASO A PASO</text></g>
+<g filter="url(#tsh)" font-weight="900">
+<text x="34" y="164" font-size="50" fill="#fff">ACTIVA TU</text>
+<text x="34" y="206" font-size="41" fill="#fb923c">CLAVE STEAM</text></g>
+<rect x="36" y="224" width="64" height="6" rx="3" fill="#fb923c"/>
+<text x="36" y="326" font-size="15" font-weight="800" fill="#fff" opacity=".6" letter-spacing="1">CHOLLOS<tspan fill="#fb923c">GAMER</tspan></text>
+<g transform="rotate(-6 480 170)" filter="url(#sh)"><rect x="350" y="110" width="260" height="130" rx="16" fill="url(#blanco)"/><rect x="350" y="110" width="260" height="36" rx="16" fill="#1b2838"/><rect x="350" y="130" width="260" height="16" fill="#1b2838"/><text x="372" y="135" font-size="16" font-weight="900" fill="#fff" letter-spacing="2">CLAVE DE PRODUCTO</text><text x="480" y="192" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#0b1533" text-anchor="middle" letter-spacing="1">7HQ2K-9XB4M-LP3RZ</text><rect x="380" y="206" width="200" height="6" rx="3" fill="#cbd5e1"/></g><g transform="rotate(-6 495.0 285.0)" filter="url(#sh)"><rect x="420" y="262" width="150" height="46" rx="14" fill="url(#naranja)" stroke="#fff" stroke-width="4"/><text x="495.0" y="295.2672" font-size="28.52" font-weight="900" fill="#0b1533" text-anchor="middle">ACTIVAR</text></g><g filter="url(#sh)"><circle cx="592" cy="96" r="34" fill="url(#verde)"/></g><path d="M577.5 96 l11.4 11.4 l22.5 -24.0" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><g filter="url(#sh)"><circle cx="400" cy="92" r="34" fill="#fff"/><circle cx="400" cy="92" r="34" fill="url(#brilloR)"/><g transform="translate(377.90 69.90) scale(1.8417)"><path fill="#1b2838" d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></g></g><path d="M560 290 Q560 300 570 300 Q560 300 560 310 Q560 300 550 300 Q560 300 560 290Z" fill="#fff" opacity="0.8"/><path d="M345 263 Q345 270 352 270 Q345 270 345 277 Q345 270 338 270 Q345 270 345 263Z" fill="#fff" opacity="0.6"/>
 </g>
 </svg>

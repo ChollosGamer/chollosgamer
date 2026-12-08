@@ -1,8 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#be185d"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><circle cx="300" cy="170" r="60" fill="#fff" opacity=".08"/>
-<rect x="40" y="44" width="62" height="82" rx="6" fill="#60a5fa" transform="rotate(-10 71 85)"/><rect x="78" y="40" width="62" height="82" rx="6" fill="#fbbf24"/><rect x="116" y="44" width="62" height="82" rx="6" fill="#34d399" transform="rotate(10 147 85)"/>
-<text x="109" y="90" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="26" font-weight="900" fill="#0b1533" text-anchor="middle">x3</text>
-<rect x="200" y="50" width="94" height="34" rx="8" fill="#fff"/><text x="247" y="73" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="16" font-weight="900" fill="#be185d" text-anchor="middle">PACK</text>
-<rect x="200" y="94" width="94" height="34" rx="8" fill="#f97316"/><text x="247" y="117" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="16" font-weight="900" fill="#0b1533" text-anchor="middle">-90%</text>
-<text x="160" y="160" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="700" fill="#fce7f3" text-anchor="middle">Varios juegos por el precio de uno</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#be185d"/></linearGradient>
+<radialGradient id="luz" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#f9a8d4" stop-opacity=".75"/><stop offset=".55" stop-color="#f9a8d4" stop-opacity=".22"/><stop offset="1" stop-color="#f9a8d4" stop-opacity="0"/></radialGradient>
+<radialGradient id="vin" cx="0.5" cy="0.45" r="0.75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+<linearGradient id="brillo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="brilloR" cx=".35" cy=".25" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".7" stop-color="#cbd5e1" stop-opacity=".0"/><stop offset="1" stop-color="#94a3b8" stop-opacity=".45"/></radialGradient>
+<linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#facc15"/><stop offset="1" stop-color="#ca8a04"/></linearGradient>
+<linearGradient id="naranja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset=".45" stop-color="#f97316"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+<linearGradient id="verde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+<linearGradient id="rojo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+<linearGradient id="blanco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe3ef"/></linearGradient>
+<pattern id="puntos" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" opacity=".09"/></pattern>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".38"/></filter>
+<filter id="tsh" x="-10%" y="-30%" width="120%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<rect width="640" height="360" fill="url(#puntos)"/>
+<polygon points="300,0 420,0 250,360 130,360" fill="#fff" opacity=".045"/>
+<polygon points="440,0 470,0 300,360 270,360" fill="#fff" opacity=".04"/>
+<circle cx="478" cy="180" r="220" fill="url(#luz)"/>
+<circle cx="478" cy="180" r="150" fill="none" stroke="#fff" stroke-width="2" opacity=".12"/>
+<circle cx="478" cy="180" r="196" fill="none" stroke="#fff" stroke-width="1.5" opacity=".07" stroke-dasharray="6 10"/>
+<rect width="640" height="360" fill="url(#vin)"/>
+<g font-family="'Segoe UI', Roboto, Arial, sans-serif">
+<g filter="url(#tsh)"><rect x="36" y="70" width="240" height="34" rx="17" fill="#f9a8d4"/>
+<text x="156" y="93" font-size="17" font-weight="900" fill="#0b1533" text-anchor="middle" letter-spacing=".5">HUMBLE · FANATICAL</text></g>
+<g filter="url(#tsh)" font-weight="900">
+<text x="34" y="175" font-size="62" fill="#fff">PACKS</text>
+<text x="34" y="226" font-size="50" fill="#f9a8d4">DE JUEGOS</text></g>
+<rect x="36" y="244" width="64" height="6" rx="3" fill="#f9a8d4"/>
+<text x="36" y="326" font-size="15" font-weight="800" fill="#fff" opacity=".6" letter-spacing="1">CHOLLOS<tspan fill="#f9a8d4">GAMER</tspan></text>
+<g transform="rotate(-14 420 200)" filter="url(#sh)"><rect x="362" y="120" width="116" height="160" rx="12" fill="#3b82f6"/><rect x="362" y="120" width="116" height="60" rx="12" fill="url(#brillo)"/><rect x="380" y="236" width="80" height="10" rx="5" fill="#fff" opacity=".7"/><rect x="380" y="254" width="54" height="10" rx="5" fill="#fff" opacity=".5"/></g><g transform="rotate(14 540 200)" filter="url(#sh)"><rect x="482" y="120" width="116" height="160" rx="12" fill="#10b981"/><rect x="482" y="120" width="116" height="60" rx="12" fill="url(#brillo)"/><rect x="500" y="236" width="80" height="10" rx="5" fill="#fff" opacity=".7"/><rect x="500" y="254" width="54" height="10" rx="5" fill="#fff" opacity=".5"/></g><g transform="rotate(0 480 200)" filter="url(#sh)"><rect x="422" y="120" width="116" height="160" rx="12" fill="#f59e0b"/><rect x="422" y="120" width="116" height="60" rx="12" fill="url(#brillo)"/><rect x="440" y="236" width="80" height="10" rx="5" fill="#fff" opacity=".7"/><rect x="440" y="254" width="54" height="10" rx="5" fill="#fff" opacity=".5"/></g><text x="480" y="215" font-size="58" font-weight="900" fill="#0b1533" text-anchor="middle">x3</text><g transform="rotate(10 580.0 79.0)" filter="url(#sh)"><rect x="530" y="54" width="100" height="50" rx="14" fill="url(#naranja)" stroke="#fff" stroke-width="4"/><text x="580.0" y="89.08" font-size="28" font-weight="900" fill="#0b1533" text-anchor="middle">-90%</text></g><g transform="rotate(-2 480.0 308.0)" filter="url(#sh)"><rect x="380" y="290" width="200" height="36" rx="14" fill="#fff" stroke="#fff" stroke-width="4"/><text x="480.0" y="312.68" font-size="13" font-weight="900" fill="#be185d" text-anchor="middle">VARIOS POR EL PRECIO DE UNO</text></g><path d="M360 78 Q360 90 372 90 Q360 90 360 102 Q360 90 348 90 Q360 90 360 78Z" fill="#fff" opacity="0.9"/><path d="M615 211 Q615 220 624 220 Q615 220 615 229 Q615 220 606 220 Q615 220 615 211Z" fill="#fff" opacity="0.8"/>
+</g>
 </svg>
