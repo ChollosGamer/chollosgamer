@@ -586,3 +586,4 @@ html.navidad footer.pie::before {
 .ofertas-compactas .precio-fila { width: 100%; box-sizing: border-box; }
 .rebajas-mejores { margin: 28px 0; padding: 18px 22px; border: 2px dashed rgba(249, 115, 22, .6); border-radius: 14px; background: rgba(249, 115, 22, .07); }
 .rebajas-mejores h2 { margin-top: 0; }
+.oferta-texto { margin: 0; font-size: .9rem; line-height: 1.5; color: var(--texto-suave); }
