@@ -425,3 +425,11 @@ article.articulo .oferta h3 { margin: 0; color: #fff; font-size: 1.1rem; }
 .pie-telegram { margin: 14px 0 10px; color: var(--texto-suave); }
 footer.pie a.boton-telegram { display: inline-block; background: #229ed9; color: #fff; font-weight: 800; text-decoration: none; padding: 8px 14px; border-radius: 8px; margin-right: 10px; }
 footer.pie a.boton-telegram:hover, footer.pie a.boton-telegram:focus-visible { background: #1b8dc4; color: #fff; }
+/* Páginas de categoría (/pc/, /ps5/, /switch/, /juegos-gratis/) */
+.pagina-categoria { padding-top: 24px; padding-bottom: 40px; }
+.migas { font-size: .85rem; color: var(--texto-suave); margin-bottom: 8px; }
+.migas a { color: #fb923c; }
+.titulo-categoria { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.6rem); text-transform: uppercase; font-style: italic; color: #fff; }
+.intro-categoria { color: var(--texto-suave); max-width: 760px; margin: 0 0 24px; font-size: 1.05rem; }
+.pagina-categoria .destacado { margin: 8px 0 32px; }
+.pagina-categoria .bloque-articulos { margin-top: 8px; }

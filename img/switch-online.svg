@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1533"/><stop offset="1" stop-color="#b91c1c"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><circle cx="290" cy="25" r="60" fill="#fff" opacity=".07"/>
+<rect x="30" y="50" width="34" height="80" rx="14" fill="#06b6d4"/><rect x="64" y="50" width="70" height="80" rx="4" fill="#1e293b"/><rect x="134" y="50" width="34" height="80" rx="14" fill="#ef4444"/>
+<circle cx="47" cy="72" r="6" fill="#0b1533"/><circle cx="151" cy="104" r="6" fill="#0b1533"/>
+<text x="245" y="78" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" font-weight="900" font-style="italic" fill="#fff" text-anchor="middle">SWITCH</text>
+<text x="245" y="104" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="20" font-weight="900" font-style="italic" fill="#fb923c" text-anchor="middle">ONLINE</text>
+<rect x="190" y="118" width="110" height="24" rx="12" fill="#fff"/><text x="245" y="135" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12" font-weight="800" fill="#b91c1c" text-anchor="middle">DESDE 17,19 €</text>
+</svg>
