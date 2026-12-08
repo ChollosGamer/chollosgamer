@@ -420,3 +420,8 @@ article.articulo .oferta h3 { margin: 0; color: #fff; font-size: 1.1rem; }
   article.articulo .tabla-precios td { border: 0; padding: 6px 12px; }
   .tabla-precios td[data-label]:not(:first-child)::before { content: attr(data-label) ": "; display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); }
 }
+/* Canal de Telegram */
+.destacado-telegram { background: linear-gradient(90deg, #229ed9, #38bdf8); }
+.pie-telegram { margin: 14px 0 10px; color: var(--texto-suave); }
+footer.pie a.boton-telegram { display: inline-block; background: #229ed9; color: #fff; font-weight: 800; text-decoration: none; padding: 8px 14px; border-radius: 8px; margin-right: 10px; }
+footer.pie a.boton-telegram:hover, footer.pie a.boton-telegram:focus-visible { background: #1b8dc4; color: #fff; }
