@@ -19,7 +19,7 @@
   var actual = 0;
   var pausado = false;
   var temporizador = null;
-  var INTERVALO = 7000;
+  var INTERVALO = 25000;
 
   diapos.forEach(function (d, i) {
     d.setAttribute('aria-label', (i + 1) + ' de ' + diapos.length);
