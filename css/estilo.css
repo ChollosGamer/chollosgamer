@@ -566,3 +566,21 @@ html.navidad footer.pie::before {
   content: ""; position: absolute; left: 0; right: 0; top: -54px; height: 56px; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 56' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q80 8 170 30 T330 22 T480 34 T600 18 V56 H0Z' fill='%23e8eef9'/%3E%3Cpath d='M0 48 Q120 28 240 44 T460 40 T600 36 V56 H0Z' fill='%23ffffff'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
 }
+
+/* Ofertas compactas en la portada: 5 por fila, máximo 10, detalles en /pc/ */
+.ofertas-compactas .rejilla-ofertas { grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 14px; }
+.ofertas-compactas .oferta { gap: 8px; padding-bottom: 12px; }
+.ofertas-compactas .oferta h3 { font-size: 1.02rem; }
+.ofertas-compactas .oferta-fin { font-size: .78rem; }
+.ofertas-compactas .precio-fila { padding: 7px 9px; gap: 2px 6px; }
+.ofertas-compactas .precio-fila small { display: none; }
+.ofertas-compactas .precio-tipo { font-size: .72rem; }
+.ofertas-compactas .precio { font-size: .9rem; }
+.ofertas-compactas .precio s { font-size: .78rem; }
+.ofertas-compactas .enlace-afiliado { font-size: .78rem; }
+.ofertas-compactas .boton-oferta-steam { padding: 8px 10px; font-size: .82rem; }
+.ofertas-compactas .oferta-descuento { font-size: .95rem; }
+.ver-mas-ofertas { text-align: center; margin: 22px 0 6px; }
+@media (max-width: 520px) { .ofertas-compactas .rejilla-ofertas { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+.ofertas-compactas .precio strong, .ofertas-compactas .precio s { white-space: nowrap; }
+.ofertas-compactas .precio-fila { width: 100%; box-sizing: border-box; }

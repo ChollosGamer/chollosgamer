@@ -6,7 +6,9 @@
   var quedan = 0;
   seccion.querySelectorAll('.oferta').forEach(function (o) {
     var fin = Date.parse(o.dataset.caduca || '');
-    if (!isNaN(fin) && fin <= ahora) o.hidden = true; else quedan++;
+    if (!isNaN(fin) && fin <= ahora) o.hidden = true;
+    else if (seccion.classList.contains('ofertas-compactas') && quedan >= 10) o.hidden = true;
+    else quedan++;
   });
   if (quedan === 0) {
     seccion.querySelector('.rejilla-ofertas').hidden = true;
