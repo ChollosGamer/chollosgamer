@@ -391,6 +391,9 @@ footer.pie { background: #080c1c; border-top: 2px solid var(--acento); }
   clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
 }
 .boton-oferta-steam { align-self: flex-start; margin-top: auto; }
+.enlace-afiliado { font-size: .85rem; font-weight: 700; color: #fb923c; text-decoration: none; border-bottom: 1px solid currentColor; }
+.enlace-afiliado:hover, .enlace-afiliado:focus-visible { color: #fff; }
+.marca-afiliado { font-size: .7rem; color: var(--texto-suave); text-transform: uppercase; letter-spacing: .05em; }
 .vacio-ofertas { background: var(--panel); border: 1px dashed var(--borde); border-radius: 12px; padding: 22px; text-align: center; color: var(--texto-suave); }
 .rejilla-ofertas[hidden] { display: none; }
 article.articulo h3 { margin: 1.4em 0 .3em; font-size: 1.1rem; color: #fb923c; }
