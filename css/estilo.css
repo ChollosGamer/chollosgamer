@@ -593,3 +593,4 @@ html.navidad footer.pie::before {
   .rejilla > .tarjeta:first-child::after { content: ""; position: absolute; left: 0; right: 0; bottom: -27px; height: 2px; background: linear-gradient(90deg, transparent, rgba(249, 115, 22, .55), transparent); }
 }
 .rejilla > .tarjeta:first-child .cuerpo::before { content: "★ Destacado"; align-self: flex-start; margin-bottom: 10px; padding: 4px 12px; font: 900 italic .8rem "CG Display", system-ui, sans-serif; letter-spacing: .02em; color: #0b1533; background: #f97316; transform: skewX(-10deg); }
+.sin-oferta { opacity: .75; } .sin-oferta .precio { font-size: .9rem; color: var(--texto-suave); }
