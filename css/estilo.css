@@ -73,7 +73,7 @@ h1, h2, .titulo-seccion { letter-spacing: -.015em; }
   transition: transform .15s, box-shadow .15s;
 }
 .tarjeta:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(30, 40, 80, .12); }
-.tarjeta img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.tarjeta img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .tarjeta .cuerpo { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; }
 .tarjeta .etiqueta {
   align-self: flex-start; font-size: .75rem; font-weight: 700; color: #c2410c;
@@ -442,3 +442,4 @@ footer.pie a.boton-telegram:hover, footer.pie a.boton-telegram:focus-visible { b
 .tabla-precios .sello-barato { margin-bottom: 4px; }
 .mas-barato { border-color: #2dd4bf; }
 .mas-barato .precio strong { color: #5eead4; }
+.credito-rejilla { margin: 10px 0 0; font-size: .72rem; color: var(--texto-suave); }
