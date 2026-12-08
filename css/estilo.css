@@ -443,3 +443,4 @@ footer.pie a.boton-telegram:hover, footer.pie a.boton-telegram:focus-visible { b
 .mas-barato { border-color: #2dd4bf; }
 .mas-barato .precio strong { color: #5eead4; }
 .credito-rejilla { margin: 10px 0 0; font-size: .72rem; color: var(--texto-suave); }
+.credito-portada { display: block; margin: -14px 0 16px; }
