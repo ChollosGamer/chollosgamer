@@ -1,7 +1,7 @@
 :root {
-  --fondo: #f6f7fb;
+  --fondo: #e7ebf3;
   --panel: #ffffff;
-  --borde: #e3e6ef;
+  --borde: #d6dce8;
   --texto: #111827;
   --texto-suave: #586174;
   --acento: #f97316;
@@ -195,10 +195,100 @@ a:focus-visible { outline: 3px solid #fb923c; outline-offset: 2px; border-radius
 }
 
 /* Enlaces relacionados al final de los artículos */
-.relacionados { margin-top: 36px; padding: 18px 20px; background: #f6f7fb; border-radius: 10px; }
+.relacionados { margin-top: 36px; padding: 18px 20px; background: #eef1f7; border-radius: 10px; }
 .relacionados h2 { margin-top: 0 !important; font-size: 1.1rem; }
 .relacionados ul { margin: 0; padding-left: 20px; }
 
 /* Página 404 */
 .error-404 { text-align: center; }
 .numero-404 { font-size: 5rem; font-weight: 900; color: #f97316; margin: 0; line-height: 1; }
+/* Tablas dentro de los artículos */
+.tabla-scroll { overflow-x: auto; margin: 16px 0; }
+article.articulo table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 520px; }
+article.articulo th { background: #0b1533; color: #fff; text-align: left; padding: 10px 12px; }
+article.articulo td { padding: 10px 12px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+article.articulo tbody tr:nth-child(even) { background: #f6f7fb; }
+
+/* Tema "gamer": se carga después de estilo.css y sobrescribe colores y formas */
+:root {
+  --fondo: #0d1326;
+  --panel: #151d3a;
+  --borde: #26335f;
+  --texto: #e8ecf7;
+  --texto-suave: #9fabcb;
+  --acento: #f97316;
+  --acento-2: #60a5fa;
+  --neon: 0 0 0 1px rgba(249, 115, 22, .7), 0 12px 32px rgba(249, 115, 22, .25);
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(249, 115, 22, .16), transparent 60%),
+    radial-gradient(800px 600px at -10% 40%, rgba(59, 130, 246, .14), transparent 60%),
+    linear-gradient(rgba(255, 255, 255, .025) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255, 255, 255, .025) 1px, transparent 1px) 0 0 / 40px 40px,
+    var(--fondo);
+  background-attachment: fixed;
+}
+a { color: #93c5fd; }
+
+header.cabecera { background: rgba(9, 14, 31, .92); border-bottom: 2px solid var(--acento); box-shadow: 0 6px 24px rgba(0, 0, 0, .45); }
+.cabecera nav a { text-transform: uppercase; font-size: .85rem; letter-spacing: .06em; }
+.cabecera nav a:hover { background: var(--acento); color: #0b1533; }
+
+/* Portada con franja inclinada */
+.portada {
+  border: 1px solid var(--borde);
+  background:
+    linear-gradient(115deg, transparent 62%, rgba(249, 115, 22, .9) 62%, rgba(249, 115, 22, .9) 64%, transparent 64%),
+    linear-gradient(115deg, transparent 66%, rgba(249, 115, 22, .35) 66%, rgba(249, 115, 22, .35) 67%, transparent 67%),
+    radial-gradient(circle at 90% 30%, rgba(249, 115, 22, .35), transparent 45%),
+    linear-gradient(120deg, #111a3a, #1b2a5e);
+}
+.portada::after { opacity: .3; }
+.portada h1 { text-transform: uppercase; font-style: italic; font-size: 3rem; letter-spacing: -.01em; text-shadow: 0 4px 24px rgba(0, 0, 0, .4); }
+.portada h1 span { color: #fb923c; text-shadow: 0 0 24px rgba(249, 115, 22, .55); }
+.boton { text-transform: uppercase; letter-spacing: .04em; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); border-radius: 0; }
+.boton-principal { box-shadow: 0 0 22px rgba(249, 115, 22, .45); }
+
+/* Aviso de rebajas como banda de "alerta" */
+.destacado { background: linear-gradient(90deg, #f97316, #fb923c); border: 0; color: #0b1533; }
+.destacado span:last-child { color: #0b1533; text-decoration: underline; }
+.destacado-etiqueta { background: #0b1533; color: #fb923c; }
+
+/* Títulos de sección */
+.titulo-seccion { text-transform: uppercase; font-style: italic; letter-spacing: .02em; display: inline-block; border-bottom: 3px solid var(--acento); padding-bottom: 2px; }
+
+/* Categorías con esquina cortada */
+.categoria { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); border-radius: 0; }
+.categoria strong { text-transform: uppercase; font-style: italic; }
+
+/* Filtros */
+.filtro { background: var(--panel); color: var(--texto); border-color: var(--borde); text-transform: uppercase; font-size: .8rem; letter-spacing: .05em; }
+.filtro:hover { color: #fb923c; border-color: #fb923c; }
+.filtro.activo { background: var(--acento); border-color: var(--acento); color: #0b1533; }
+
+/* Tarjetas oscuras con brillo naranja */
+.tarjeta { background: var(--panel); border-color: var(--borde); box-shadow: 0 8px 24px rgba(0, 0, 0, .35); }
+.tarjeta:hover { box-shadow: var(--neon); }
+.tarjeta h2 a { color: #fff; }
+.tarjeta h2 a:hover { color: #fb923c; }
+.tarjeta .etiqueta, .tarjeta .etiqueta.etq-guias, .tarjeta .etiqueta.etq-gratis, .tarjeta .etiqueta.etq-rebajas { background: transparent; border: 1px solid currentColor; }
+.tarjeta .etiqueta { color: #fb923c; }
+.tarjeta .etiqueta.etq-guias { color: #2dd4bf; }
+.tarjeta .etiqueta.etq-gratis { color: #f472b6; }
+.tarjeta .etiqueta.etq-rebajas { color: #fb923c; }
+.vacio { background: var(--panel); border-color: var(--borde); }
+
+/* Artículos */
+article.articulo { background: var(--panel); border-color: var(--borde); }
+article.articulo h1 { color: #fff; }
+article.articulo h2 { color: #fb923c; }
+.aviso-afiliados { background: rgba(249, 115, 22, .1); color: var(--texto-suave); }
+.relacionados { background: #0f1630; }
+article.articulo th { background: #0b1533; border-bottom: 2px solid var(--acento); }
+article.articulo td { border-color: var(--borde); }
+article.articulo tbody tr:nth-child(even) { background: rgba(255, 255, 255, .03); }
+
+footer.pie { background: #080c1c; border-top: 2px solid var(--acento); }
+.numero-404 { text-shadow: 0 0 30px rgba(249, 115, 22, .6); }
