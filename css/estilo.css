@@ -434,3 +434,11 @@ footer.pie a.boton-telegram:hover, footer.pie a.boton-telegram:focus-visible { b
 .pagina-categoria .destacado { margin: 8px 0 32px; }
 .pagina-categoria .bloque-articulos { margin-top: 8px; }
 .tabla-precios td strong { white-space: nowrap; }
+.sello-barato {
+  display: inline-block; background: #2dd4bf; color: #0b1533; font-weight: 900; font-size: .72rem;
+  text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; margin-right: 4px; font-style: italic;
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+}
+.tabla-precios .sello-barato { margin-bottom: 4px; }
+.mas-barato { border-color: #2dd4bf; }
+.mas-barato .precio strong { color: #5eead4; }
