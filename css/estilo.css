@@ -631,3 +631,29 @@ html.navidad footer.pie::before {
 .filtro { padding: 8px 16px; font-weight: 800; border-width: 2px; }
 .filtro:focus-visible { outline: 3px solid #fb923c; outline-offset: 2px; }
 @media (max-width: 520px) { .ofertas-compactas .boton-oferta-steam { padding: 10px 4px; font-size: .78rem; white-space: nowrap; } }
+
+/* ===== Pulido 2: móvil (cabeceras inclinadas, portada) y tarjetas de oferta alineadas ===== */
+@media (min-width: 1760px) { :root { --ancho: 1260px; } }
+@media (max-width: 600px) {
+  .titulo-seccion { font-size: 1.12rem; padding: 7px 30px 7px 36px; max-width: calc(100% - 4px); box-sizing: border-box; line-height: 1.2; }
+  /* franjas naranjas de la portada hacia la esquina, para que no crucen el titular */
+  .portada {
+    background:
+      linear-gradient(115deg, transparent 86%, rgba(249, 115, 22, .9) 86%, rgba(249, 115, 22, .9) 88%, transparent 88%),
+      linear-gradient(115deg, transparent 90%, rgba(249, 115, 22, .35) 90%, rgba(249, 115, 22, .35) 91%, transparent 91%),
+      radial-gradient(circle at 90% 30%, rgba(249, 115, 22, .35), transparent 45%),
+      linear-gradient(120deg, #111a3a, #1b2a5e);
+  }
+  .portada h1, .portada .titular { font-size: 1.85rem; padding-right: 6px; }
+}
+/* Tarjetas de oferta con 3 filas de precio (clase .rejilla-alineada en portada, /pc/ y mínimos): cada bloque alineado con el de la tarjeta de al lado
+   (si una tienda pone "No disponible", su caja ocupa lo mismo y el botón queda a la misma altura) */
+@supports (grid-template-rows: subgrid) {
+  .rejilla-alineada > .oferta:not([hidden]) {
+    display: grid; grid-row: span 7; grid-template-rows: subgrid; row-gap: 11px; align-content: start;
+  }
+  .rejilla-alineada > .oferta > .precio-fila { align-content: start; }
+  .rejilla-alineada > .oferta > .boton-oferta-steam { align-self: end; margin-top: 4px; }
+  .rejilla-alineada > .oferta > .boton-oferta-steam { justify-self: start; }
+  .ofertas-compactas .rejilla-alineada > .oferta > .boton-oferta-steam { justify-self: stretch; }
+}
