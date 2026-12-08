@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+<path d="M52 98 q10-30 44-30 h128 q34 0 44 30 l18 70 q6 30-18 36 q-18 4-32-18 l-14-20 h-124 l-14 20 q-14 22-32 18 q-24-6-18-36 z" fill="#fff"/>
+<rect x="88" y="108" width="12" height="40" rx="3" fill="#0b1533"/><rect x="74" y="122" width="40" height="12" rx="3" fill="#0b1533"/>
+<circle cx="232" cy="110" r="9" fill="#16a34a"/><circle cx="252" cy="128" r="9" fill="#dc2626"/><circle cx="212" cy="128" r="9" fill="#1d4ed8"/><circle cx="232" cy="146" r="9" fill="#eab308"/>
+<g transform="rotate(14 230 52)"><path d="M178 30 h92 q8 0 8 8 v30 q0 8-8 8 h-92 l-18-23 z" fill="#f97316"/><circle cx="174" cy="53" r="5" fill="#0b1533"/><text x="226" y="62" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="24" font-weight="900" fill="#0b1533" text-anchor="middle">-70%</text></g>
+<circle cx="70" cy="40" r="22" fill="#fbbf24"/><text x="70" y="48" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="22" font-weight="900" fill="#92400e" text-anchor="middle">€</text>
+</svg>

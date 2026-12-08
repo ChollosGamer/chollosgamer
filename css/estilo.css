@@ -333,3 +333,15 @@ footer.pie { background: #080c1c; border-top: 2px solid var(--acento); }
   .carrusel-controles { left: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .diapo { transition: none; } }
+/* Imagen de cada diapositiva (relacionada con la noticia) */
+.diapo::after { content: none; }
+.diapo-imagen {
+  position: absolute; right: 36px; top: 50%; transform: translateY(-55%);
+  width: 300px; height: auto; pointer-events: none;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .45));
+}
+.diapo > :not(.diapo-imagen) { position: relative; }
+@media (min-width: 901px) { .diapo { padding-right: 360px; } }
+@media (max-width: 900px) {
+  .diapo-imagen { position: static; transform: none; display: block; width: 190px; margin: -10px auto 8px; }
+}

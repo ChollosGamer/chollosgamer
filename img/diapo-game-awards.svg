@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+<defs><linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+<radialGradient id="luz" cx=".5" cy=".4" r=".5"><stop offset="0" stop-color="#fbbf24" stop-opacity=".55"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient></defs>
+<polygon points="60,0 110,0 165,170 145,170" fill="#fff" opacity=".07"/><polygon points="260,0 210,0 175,170 195,170" fill="#fff" opacity=".07"/>
+<circle cx="160" cy="100" r="110" fill="url(#luz)"/>
+<path d="M112 40 h96 v34 q0 52-48 62 q-48-10-48-62 z" fill="url(#oro)"/>
+<path d="M112 52 h-22 q-4 34 26 44" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/><path d="M208 52 h22 q4 34-26 44" fill="none" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/>
+<rect x="150" y="134" width="20" height="30" fill="#d97706"/><rect x="122" y="162" width="76" height="16" rx="3" fill="#b45309"/><rect x="108" y="178" width="104" height="26" rx="4" fill="#1f2937"/>
+<text x="160" y="196" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="12" font-weight="800" fill="#fbbf24" text-anchor="middle">GOTY 2026</text>
+<path d="M160 62 l7 15 l16 2 l-12 11 l3 16 l-14-8 l-14 8 l3-16 l-12-11 l16-2 z" fill="#fff" opacity=".85"/>
+<circle cx="70" cy="60" r="4" fill="#fde68a"/><circle cx="252" cy="40" r="3" fill="#fde68a"/><circle cx="268" cy="120" r="4" fill="#fde68a"/><circle cx="52" cy="140" r="3" fill="#fde68a"/>
+</svg>
