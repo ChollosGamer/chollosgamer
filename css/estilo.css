@@ -362,3 +362,35 @@ footer.pie { background: #080c1c; border-top: 2px solid var(--acento); }
 .juego span { color: var(--texto-suave); font-size: .9rem; }
 .juego small { color: #fb923c; font-size: .78rem; font-weight: 700; }.diapo-trio { width: 390px; border-radius: 8px; }
 @media (max-width: 900px) { .diapo-trio { width: 100%; max-width: 360px; } }
+/* Ofertas de la semana: precio oficial frente a reventa */
+.ofertas-semana { margin: 8px 0 36px; scroll-margin-top: 20px; }
+.ofertas-intro, .ofertas-nota { color: var(--texto-suave); max-width: 820px; }
+.ofertas-nota { font-size: .9rem; margin-top: 16px; }
+.rejilla-ofertas { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.oferta {
+  background: var(--panel); border: 1px solid var(--borde); padding: 18px 18px 20px;
+  display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.oferta[hidden] { display: none; }
+.oferta h3 { margin: 0; font-size: 1.2rem; color: #fff; text-transform: uppercase; font-style: italic; letter-spacing: .01em; }
+.oferta-fin { margin: -6px 0 0; font-size: .85rem; color: var(--texto-suave); }
+.precio-fila { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 8px; background: #0f1630; }
+.precio-tipo { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); }
+.precio { font-size: .95rem; color: var(--texto-suave); }
+.precio s { opacity: .8; }
+.precio strong { font-size: 1.35rem; color: #fff; }
+.precio em { font-style: normal; font-weight: 800; color: #0b1533; background: #4ade80; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
+.precio-fila small { flex-basis: 100%; font-size: .8rem; color: var(--texto-suave); line-height: 1.45; }
+.precio-fila small strong { color: #fde68a; }
+.chollazo { border-color: var(--acento); box-shadow: var(--neon); }
+.chollazo .precio strong { color: #fb923c; }
+.sello-chollazo {
+  display: inline-block; background: var(--acento); color: #0b1533; font-weight: 900; font-size: .72rem;
+  text-transform: uppercase; letter-spacing: .06em; padding: 2px 8px; margin-right: 4px; font-style: italic;
+  clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+}
+.boton-oferta-steam { align-self: flex-start; margin-top: auto; }
+.vacio-ofertas { background: var(--panel); border: 1px dashed var(--borde); border-radius: 12px; padding: 22px; text-align: center; color: var(--texto-suave); }
+.rejilla-ofertas[hidden] { display: none; }
+article.articulo h3 { margin: 1.4em 0 .3em; font-size: 1.1rem; color: #fb923c; }

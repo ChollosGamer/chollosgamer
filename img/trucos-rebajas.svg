@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1533"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><circle cx="30" cy="20" r="55" fill="#fff" opacity=".06"/><circle cx="300" cy="170" r="60" fill="#f97316" opacity=".15"/>
+<g font-family="Segoe UI, Roboto, Arial, sans-serif" font-weight="900" text-anchor="middle">
+<rect x="34" y="40" width="120" height="100" rx="12" fill="#fff"/><text x="94" y="72" font-size="13" fill="#586174">LISTA</text>
+<path d="M54 90 l8 8 l14 -16" stroke="#16a34a" stroke-width="5" fill="none"/><rect x="84" y="86" width="52" height="8" rx="4" fill="#d6dce8"/>
+<path d="M54 118 l8 8 l14 -16" stroke="#16a34a" stroke-width="5" fill="none"/><rect x="84" y="114" width="52" height="8" rx="4" fill="#d6dce8"/>
+<g transform="rotate(-8 230 90)"><rect x="170" y="52" width="120" height="76" rx="10" fill="#f97316"/><text x="230" y="84" font-size="15" fill="#0b1533">REBAJAS</text><text x="230" y="112" font-size="24" fill="#0b1533">-90%</text></g>
+</g>
+</svg>

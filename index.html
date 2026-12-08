@@ -31,6 +31,7 @@
       <a class="logo" href="index.html"><img class="logo-icono" src="img/logo.svg" alt="" width="34" height="34">Chollos<span>Gamer</span></a>
       <nav aria-label="Menú principal">
         <a href="index.html#todo">Inicio</a>
+        <a href="index.html#ofertas">Ofertas</a>
         <a href="index.html#guias">Guías</a>
         <a href="index.html#gratis">Gratis</a>
         <a href="index.html#rebajas">Rebajas</a>
@@ -51,6 +52,17 @@
           <div class="botones">
             <a class="boton boton-principal" href="#gratis">🎁 Juegos gratis</a>
             <a class="boton boton-secundario" href="#guias">Ver guías</a>
+          </div>
+        </div>
+
+        <div class="portada diapo diapo-ofertas" role="group" aria-roledescription="diapositiva" data-caduca="2026-12-10T18:00:00+01:00">
+          <img class="diapo-imagen" src="img/diapo-ofertas.svg" alt="" width="320" height="240">
+          <span class="diapo-etiqueta">Ofertas de la semana · PC</span>
+          <h2 class="titular">Oficial o reventa:<br><span>¿dónde sale más barato?</span></h2>
+          <p>Cyberpunk 2077 a <strong>17,99 €</strong> en Steam, Resident Evil 4 a <strong>9,99 €</strong>, Hollow Knight a <strong>7,39 €</strong>… y comparado con lo más barato en tiendas de reventa, con el <strong>chollazo</strong> marcado.</p>
+          <div class="botones">
+            <a class="boton boton-principal" href="#ofertas">🔥 Ver las ofertas</a>
+            <a class="boton boton-secundario" href="articulos/tiendas-claves-fiables.html">¿Es segura la reventa?</a>
           </div>
         </div>
 
@@ -84,7 +96,7 @@
           <h2 class="titular">Los juegos de<br><span>PS Plus Essential</span></h2>
           <p><strong>Tony Hawk's Pro Skater 3+4</strong>, <strong>Dragon Ball Xenoverse 2</strong> y <strong>Amnesia: The Bunker</strong> (este último, de PS4). Si tienes PS Plus, añádelos a tu biblioteca antes de principios de enero.</p>
           <div class="botones">
-            <a class="boton boton-principal" href="articulos/ahorrar-juegos-ps5.html">¿Qué plan de PS Plus me compensa?</a>
+            <a class="boton boton-principal" href="articulos/ps-plus-niveles-precios.html">¿Qué plan de PS Plus me compensa?</a>
           </div>
         </div>
 
@@ -115,6 +127,87 @@
       <span>Mira todas las fechas de 2027 →</span>
     </a>
 
+    <!-- Ofertas de la semana. Cada .oferta con data-caduca desaparece sola cuando acaba la oferta de Steam.
+         Precios comprobados a mano: oficial en Steam y reventa más barata vista en ese momento. -->
+    <section id="ofertas" class="ofertas-semana" aria-labelledby="titulo-ofertas">
+      <h2 class="titulo-seccion" id="titulo-ofertas">Ofertas de la semana</h2>
+      <p class="ofertas-intro">Precio en la tienda oficial frente al más barato que hemos visto en tiendas de reventa. El <span class="sello-chollazo">Chollazo</span> marca la opción más barata. Precios comprobados el <strong>8 de diciembre de 2026</strong>: pueden cambiar en cualquier momento, así que mira el precio final antes de pagar.</p>
+      <div class="rejilla-ofertas">
+        <div class="oferta" data-caduca="2026-12-10T18:00:00+01:00">
+          <h3>Cyberpunk 2077</h3>
+          <p class="oferta-fin">Oferta de Steam hasta el 10 de diciembre</p>
+          <div class="precio-fila precio-oficial">
+            <span class="precio-tipo">Tienda oficial · Steam</span>
+            <span class="precio"><s>59,99 €</s> <strong>17,99 €</strong> <em>-70%</em></span>
+          </div>
+          <div class="precio-fila precio-reventa chollazo">
+            <span class="precio-tipo"><span class="sello-chollazo">Chollazo</span> Reventa · Kinguin</span>
+            <span class="precio">desde <strong>13,80 €</strong></span>
+            <small>Regalo de Steam, región UE. Te ahorras unos 4,19 €, pero es un mercado de reventa: <strong>revisa la valoración del vendedor</strong> antes de pagar.</small>
+          </div>
+          <a class="boton boton-principal boton-oferta-steam" href="https://store.steampowered.com/app/1091500/" target="_blank" rel="noopener noreferrer">Ver en Steam ↗</a>
+        </div>
+        <div class="oferta" data-caduca="2026-12-10T18:00:00+01:00">
+          <h3>The Witcher 3: Wild Hunt</h3>
+          <p class="oferta-fin">Oferta de Steam hasta el 10 de diciembre</p>
+          <div class="precio-fila precio-oficial">
+            <span class="precio-tipo">Tienda oficial · Steam</span>
+            <span class="precio"><s>49,99 €</s> <strong>19,99 €</strong> <em>-60%</em></span>
+          </div>
+          <div class="precio-fila precio-reventa chollazo">
+            <span class="precio-tipo"><span class="sello-chollazo">Chollazo</span> Reventa · Loaded</span>
+            <span class="precio">desde <strong>13,19 €</strong></span>
+            <small>Clave global: mira si es de Steam o de GOG. Te ahorras unos 6,80 €, pero es un mercado de reventa: <strong>revisa la valoración del vendedor</strong> antes de pagar.</small>
+          </div>
+          <a class="boton boton-principal boton-oferta-steam" href="https://store.steampowered.com/app/292030/" target="_blank" rel="noopener noreferrer">Ver en Steam ↗</a>
+        </div>
+        <div class="oferta" data-caduca="2026-12-14T18:00:00+01:00">
+          <h3>Hollow Knight</h3>
+          <p class="oferta-fin">Oferta de Steam hasta el 14 de diciembre</p>
+          <div class="precio-fila precio-oficial">
+            <span class="precio-tipo">Tienda oficial · Steam</span>
+            <span class="precio"><s>14,79 €</s> <strong>7,39 €</strong> <em>-50%</em></span>
+          </div>
+          <div class="precio-fila precio-reventa chollazo">
+            <span class="precio-tipo"><span class="sello-chollazo">Chollazo</span> Reventa · Kinguin</span>
+            <span class="precio">desde <strong>5,45 €</strong></span>
+            <small>Regalo de Steam, región UE. Te ahorras unos 1,94 €, pero es un mercado de reventa: <strong>revisa la valoración del vendedor</strong> antes de pagar.</small>
+          </div>
+          <a class="boton boton-principal boton-oferta-steam" href="https://store.steampowered.com/app/367520/" target="_blank" rel="noopener noreferrer">Ver en Steam ↗</a>
+        </div>
+        <div class="oferta" data-caduca="2026-12-17T18:00:00+01:00">
+          <h3>Resident Evil 4 (remake)</h3>
+          <p class="oferta-fin">Oferta de Steam hasta el 17 de diciembre</p>
+          <div class="precio-fila precio-oficial">
+            <span class="precio-tipo">Tienda oficial · Steam</span>
+            <span class="precio"><s>39,99 €</s> <strong>9,99 €</strong> <em>-75%</em></span>
+          </div>
+          <div class="precio-fila precio-reventa chollazo">
+            <span class="precio-tipo"><span class="sello-chollazo">Chollazo</span> Reventa · Eneba</span>
+            <span class="precio">desde <strong>6,99 €</strong></span>
+            <small>Clave de Steam, región Europa. Te ahorras unos 3,00 €, pero es un mercado de reventa: <strong>revisa la valoración del vendedor</strong> antes de pagar.</small>
+          </div>
+          <a class="boton boton-principal boton-oferta-steam" href="https://store.steampowered.com/app/2050650/" target="_blank" rel="noopener noreferrer">Ver en Steam ↗</a>
+        </div>
+        <div class="oferta" data-caduca="2026-12-17T18:00:00+01:00">
+          <h3>Monster Hunter: World</h3>
+          <p class="oferta-fin">Oferta de Steam hasta el 17 de diciembre</p>
+          <div class="precio-fila precio-oficial">
+            <span class="precio-tipo">Tienda oficial · Steam</span>
+            <span class="precio"><s>29,99 €</s> <strong>7,79 €</strong> <em>-74%</em></span>
+          </div>
+          <div class="precio-fila precio-reventa chollazo">
+            <span class="precio-tipo"><span class="sello-chollazo">Chollazo</span> Reventa · Kinguin</span>
+            <span class="precio">desde <strong>5,18 €</strong></span>
+            <small>Clave de Steam, región Europa. Te ahorras unos 2,61 €, pero es un mercado de reventa: <strong>revisa la valoración del vendedor</strong> antes de pagar.</small>
+          </div>
+          <a class="boton boton-principal boton-oferta-steam" href="https://store.steampowered.com/app/582010/" target="_blank" rel="noopener noreferrer">Ver en Steam ↗</a>
+        </div>
+      </div>
+      <p class="ofertas-nota">¿Reventa o tienda oficial? En Steam tienes <a href="articulos/devoluciones-steam.html">devoluciones</a> y cero riesgo; en reventa pagas menos, pero dependes del vendedor. Te lo explicamos en <a href="articulos/tiendas-claves-fiables.html">qué tiendas de claves son fiables</a>.</p>
+      <p class="vacio-ofertas" hidden>Las ofertas de esta semana ya han terminado. ¡Estamos preparando las siguientes!</p>
+    </section>
+
     <section class="categorias" aria-label="Categorías">
       <h2 class="titulo-seccion">Explora por categoría</h2>
       <div class="rejilla-categorias">
@@ -140,6 +233,30 @@
 
       <div class="rejilla">
         <!-- data-cat: categorías del artículo separadas por espacios (guias, gratis, rebajas, pc, ps5, switch) -->
+        <div class="tarjeta" data-cat="rebajas pc">
+          <a href="articulos/trucos-rebajas-steam.html"><img src="img/trucos-rebajas.svg" alt="" loading="lazy"></a>
+          <div class="cuerpo">
+            <span class="etiqueta etq-rebajas">Rebajas</span>
+            <h2><a href="articulos/trucos-rebajas-steam.html">Rebajas de Steam: 10 trucos para aprovecharlas sin gastar de más</a></h2>
+            <p>Lista de deseados, mínimo histórico, packs y el truco del reembolso si compraste justo antes.</p>
+          </div>
+        </div>
+        <div class="tarjeta" data-cat="guias ps5">
+          <a href="articulos/ps-plus-niveles-precios.html"><img src="img/ps-plus-niveles.svg" alt="" loading="lazy"></a>
+          <div class="cuerpo">
+            <span class="etiqueta etq-guias">Guía · PS5</span>
+            <h2><a href="articulos/ps-plus-niveles-precios.html">PS Plus en España: precios de Essential, Extra y Premium</a></h2>
+            <p>Qué incluye cada nivel, cuál te compensa y cómo pagar menos por la suscripción.</p>
+          </div>
+        </div>
+        <div class="tarjeta" data-cat="guias pc">
+          <a href="articulos/activar-claves-steam.html"><img src="img/activar-clave.svg" alt="" loading="lazy"></a>
+          <div class="cuerpo">
+            <span class="etiqueta etq-guias">Guía</span>
+            <h2><a href="articulos/activar-claves-steam.html">Claves de Steam: qué son y cómo activarlas paso a paso</a></h2>
+            <p>Clave, regalo o cuenta: diferencias, riesgos y qué hacer si la clave no funciona.</p>
+          </div>
+        </div>
         <div class="tarjeta" data-cat="guias pc">
           <a href="articulos/como-comprar-juegos-pc-baratos.html"><img src="img/comprar-baratos.svg" alt="" loading="lazy"></a>
           <div class="cuerpo">
@@ -274,6 +391,7 @@
   </footer>
 
   <script src="js/filtro.js"></script>
+  <script src="js/ofertas.js"></script>
   <script src="js/carrusel.js"></script>
 </body>
 </html>
