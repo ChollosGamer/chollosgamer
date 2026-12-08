@@ -360,4 +360,5 @@ footer.pie { background: #080c1c; border-top: 2px solid var(--acento); }
 .juego div { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; }
 .juego strong { color: #fff; }
 .juego span { color: var(--texto-suave); font-size: .9rem; }
-.juego small { color: #fb923c; font-size: .78rem; font-weight: 700; }
+.juego small { color: #fb923c; font-size: .78rem; font-weight: 700; }.diapo-trio { width: 390px; border-radius: 8px; }
+@media (max-width: 900px) { .diapo-trio { width: 100%; max-width: 360px; } }
