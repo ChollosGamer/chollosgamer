@@ -587,3 +587,9 @@ html.navidad footer.pie::before {
 .rebajas-mejores { margin: 28px 0; padding: 18px 22px; border: 2px dashed rgba(249, 115, 22, .6); border-radius: 14px; background: rgba(249, 115, 22, .07); }
 .rebajas-mejores h2 { margin-top: 0; }
 .oferta-texto { margin: 0; font-size: .9rem; line-height: 1.5; color: var(--texto-suave); }
+/* Artículo destacado: separado del resto y con su etiqueta */
+@media (min-width: 900px) {
+  .rejilla > .tarjeta:first-child { margin-bottom: 26px; position: relative; overflow: visible; }
+  .rejilla > .tarjeta:first-child::after { content: ""; position: absolute; left: 0; right: 0; bottom: -27px; height: 2px; background: linear-gradient(90deg, transparent, rgba(249, 115, 22, .55), transparent); }
+}
+.rejilla > .tarjeta:first-child .cuerpo::before { content: "★ Destacado"; align-self: flex-start; margin-bottom: 10px; padding: 4px 12px; font: 900 italic .8rem "CG Display", system-ui, sans-serif; letter-spacing: .02em; color: #0b1533; background: #f97316; transform: skewX(-10deg); }
