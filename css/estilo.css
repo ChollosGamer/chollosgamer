@@ -341,12 +341,12 @@ footer.pie { background: #080c1c; border-top: 2px solid var(--acento); }
   filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .45));
 }
 .diapo > :not(.diapo-imagen) { position: relative; }
-@media (min-width: 901px) { .diapo { padding-right: 360px; } }
+@media (min-width: 901px) { .diapo { padding-right: 440px; } }
 @media (max-width: 900px) {
   .diapo-imagen { position: static; transform: none; display: block; width: 190px; margin: -10px auto 8px; }
 }
 /* Imágenes oficiales de prensa en el carrusel */
-.diapo-foto { width: 330px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 2px solid rgba(249, 115, 22, .8); }
+.diapo-foto { width: 390px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; border: 2px solid rgba(249, 115, 22, .8); }
 .diapo-logo { width: 330px; }
 .diapo .diapo-credito { position: absolute; right: 40px; bottom: 22px; font-size: .7rem; color: #9fabcb; }
 @media (max-width: 900px) {
