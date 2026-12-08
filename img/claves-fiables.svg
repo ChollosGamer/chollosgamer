@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1533"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><circle cx="300" cy="20" r="60" fill="#f97316" opacity=".16"/><circle cx="20" cy="170" r="55" fill="#fff" opacity=".07"/>
+<g transform="translate(40 50)"><circle cx="30" cy="40" r="26" fill="none" stroke="#fbbf24" stroke-width="12"/><rect x="52" y="34" width="70" height="12" rx="3" fill="#fbbf24"/><rect x="96" y="44" width="10" height="18" rx="2" fill="#fbbf24"/><rect x="112" y="44" width="10" height="12" rx="2" fill="#fbbf24"/></g>
+<path d="M232 36 l38 14 v28 q0 34-38 50 q-38-16-38-50 v-28 z" fill="#fff"/><path d="M214 82 l12 12 l24 -26" fill="none" stroke="#16a34a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="40" y="134" width="126" height="28" rx="14" fill="#f97316"/><text x="103" y="153" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="800" fill="#0b1533" text-anchor="middle">CLAVE OFICIAL</text>
+<rect x="196" y="140" width="72" height="26" rx="13" fill="#fff"/><text x="232" y="158" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13" font-weight="800" fill="#0b1533" text-anchor="middle">REGIÓN UE</text>
+</svg>

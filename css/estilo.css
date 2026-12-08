@@ -292,3 +292,44 @@ article.articulo tbody tr:nth-child(even) { background: rgba(255, 255, 255, .03)
 
 footer.pie { background: #080c1c; border-top: 2px solid var(--acento); }
 .numero-404 { text-shadow: 0 0 30px rgba(249, 115, 22, .6); }
+
+/* Carrusel de la portada */
+.carrusel { position: relative; margin: 28px 0 24px; }
+.diapositivas { display: grid; }
+.diapo { grid-area: 1 / 1; margin: 0; padding-bottom: 64px; transition: opacity .5s, visibility .5s; }
+.diapo:not(.activa) { opacity: 0; visibility: hidden; }
+.portada .titular { font-size: 3rem; line-height: 1.1; margin: 0 0 12px; font-weight: 900; text-transform: uppercase; font-style: italic; letter-spacing: -.01em; text-shadow: 0 4px 24px rgba(0, 0, 0, .4); }
+.portada .titular span { color: #fb923c; text-shadow: 0 0 24px rgba(249, 115, 22, .55); }
+.portada p strong { color: #fff; }
+.diapo-etiqueta {
+  display: inline-block; margin-bottom: 12px; padding: 3px 10px; font-size: .78rem; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .08em; color: #0b1533; background: #fb923c;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+.diapo-gratis::after { content: "🎁"; }
+.diapo-regalo::after { content: "🎄"; }
+.diapo-ps::after { content: "🕹️"; }
+.diapo-premios::after { content: "🏆"; }
+.carrusel-controles {
+  position: absolute; left: 40px; bottom: 18px; z-index: 2;
+  display: flex; align-items: center; gap: 10px;
+}
+.carrusel-controles[hidden] { display: none; }
+.carrusel-flecha, .carrusel-pausa {
+  width: 34px; height: 34px; border: 1px solid rgba(255, 255, 255, .35); background: rgba(9, 14, 31, .6);
+  color: #fff; font-size: 1.2rem; line-height: 1; cursor: pointer; border-radius: 50%;
+}
+.carrusel-pausa { font-size: .7rem; margin-left: 6px; }
+.carrusel-flecha:hover, .carrusel-pausa:hover { background: var(--acento); color: #0b1533; border-color: var(--acento); }
+.carrusel-puntos { display: flex; gap: 6px; }
+.carrusel-punto {
+  width: 12px; height: 12px; padding: 0; border: 0; cursor: pointer;
+  background: rgba(255, 255, 255, .35); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.carrusel-punto[aria-current="true"] { background: #fb923c; transform: scale(1.3); }
+.carrusel button:focus-visible { outline: 3px solid #fb923c; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .portada .titular { font-size: 2rem; }
+  .carrusel-controles { left: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .diapo { transition: none; } }

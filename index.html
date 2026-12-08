@@ -38,12 +38,64 @@
   </header>
 
   <main class="contenedor">
-    <section class="portada">
-      <h1>Juega más,<br><span>paga menos</span></h1>
-      <p>Ofertas de videojuegos de PC y consola, juegos gratis y guías para ahorrar, revisadas y explicadas en español.</p>
-      <div class="botones">
-        <a class="boton boton-principal" href="#gratis">🎁 Juegos gratis</a>
-        <a class="boton boton-secundario" href="#guias">Ver guías</a>
+    <!-- Carrusel de la portada. Cada diapositiva con data-caduca desaparece sola a partir de esa fecha y hora (hora de Madrid).
+         Para añadir una: copiar un bloque <div class="portada diapo ...">, cambiar textos, enlaces y data-caduca. -->
+    <section class="carrusel" aria-roledescription="carrusel" aria-label="Destacados de hoy">
+      <div class="diapositivas">
+        <div class="portada diapo activa" role="group" aria-roledescription="diapositiva">
+          <h1 class="titular">Juega más,<br><span>paga menos</span></h1>
+          <p>Ofertas de videojuegos de PC y consola, juegos gratis y guías para ahorrar, revisadas y explicadas en español.</p>
+          <div class="botones">
+            <a class="boton boton-principal" href="#gratis">🎁 Juegos gratis</a>
+            <a class="boton boton-secundario" href="#guias">Ver guías</a>
+          </div>
+        </div>
+
+        <div class="portada diapo diapo-gratis" role="group" aria-roledescription="diapositiva" data-caduca="2026-12-10T17:00:00+01:00">
+          <span class="diapo-etiqueta">Gratis esta semana · PC</span>
+          <h2 class="titular">Strange Antiquities,<br><span>gratis en Epic</span></h2>
+          <p>Puzles y misterio en una tienda de objetos ocultistas, secuela de Strange Horticulture. Si lo reclamas antes del <strong>jueves 10 de diciembre a las 17:00</strong>, es tuyo para siempre.</p>
+          <div class="botones">
+            <a class="boton boton-principal" href="https://store.epicgames.com/es-ES/p/strange-antiquities-e37660" target="_blank" rel="noopener noreferrer">Reclamar en Epic ↗</a>
+            <a class="boton boton-secundario" href="articulos/juegos-gratis-pc-donde-conseguirlos.html">Más juegos gratis</a>
+          </div>
+        </div>
+
+        <div class="portada diapo diapo-regalo" role="group" aria-roledescription="diapositiva" data-caduca="2027-01-08T00:00:00+01:00">
+          <span class="diapo-etiqueta">Navidad en Epic</span>
+          <h2 class="titular">Un juego gratis<br><span>cada día</span></h2>
+          <p>Desde el <strong>10 de diciembre</strong>, Epic Games Store regala un "juego misterioso" cada 24 horas durante las fiestas. Cada uno solo dura un día: entra a diario para no perderte ninguno.</p>
+          <div class="botones">
+            <a class="boton boton-principal" href="https://store.epicgames.com/es-ES/free-games" target="_blank" rel="noopener noreferrer">Ver juegos gratis de Epic ↗</a>
+            <a class="boton boton-secundario" href="articulos/juegos-gratis-pc-donde-conseguirlos.html">Cómo funciona</a>
+          </div>
+        </div>
+
+        <div class="portada diapo diapo-ps" role="group" aria-roledescription="diapositiva" data-caduca="2027-01-05T00:00:00+01:00">
+          <span class="diapo-etiqueta">PS Plus · Diciembre</span>
+          <h2 class="titular">Los juegos de<br><span>PS Plus Essential</span></h2>
+          <p><strong>Tony Hawk's Pro Skater 3+4</strong>, <strong>Dragon Ball Xenoverse 2</strong> y <strong>Amnesia: The Bunker</strong> (este último, de PS4). Si tienes PS Plus, añádelos a tu biblioteca antes de principios de enero.</p>
+          <div class="botones">
+            <a class="boton boton-principal" href="articulos/ahorrar-juegos-ps5.html">¿Qué plan de PS Plus me compensa?</a>
+          </div>
+        </div>
+
+        <div class="portada diapo diapo-premios" role="group" aria-roledescription="diapositiva" data-caduca="2026-12-11T12:00:00+01:00">
+          <span class="diapo-etiqueta">Noticia · Esta semana</span>
+          <h2 class="titular">The Game Awards<br><span>el jueves 10</span></h2>
+          <p>La gala de los premios del año se emite en la madrugada del jueves 10 al viernes 11 (hacia la 1:30, hora peninsular). Suele traer anuncios de juegos y rebajas en las tiendas digitales.</p>
+          <div class="botones">
+            <a class="boton boton-principal" href="https://thegameawards.com/" target="_blank" rel="noopener noreferrer">Web oficial ↗</a>
+            <a class="boton boton-secundario" href="articulos/como-saber-si-una-oferta-es-buena.html">Cómo detectar una buena oferta</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="carrusel-controles" hidden>
+        <button type="button" class="carrusel-flecha" data-accion="anterior" aria-label="Diapositiva anterior">‹</button>
+        <div class="carrusel-puntos"></div>
+        <button type="button" class="carrusel-flecha" data-accion="siguiente" aria-label="Diapositiva siguiente">›</button>
+        <button type="button" class="carrusel-pausa" aria-label="Pausar el carrusel">❚❚</button>
       </div>
     </section>
 
@@ -134,6 +186,30 @@
             <p>Ofertas de la eShop, juegos en físico, retrocompatibilidad y Nintendo Switch Online.</p>
           </div>
         </div>
+        <div class="tarjeta" data-cat="gratis pc">
+          <a href="articulos/juegos-gratis-epic-games.html"><img src="img/epic-gratis.svg" alt="" loading="lazy"></a>
+          <div class="cuerpo">
+            <span class="etiqueta etq-gratis">Gratis</span>
+            <h2><a href="articulos/juegos-gratis-epic-games.html">Juegos gratis de Epic Games Store: cómo funcionan</a></h2>
+            <p>A qué hora cambian, cómo reclamarlos sin tarjeta y el juego gratis diario de Navidad.</p>
+          </div>
+        </div>
+        <div class="tarjeta" data-cat="guias pc">
+          <a href="articulos/xbox-game-pass-precios.html"><img src="img/game-pass.svg" alt="" loading="lazy"></a>
+          <div class="cuerpo">
+            <span class="etiqueta etq-guias">Guía · Xbox y PC</span>
+            <h2><a href="articulos/xbox-game-pass-precios.html">Xbox Game Pass en España: precios y qué plan te compensa</a></h2>
+            <p>Essential, Premium, PC Game Pass y Ultimate comparados, con trucos para pagar menos.</p>
+          </div>
+        </div>
+        <div class="tarjeta" data-cat="guias pc">
+          <a href="articulos/tiendas-claves-fiables.html"><img src="img/claves-fiables.svg" alt="" loading="lazy"></a>
+          <div class="cuerpo">
+            <span class="etiqueta etq-guias">Guía</span>
+            <h2><a href="articulos/tiendas-claves-fiables.html">Tiendas de claves: cuáles son fiables y cómo comprar sin riesgos</a></h2>
+            <p>Tiendas autorizadas o de reventa, regiones, devoluciones y qué mirar antes de pagar.</p>
+          </div>
+        </div>
         <!-- Nuevos artículos: copiar una tarjeta y cambiar data-cat, enlace, imagen, título y resumen -->
       </div>
 
@@ -156,5 +232,6 @@
   </footer>
 
   <script src="js/filtro.js"></script>
+  <script src="js/carrusel.js"></script>
 </body>
 </html>
