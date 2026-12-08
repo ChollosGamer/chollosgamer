@@ -397,3 +397,10 @@ footer.pie { background: #080c1c; border-top: 2px solid var(--acento); }
 .vacio-ofertas { background: var(--panel); border: 1px dashed var(--borde); border-radius: 12px; padding: 22px; text-align: center; color: var(--texto-suave); }
 .rejilla-ofertas[hidden] { display: none; }
 article.articulo h3 { margin: 1.4em 0 .3em; font-size: 1.1rem; color: #fb923c; }
+/* Página de rebajas de Steam: cuenta atrás y fichas de oferta dentro de un artículo */
+.cuenta-atras { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; background: var(--panel); border: 1px solid var(--acento); box-shadow: var(--neon); border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
+.cuenta-atras strong { font-size: 1.25rem; color: #fff; }
+.cuenta-atras span { color: var(--texto-suave); font-size: .9rem; }
+article.articulo .rejilla-ofertas { margin: 18px 0 8px; }
+article.articulo .oferta h3 { margin: 0; color: #fff; font-size: 1.1rem; }
+.oferta-objetivo { margin: -4px 0 0; font-size: .85rem; color: #fde68a; }
