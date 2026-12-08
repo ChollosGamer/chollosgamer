@@ -16,10 +16,8 @@
   var controles = carrusel.querySelector('.carrusel-controles');
   var puntos = carrusel.querySelector('.carrusel-puntos');
   var botonPausa = carrusel.querySelector('.carrusel-pausa');
-  var sinMovimiento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var actual = 0;
-  var pausado = sinMovimiento;
-  var encima = false;
+  var pausado = false;
   var temporizador = null;
   var INTERVALO = 7000;
 
@@ -52,7 +50,7 @@
   function reiniciar() {
     clearInterval(temporizador);
     temporizador = null;
-    if (!pausado && !encima) temporizador = setInterval(function () { mostrar(actual + 1); }, INTERVALO);
+    if (!pausado) temporizador = setInterval(function () { mostrar(actual + 1); }, INTERVALO);
     carrusel.querySelector('.diapositivas').setAttribute('aria-live', pausado ? 'polite' : 'off');
   }
 
@@ -64,14 +62,6 @@
   carrusel.querySelector('[data-accion="anterior"]').addEventListener('click', function () { mostrar(actual - 1); reiniciar(); });
   carrusel.querySelector('[data-accion="siguiente"]').addEventListener('click', function () { mostrar(actual + 1); reiniciar(); });
   botonPausa.addEventListener('click', function () { pausado = !pausado; actualizarPausa(); reiniciar(); });
-
-  // Se para mientras el ratón o el foco del teclado están dentro
-  carrusel.addEventListener('mouseenter', function () { encima = true; reiniciar(); });
-  carrusel.addEventListener('mouseleave', function () { encima = false; reiniciar(); });
-  carrusel.addEventListener('focusin', function () { encima = true; reiniciar(); });
-  carrusel.addEventListener('focusout', function (e) {
-    if (!carrusel.contains(e.relatedTarget)) { encima = false; reiniciar(); }
-  });
 
   // Deslizar con el dedo en el móvil
   var inicioX = null;
