@@ -433,3 +433,4 @@ footer.pie a.boton-telegram:hover, footer.pie a.boton-telegram:focus-visible { b
 .intro-categoria { color: var(--texto-suave); max-width: 760px; margin: 0 0 24px; font-size: 1.05rem; }
 .pagina-categoria .destacado { margin: 8px 0 32px; }
 .pagina-categoria .bloque-articulos { margin-top: 8px; }
+.tabla-precios td strong { white-space: nowrap; }
