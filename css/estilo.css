@@ -144,7 +144,7 @@ article.articulo h1 { font-size: 2rem; line-height: 1.25; margin-top: 0; }
 article.articulo .meta { color: var(--texto-suave); font-size: .9rem; }
 article.articulo h2 { margin-top: 2em; color: #0b1533; }
 
-article.articulo .imagen-portada { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 10px; margin: 8px 0 20px; }
+article.articulo .imagen-portada { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 10px; margin: 8px 0 20px; }
 article.articulo figure { margin: 24px 0; }
 article.articulo figure img { display: block; width: 100%; height: auto; }
 article.articulo figcaption { color: var(--texto-suave); font-size: .85rem; text-align: center; margin-top: 6px; }
@@ -594,3 +594,40 @@ html.navidad footer.pie::before {
 }
 .rejilla > .tarjeta:first-child .cuerpo::before { content: "★ Destacado"; align-self: flex-start; margin-bottom: 10px; padding: 4px 12px; font: 900 italic .8rem "CG Display", system-ui, sans-serif; letter-spacing: .02em; color: #0b1533; background: #f97316; transform: skewX(-10deg); }
 .sin-oferta { opacity: .75; } .sin-oferta .precio { font-size: .9rem; color: var(--texto-suave); }
+
+/* ===== Pulido (dic 2026): más ancho en pantallas grandes, nieve más suave y tarjetas de oferta con más aire ===== */
+@media (min-width: 1400px) { :root { --ancho: 1200px; } }
+@media (min-width: 1000px) { .ofertas-compactas .rejilla-ofertas { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* Nieve de las franjas (Telegram) y del pie: más baja y menos blanca */
+html.navidad .destacado::before {
+  top: -7px; height: 15px; opacity: .78;
+  filter: none;
+}
+html.navidad footer.pie { margin-top: 48px; }
+html.navidad footer.pie::before {
+  top: -26px; height: 28px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 28' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q80 4 170 15 T330 11 T480 17 T600 9 V28 H0Z' fill='%23c9d6ee' fill-opacity='.3'/%3E%3Cpath d='M0 24 Q120 14 240 22 T460 20 T600 18 V28 H0Z' fill='%23dfe7f6' fill-opacity='.5'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+}
+
+/* Tarjetas de oferta: bloques separados y botones claros */
+.oferta { gap: 12px; }
+.precio-fila { padding: 12px 14px; gap: 6px 10px; }
+.precio-fila .precio-tipo { flex-basis: 100%; }
+.precio-fila .enlace-afiliado {
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 6px; padding: 6px 12px;
+  border: 1px solid rgba(251, 146, 60, .7); border-radius: 6px; background: rgba(249, 115, 22, .1); white-space: nowrap;
+}
+.precio-fila .enlace-afiliado:hover, .precio-fila .enlace-afiliado:focus-visible { background: var(--acento); border-color: var(--acento); color: #0b1533; }
+.precio-fila .marca-afiliado { flex-basis: 100%; margin-top: -2px; }
+.ofertas-compactas .oferta { gap: 11px; padding-bottom: 16px; }
+.ofertas-compactas .oferta-fin { margin-top: -4px; }
+.ofertas-compactas .precio-fila { padding: 10px 11px; gap: 4px 6px; }
+.ofertas-compactas .precio-fila .enlace-afiliado { width: 100%; box-sizing: border-box; padding: 6px 4px; font-size: .74rem; white-space: normal; text-align: center; }
+.ofertas-compactas .boton-oferta-steam { align-self: stretch; text-align: center; margin-top: auto; padding: 10px; }
+
+/* Filtros de guías más visibles */
+.filtros { gap: 10px; }
+.filtro { padding: 8px 16px; font-weight: 800; border-width: 2px; }
+.filtro:focus-visible { outline: 3px solid #fb923c; outline-offset: 2px; }
+@media (max-width: 520px) { .ofertas-compactas .boton-oferta-steam { padding: 10px 4px; font-size: .78rem; white-space: nowrap; } }

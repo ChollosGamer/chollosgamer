@@ -13,8 +13,10 @@ if (/\/index\.html$/.test(location.pathname) && window.history && history.replac
     var cat = location.hash.replace('#', '');
     if (validos.indexOf(cat) === -1) cat = 'todo';
     var visibles = 0;
+    // En Navidad, con "Todo", las guías que ya salen en el bloque "Navidad gamer" no se repiten aquí
+    var ocultarNavidad = cat === 'todo' && document.documentElement.classList.contains('navidad');
     tarjetas.forEach(function (t) {
-      var ok = cat === 'todo' || (t.dataset.cat || '').split(' ').indexOf(cat) !== -1;
+      var ok = (cat === 'todo' || (t.dataset.cat || '').split(' ').indexOf(cat) !== -1) && !(ocultarNavidad && t.hasAttribute('data-navidad'));
       t.hidden = !ok;
       if (ok) visibles++;
     });
