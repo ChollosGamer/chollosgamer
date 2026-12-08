@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1533"/><stop offset="1" stop-color="#14532d"/></linearGradient></defs><rect width="320" height="180" fill="url(#g)"/><circle cx="290" cy="20" r="60" fill="#fff" opacity=".07"/><circle cx="30" cy="165" r="50" fill="#f97316" opacity=".18"/>
+<rect x="34" y="74" width="96" height="76" rx="6" fill="#dc2626"/><rect x="28" y="58" width="108" height="24" rx="6" fill="#ef4444"/><rect x="74" y="58" width="16" height="92" fill="#fbbf24"/>
+<path d="M82 58 q-28-28-32-6 q-2 10 32 6 q34 4 32-6 q-4-22-32 6z" fill="#fbbf24"/>
+<text x="230" y="78" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="800" fill="#fff" text-anchor="middle">JUEGOS DE PC</text>
+<text x="230" y="124" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="40" font-weight="900" font-style="italic" fill="#fb923c" text-anchor="middle">&lt; 10 €</text>
+<rect x="160" y="138" width="140" height="24" rx="12" fill="#fff"/><text x="230" y="155" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="11" font-weight="800" fill="#14532d" text-anchor="middle">REGALOS DE NAVIDAD</text>
+</svg>

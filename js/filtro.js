@@ -1,4 +1,8 @@
-// Filtro de artículos por categoría usando el # de la dirección (index.html#guias, #gratis...)
+// Si alguien entra por /index.html, mostrar la dirección limpia (chollosgamer.es/) sin recargar la página.
+if (/\/index\.html$/.test(location.pathname) && window.history && history.replaceState) {
+  history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
+}
+// Filtro de artículos por categoría usando el # de la dirección (/#guias, /#gratis...)
 (function () {
   var validos = ['todo', 'guias', 'gratis', 'rebajas', 'pc', 'ps5', 'switch'];
   var tarjetas = document.querySelectorAll('.rejilla .tarjeta');

@@ -404,3 +404,19 @@ article.articulo h3 { margin: 1.4em 0 .3em; font-size: 1.1rem; color: #fb923c; }
 article.articulo .rejilla-ofertas { margin: 18px 0 8px; }
 article.articulo .oferta h3 { margin: 0; color: #fff; font-size: 1.1rem; }
 .oferta-objetivo { margin: -4px 0 0; font-size: .85rem; color: #fde68a; }
+/* Juegos gratis de la semana y tablas de precios de las guías de regalos */
+.gratis-semana .oferta-fin strong { color: #fde68a; }
+.gratis-imagen { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+.credito-imagen { margin-top: -6px; font-size: .7rem; color: var(--texto-suave); }
+.gratis-texto { margin: 0; font-size: .9rem; color: var(--texto-suave); }
+.tabla-precios td { vertical-align: top; }
+.tabla-precios small { color: var(--texto-suave); }
+.tabla-precios .sello-chollazo { margin-bottom: 4px; }
+@media (max-width: 640px) {
+  .tabla-precios thead { display: none; }
+  article.articulo .tabla-precios { min-width: 0; }
+  .tabla-precios, .tabla-precios tbody, .tabla-precios tr, .tabla-precios td { display: block; width: 100%; box-sizing: border-box; }
+  .tabla-precios tr { border: 1px solid var(--borde); border-radius: 10px; margin-bottom: 12px; padding: 6px 0; background: var(--panel); }
+  article.articulo .tabla-precios td { border: 0; padding: 6px 12px; }
+  .tabla-precios td[data-label]:not(:first-child)::before { content: attr(data-label) ": "; display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); }
+}

@@ -1,0 +1,16 @@
+// Juegos gratis de la semana: oculta los que ya han caducado (data-caduca) y avisa si no queda ninguno.
+(function () {
+  var seccion = document.getElementById('gratis-semana');
+  if (!seccion) return;
+  var ahora = Date.now();
+  var quedan = 0;
+  seccion.querySelectorAll('.gratis-item').forEach(function (o) {
+    var fin = Date.parse(o.dataset.caduca || '');
+    if (!isNaN(fin) && fin <= ahora) o.hidden = true; else quedan++;
+  });
+  if (quedan === 0) {
+    seccion.querySelector('.rejilla-ofertas').hidden = true;
+    var aviso = seccion.querySelector('.vacio-ofertas');
+    if (aviso) aviso.hidden = false;
+  }
+})();

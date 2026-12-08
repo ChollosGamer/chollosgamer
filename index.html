@@ -29,13 +29,13 @@
 <body>
   <header class="cabecera">
     <div class="contenedor">
-      <a class="logo" href="index.html"><img class="logo-icono" src="img/logo.svg" alt="" width="34" height="34">Chollos<span>Gamer</span></a>
+      <a class="logo" href="/"><img class="logo-icono" src="img/logo.svg" alt="" width="34" height="34">Chollos<span>Gamer</span></a>
       <nav aria-label="Menú principal">
-        <a href="index.html#todo">Inicio</a>
-        <a href="index.html#ofertas">Ofertas</a>
-        <a href="index.html#guias">Guías</a>
-        <a href="index.html#gratis">Gratis</a>
-        <a href="index.html#rebajas">Rebajas</a>
+        <a href="/">Inicio</a>
+        <a href="/#ofertas">Ofertas</a>
+        <a href="/#guias">Guías</a>
+        <a href="/#gratis">Gratis</a>
+        <a href="/#rebajas">Rebajas</a>
         <a href="sobre-nosotros.html">Nosotros</a>
       </nav>
     </div>
@@ -48,7 +48,7 @@
       <div class="diapositivas">
         <div class="portada diapo activa" role="group" aria-roledescription="diapositiva">
           <img class="diapo-imagen" src="img/diapo-portada.svg" alt="" width="320" height="240">
-          <h1 class="titular">Juega más,<br><span>paga menos</span></h1>
+          <h1 class="titular">Ofertas de videojuegos:<br><span>juega más, paga menos</span></h1>
           <p>Ofertas de videojuegos de PC y consola, juegos gratis y guías para ahorrar, revisadas y explicadas en español.</p>
           <div class="botones">
             <a class="boton boton-principal" href="#gratis">🎁 Juegos gratis</a>
@@ -76,6 +76,17 @@
           <div class="botones">
             <a class="boton boton-principal" href="https://store.epicgames.com/es-ES/p/strange-antiquities-e37660" target="_blank" rel="noopener noreferrer">Reclamar en Epic ↗</a>
             <a class="boton boton-secundario" href="articulos/juegos-gratis-pc-donde-conseguirlos.html">Más juegos gratis</a>
+          </div>
+        </div>
+
+        <div class="portada diapo diapo-regalo" role="group" aria-roledescription="diapositiva" data-caduca="2027-01-06T00:00:00+01:00">
+          <img class="diapo-imagen" src="img/regalos-menos-10.svg" alt="" width="320" height="180">
+          <span class="diapo-etiqueta">Regalos de Navidad</span>
+          <h2 class="titular">Juegos de PC<br><span>por menos de 10 €</span></h2>
+          <p>Terraria, Portal 2, Balatro, Hollow Knight… <strong>12 juegos</strong> con críticas excelentes y el precio más barato marcado. Y si no sabes qué regalar, tarjetas regalo por menos de su valor.</p>
+          <div class="botones">
+            <a class="boton boton-principal" href="articulos/juegos-pc-menos-10-euros.html">🎄 Ver los 12 juegos</a>
+            <a class="boton boton-secundario" href="articulos/regalos-gamers-navidad.html">Más ideas de regalo</a>
           </div>
         </div>
 
@@ -225,6 +236,39 @@
       </div>
       <p class="ofertas-nota">¿Reventa o tienda oficial? En Steam tienes <a href="articulos/devoluciones-steam.html">devoluciones</a> y cero riesgo; en reventa pagas menos, pero dependes del vendedor. Te lo explicamos en <a href="articulos/tiendas-claves-fiables.html">qué tiendas de claves son fiables</a>.</p>
       <p class="vacio-ofertas" hidden>Las ofertas de esta semana ya han terminado. ¡Estamos preparando las siguientes!</p>
+    </section>
+
+    <!-- Juegos gratis de la semana. Cada .gratis-item con data-caduca desaparece solo a esa hora (hora de Madrid).
+         Actualizar cada jueves: copiar un bloque .gratis-item y cambiar textos, enlaces y data-caduca. -->
+    <section id="gratis-semana" class="ofertas-semana gratis-semana" aria-labelledby="titulo-gratis-semana">
+      <h2 class="titulo-seccion" id="titulo-gratis-semana">Juegos gratis esta semana</h2>
+      <p class="ofertas-intro">Juegos de PC que, si los reclamas a tiempo, son tuyos para siempre. Fechas en hora peninsular española.</p>
+      <div class="rejilla-ofertas">
+        <div class="oferta gratis-item" data-caduca="2026-12-10T17:00:00+01:00">
+          <img class="gratis-imagen" src="img/noticias/strange-antiquities.png" alt="Strange Antiquities: un gato junto a velas y objetos ocultistas" width="640" height="360" loading="lazy">
+          <small class="credito-imagen">Imagen: Epic Games Store</small>
+          <span class="precio-tipo">Epic Games Store</span>
+          <h3>Strange Antiquities</h3>
+          <p class="oferta-fin">Gratis hasta el <strong>jueves 10 de diciembre a las 17:00</strong></p>
+          <a class="boton boton-principal boton-oferta-steam" href="https://store.epicgames.com/es-ES/p/strange-antiquities-e37660" target="_blank" rel="noopener noreferrer">Reclamar en Epic ↗</a>
+        </div>
+        <div class="oferta gratis-item" data-caduca="2026-12-17T17:00:00+01:00">
+          <span class="precio-tipo">Epic Games Store · Navidad</span>
+          <h3>Juego misterioso</h3>
+          <p class="oferta-fin">Desde el <strong>jueves 10 de diciembre a las 17:00</strong></p>
+          <p class="gratis-texto">Epic no desvela cuál es hasta ese momento, y después llegan más. Cada uno dura poco: entra a menudo.</p>
+          <a class="boton boton-principal boton-oferta-steam" href="https://store.epicgames.com/es-ES/free-games" target="_blank" rel="noopener noreferrer">Juegos gratis de Epic ↗</a>
+        </div>
+        <div class="oferta gratis-item" data-caduca="2027-01-06T23:59:00+01:00">
+          <span class="precio-tipo">Prime Gaming · Con Amazon Prime</span>
+          <h3>Warhammer 40,000: Space Marine y Bloodshed</h3>
+          <p class="oferta-fin">Ya disponibles. El jueves 10 llega <strong>ABRISS</strong> y el 17, <strong>The Coma 2B</strong></p>
+          <p class="gratis-texto">Se reclaman en Amazon Luna y se activan en Epic Games Store.</p>
+          <a class="boton boton-principal boton-oferta-steam" href="https://luna.amazon.es/claims/home" target="_blank" rel="noopener noreferrer">Reclamar con Prime ↗</a>
+        </div>
+      </div>
+      <p class="ofertas-nota">Calendario completo y cómo reclamarlos: <a href="articulos/juegos-gratis-semana.html">juegos gratis de la semana</a>.</p>
+      <p class="vacio-ofertas" hidden>Estamos actualizando los juegos gratis de esta semana. Mientras tanto, mira el <a href="articulos/juegos-gratis-semana.html">calendario de juegos gratis</a>.</p>
     </section>
 
     <section class="categorias" aria-label="Categorías">
@@ -396,6 +440,30 @@
             <p>Los gratuitos más jugados en PC y consola, y cómo no gastar de más en micropagos.</p>
           </div>
         </div>
+        <div class="tarjeta" data-cat="guias pc">
+          <a href="articulos/juegos-pc-menos-10-euros.html"><img src="img/regalos-menos-10.svg" alt="" loading="lazy"></a>
+          <div class="cuerpo">
+            <span class="etiqueta etq-guias">Guía · Navidad</span>
+            <h2><a href="articulos/juegos-pc-menos-10-euros.html">Regalos de Navidad: 12 juegos de PC por menos de 10 €</a></h2>
+            <p>Terraria, Portal 2, Balatro, Hollow Knight… con el precio de Steam y de Instant Gaming comparados.</p>
+          </div>
+        </div>
+        <div class="tarjeta" data-cat="guias pc ps5 switch">
+          <a href="articulos/regalos-gamers-navidad.html"><img src="img/regalos-gamers.svg" alt="" loading="lazy"></a>
+          <div class="cuerpo">
+            <span class="etiqueta etq-guias">Guía · Navidad</span>
+            <h2><a href="articulos/regalos-gamers-navidad.html">Regalos para gamers: tarjetas, suscripciones y juegos que siempre aciertan</a></h2>
+            <p>Tarjetas de PlayStation, Nintendo y Steam por menos de su valor, PS Plus y Game Pass.</p>
+          </div>
+        </div>
+        <div class="tarjeta" data-cat="gratis pc">
+          <a href="articulos/juegos-gratis-semana.html"><img src="img/gratis-semana.svg" alt="" loading="lazy"></a>
+          <div class="cuerpo">
+            <span class="etiqueta etq-gratis">Gratis</span>
+            <h2><a href="articulos/juegos-gratis-semana.html">Juegos gratis de la semana: Epic Games y Prime Gaming</a></h2>
+            <p>Los regalos de esta semana y los que vienen, con fechas en hora española.</p>
+          </div>
+        </div>
         <!-- Nuevos artículos: copiar una tarjeta y cambiar data-cat, enlace, imagen, título y resumen -->
       </div>
 
@@ -419,6 +487,7 @@
 
   <script src="js/filtro.js"></script>
   <script src="js/ofertas.js"></script>
+  <script src="js/gratis.js"></script>
   <script src="js/carrusel.js"></script>
 </body>
 </html>
