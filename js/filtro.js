@@ -9,8 +9,6 @@ if (/\/index\.html$/.test(location.pathname) && window.history && history.replac
   var filtros = document.querySelectorAll('.filtro');
   var vacio = document.querySelector('.vacio');
   if (!tarjetas.length || !vacio) return;
-  // El texto va en <template> para que Google no lo lea; se copia solo si hace falta.
-  var plantilla = vacio.querySelector('template');
   var LIMITE = 9, todasVisibles = false;
   var botonMas = document.getElementById('ver-todas-guias');
   if (botonMas) botonMas.addEventListener('click', function () { todasVisibles = true; aplicar(false); });
@@ -32,7 +30,8 @@ if (/\/index\.html$/.test(location.pathname) && window.history && history.replac
       f.classList.toggle('activo', activo);
       if (activo) f.setAttribute('aria-current', 'true'); else f.removeAttribute('aria-current');
     });
-    if (!visibles && plantilla && plantilla.parentNode) vacio.innerHTML = plantilla.innerHTML;
+    // El texto se pone desde aquí (no en el HTML) para que Google no lo lea.
+    if (!visibles) vacio.textContent = 'Todavía no hay artículos en esta categoría. ¡Estamos preparando los primeros, vuelve pronto!';
     vacio.hidden = visibles > 0;
     if (botonMas) { botonMas.hidden = !recortadas; botonMas.textContent = 'Ver todas las guías (' + (visibles + recortadas) + ')'; }
     if (desplazar && cat !== 'todo') document.getElementById('articulos').scrollIntoView({ behavior: 'smooth' });
