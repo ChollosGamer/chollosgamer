@@ -9,6 +9,8 @@ if (/\/index\.html$/.test(location.pathname) && window.history && history.replac
   var filtros = document.querySelectorAll('.filtro');
   var vacio = document.querySelector('.vacio');
   if (!tarjetas.length || !vacio) return;
+  // El texto va en <template> para que Google no lo lea; se copia solo si hace falta.
+  var plantilla = vacio.querySelector('template');
   function aplicar(desplazar) {
     var cat = location.hash.replace('#', '');
     if (validos.indexOf(cat) === -1) cat = 'todo';
@@ -25,6 +27,7 @@ if (/\/index\.html$/.test(location.pathname) && window.history && history.replac
       f.classList.toggle('activo', activo);
       if (activo) f.setAttribute('aria-current', 'true'); else f.removeAttribute('aria-current');
     });
+    if (!visibles && plantilla && plantilla.parentNode) vacio.innerHTML = plantilla.innerHTML;
     vacio.hidden = visibles > 0;
     if (desplazar && cat !== 'todo') document.getElementById('articulos').scrollIntoView({ behavior: 'smooth' });
   }
