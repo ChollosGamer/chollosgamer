@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Soluciones a errores de juegos en PC y Steam · ChollosGamer</title>
+  <title>Soluciones a errores de juegos en PC · ChollosGamer</title>
   <meta name="description" content="Guías sencillas para arreglar los errores más comunes de juegos en PC: Steam no abre, el juego se cierra al iniciar, faltan DLL, error 0xc000007b y más.">
   <!-- meta-comun -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://chollosgamer.goatcounter.com; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ChollosGamer">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:title" content="Soluciones a errores de juegos en PC y Steam">
+  <meta property="og:title" content="Soluciones a errores de juegos en PC">
   <meta property="og:description" content="Guías sencillas para arreglar los errores más comunes de juegos en PC: Steam no abre, el juego se cierra al iniciar, faltan DLL, error 0xc000007b y más.">
   <meta property="og:url" content="https://chollosgamer.es/soluciones/">
   <meta property="og:image" content="https://chollosgamer.es/img/compartir.png">
@@ -27,6 +27,7 @@
   <script src="/js/visitas.js" defer></script>
   <script src="/js/navidad.js"></script>
   <!-- /meta-comun -->
+  <script src="/js/soluciones.js" defer></script>
   <link rel="stylesheet" href="../css/estilo.css">
 </head>
 <body>
@@ -49,11 +50,23 @@
   <main class="contenedor pagina-categoria">
     <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <span>Soluciones</span></nav>
     <h1 class="titulo-categoria">Soluciones a errores de juegos</h1>
-    <p class="intro-categoria">¿Un juego no abre, se cierra solo o te sale un error raro? Aquí tienes los fallos más comunes de PC y Steam explicados en sencillo, con pasos seguros sacados de la ayuda oficial. Sin descargar nada de webs raras.</p>
+    <p class="intro-categoria">¿Un juego no abre, se cierra solo o te sale un error raro? Aquí tienes los fallos más comunes de PC explicados en sencillo, con pasos seguros sacados de la ayuda oficial. Sin descargar nada de webs raras.</p>
     <section class="bloque-articulos" aria-labelledby="lista-soluciones">
       <h2 class="titulo-seccion" id="lista-soluciones">Errores más buscados</h2>
+      <div class="buscador-soluciones">
+        <label for="busca-error">Busca tu error</label>
+        <input id="busca-error" type="search" placeholder="Escribe el error o el código, por ejemplo: dll, 0xc000007b, no abre…" autocomplete="off">
+      </div>
+      <div class="filtros filtros-soluciones" aria-label="Filtrar por tipo de error">
+        <button type="button" class="filtro activo" data-cat="todo">Todo</button>
+        <button type="button" class="filtro" data-cat="arranque">No abre o se cierra</button>
+        <button type="button" class="filtro" data-cat="dll">DLL y códigos de error</button>
+        <button type="button" class="filtro" data-cat="lanzadores">Lanzadores y tiendas</button>
+        <button type="button" class="filtro" data-cat="disco">Instalar y descargar</button>
+      </div>
+      <p class="resultado-busqueda" id="resultado-busqueda" aria-live="polite"></p>
       <div class="rejilla">
-        <div class="tarjeta">
+        <div class="tarjeta" data-cat="lanzadores" data-busca="steam launcher cliente no carga no arranca cargando">
           <a href="steam-no-abre.html"><img src="../img/soluciones/steam-no-abre.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -61,7 +74,7 @@
             <p>Se queda cargando, no hace nada o se cierra solo. Pasos sin perder tus juegos.</p>
           </div>
         </div>
-        <div class="tarjeta">
+        <div class="tarjeta" data-cat="arranque" data-busca="crash cierra se cierra pantallazo escritorio no inicia no arranca">
           <a href="juego-se-cierra-al-iniciar.html"><img src="../img/soluciones/juego-se-cierra-al-iniciar.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -69,7 +82,7 @@
             <p>Le das a Jugar y se cierra sin avisar. Las causas típicas y cómo arreglarlas.</p>
           </div>
         </div>
-        <div class="tarjeta">
+        <div class="tarjeta" data-cat="dll" data-busca="dll vcruntime140 msvcp140 visual c++ redistributable falta archivo">
           <a href="falta-msvcp140-dll.html"><img src="../img/soluciones/falta-msvcp140-dll.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -77,7 +90,7 @@
             <p>El error de DLL más común en juegos. La solución oficial y segura en 5 minutos.</p>
           </div>
         </div>
-        <div class="tarjeta">
+        <div class="tarjeta" data-cat="dll" data-busca="0xc000007b dll directx aplicacion no se ha podido iniciar correctamente codigo error">
           <a href="error-0xc000007b.html"><img src="../img/soluciones/error-0xc000007b.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -85,7 +98,7 @@
             <p>«La aplicación no se ha podido iniciar correctamente». Qué significa y cómo arreglarlo.</p>
           </div>
         </div>
-        <div class="tarjeta">
+        <div class="tarjeta" data-cat="disco" data-busca="disco escritura instalar actualizar descarga espacio permisos">
           <a href="steam-error-escritura-disco.html"><img src="../img/soluciones/steam-error-escritura-disco.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -94,6 +107,7 @@
           </div>
         </div>
       </div>
+      <p class="sin-resultados" id="sin-resultados" hidden>No tenemos todavía una guía para ese error. Prueba con otra palabra o con el código que te sale (por ejemplo, <strong>0xc000007b</strong>).</p>
     </section>
   </main>
 
