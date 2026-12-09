@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Error 0xc000007b al abrir un juego: cómo solucionarlo (2026) · ChollosGamer</title>
+  <meta name="description" content="«La aplicación no se ha podido iniciar correctamente (0xc000007b)». Qué significa y los pasos para arreglarlo en Windows 10 y 11, de más fácil a más difícil.">
+  <!-- meta-comun -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://chollosgamer.goatcounter.com; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b1533">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/icono-180.png">
+  <link rel="canonical" href="https://chollosgamer.es/soluciones/error-0xc000007b.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ChollosGamer">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Error 0xc000007b al abrir un juego: cómo solucionarlo (2026)">
+  <meta property="og:description" content="«La aplicación no se ha podido iniciar correctamente (0xc000007b)». Qué significa y los pasos para arreglarlo en Windows 10 y 11, de más fácil a más difícil.">
+  <meta property="og:url" content="https://chollosgamer.es/soluciones/error-0xc000007b.html">
+  <meta property="og:image" content="https://chollosgamer.es/img/compartir.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Error 0xc000007b al abrir un juego: cómo solucionarlo","description":"«La aplicación no se ha podido iniciar correctamente (0xc000007b)». Qué significa y los pasos para arreglarlo en Windows 10 y 11, de más fácil a más difícil.","image":"https://chollosgamer.es/img/compartir.png","dateModified":"2026-12-09","inLanguage":"es-ES","mainEntityOfPage":"https://chollosgamer.es/soluciones/error-0xc000007b.html","author":{"@type":"Organization","name":"ChollosGamer","url":"https://chollosgamer.es/"},"publisher":{"@type":"Organization","name":"ChollosGamer","logo":{"@type":"ImageObject","url":"https://chollosgamer.es/img/icono-180.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://chollosgamer.es/"},{"@type":"ListItem","position":2,"name":"Soluciones","item":"https://chollosgamer.es/soluciones/"},{"@type":"ListItem","position":3,"name":"Error 0xc000007b al abrir un juego: cómo solucionarlo","item":"https://chollosgamer.es/soluciones/error-0xc000007b.html"}]}</script>
+  <script src="/js/visitas.js" defer></script>
+  <script src="/js/navidad.js"></script>
+  <!-- /meta-comun -->
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="/"><img class="logo-icono" src="../img/logo.svg" alt="" width="34" height="34">Chollos<span>Gamer</span></a>
+      <nav aria-label="Menú principal">
+        <a href="/">Inicio</a>
+        <a href="/#ofertas">Ofertas</a>
+        <a href="/#guias">Guías</a>
+        <a href="/#gratis">Gratis</a>
+        <a href="/#rebajas">Rebajas</a>
+        <a href="/soluciones/">Soluciones</a>
+        <a href="../sobre-nosotros.html">Nosotros</a>
+      </nav>
+    </div>
+  </header>
+
+  <article class="articulo">
+    <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <a href="./">Soluciones</a> › <span>0xc000007b</span></nav>
+    <h1>Error 0xc000007b al abrir un juego: cómo solucionarlo</h1>
+    <p class="meta">Solución · Actualizada el 9 de diciembre de 2026</p>
+    <img class="imagen-portada" src="../img/soluciones/error-0xc000007b.svg" alt="" width="640" height="360">
+    <p>Intentas abrir un juego y aparece este mensaje:</p>
+    <div class="ventana-error">La aplicación no se ha podido iniciar correctamente (<strong>0xc000007b</strong>). Haga clic en Aceptar para cerrar la aplicación.</div>
+    <p>Suena muy técnico, pero tiene arreglo. Te explicamos qué significa y qué hacer, paso a paso.</p>
+
+    <h2>¿Qué significa el error 0xc000007b?</h2>
+    <p>Windows lo usa para decir que un archivo que necesita el juego <strong>tiene un formato que no vale</strong>. En la práctica, casi siempre es porque se mezclan piezas de <strong>32 bits y de 64 bits</strong>: por ejemplo, al juego le falta la versión x86 de Visual C++, o alguien copió una DLL de la versión equivocada en una carpeta del sistema. También puede ser un archivo dañado del juego o de Windows.</p>
+
+    <h2>Resumen rápido</h2>
+    <div class="caja-rapida"><ol>
+      <li>Reinicia y actualiza Windows.</li>
+      <li>Instala Visual C++ oficial, versión x64 <strong>y</strong> x86.</li>
+      <li>Instala DirectX oficial (juegos antiguos).</li>
+      <li>Verifica o reinstala el juego.</li>
+      <li>Repara Windows con DISM y SFC.</li>
+    </ol></div>
+
+    <h2>1. Reinicia y actualiza Windows</h2>
+    <p>Inicio → escribe <strong>«actualizar»</strong> → <strong>Buscar actualizaciones</strong>. Instala todo, incluidas las actualizaciones opcionales de controladores, y reinicia.</p>
+
+    <h2>2. Instala Visual C++ x64 y x86</h2>
+    <p>Es la solución que más veces funciona con este error, precisamente porque arregla la mezcla de 32 y 64 bits.</p>
+    <ol>
+      <li>Descarga las dos versiones oficiales de Microsoft: <a href="https://aka.ms/vc14/vc_redist.x64.exe" target="_blank" rel="noopener noreferrer">Visual C++ x64</a> y <a href="https://aka.ms/vc14/vc_redist.x86.exe" target="_blank" rel="noopener noreferrer">Visual C++ x86</a>. Son instaladores pequeños, directos de Microsoft.</li>
+      <li>Instala las <strong>dos</strong>, aunque tu Windows sea de 64 bits. Muchos juegos (y sus lanzadores) son de 32 bits y necesitan la versión x86.</li>
+      <li>Si te dice que ya está instalado, pulsa <strong>Reparar</strong>.</li>
+      <li><strong>Reinicia el ordenador</strong> y abre el juego otra vez.</li>
+    </ol>
+
+    <h2>3. Instala DirectX oficial</h2>
+    <p>Los juegos de antes de 2015 suelen necesitar piezas antiguas de DirectX que Windows 10 y 11 no traen. Descarga el <a href="https://www.microsoft.com/es-es/download/details.aspx?id=35" target="_blank" rel="noopener noreferrer">instalador oficial de DirectX para el usuario final</a> de Microsoft, desmarca la barra de Bing si te la ofrece, instálalo y reinicia.</p>
+
+    <h2>4. Verifica o reinstala el juego</h2>
+    <p>Si un archivo del juego está dañado, verifícalo desde la tienda. En Steam:</p>
+    <ol>
+      <li>Abre Steam y ve a la <strong>Biblioteca</strong>.</li>
+      <li>Haz clic derecho en el juego y elige <strong>Propiedades</strong>.</li>
+      <li>Entra en <strong>Archivos instalados</strong> y pulsa <strong>Verificar integridad de los archivos del juego</strong>.</li>
+      <li>Espera a que termine. Steam vuelve a descargar solo los archivos que estén mal, no el juego entero.</li>
+    </ol>
+    <p>En Epic Games: Biblioteca → tres puntos del juego → <strong>Administrar</strong> → <strong>Verificar</strong>. Si sigue fallando, desinstala el juego y vuelve a instalarlo.</p>
+
+    <h2>5. Repara los archivos de Windows</h2>
+    <p>Si alguna vez copiaste DLL a mano en <code>C:\Windows\System32</code> o <code>SysWOW64</code>, o si el error sale en varios programas, es probable que haya archivos de Windows dañados.</p>
+    <ol>
+      <li>Pulsa Inicio, escribe <strong>cmd</strong>, haz clic derecho en <strong>Símbolo del sistema</strong> y elige <strong>Ejecutar como administrador</strong>.</li>
+      <li>Escribe <code>DISM.exe /Online /Cleanup-image /Restorehealth</code> y pulsa Intro. Tarda unos minutos.</li>
+      <li>Cuando acabe, escribe <code>sfc /scannow</code> y pulsa Intro.</li>
+      <li>Espera al 100 % y reinicia. Si Windows tenía archivos dañados, los habrá reparado.</li>
+    </ol>
+    <div class="caja-aviso"><strong>No descargues DLL sueltas de webs «de DLL».</strong> Copiar un archivo suelto en System32 casi nunca arregla nada y es una forma típica de meter un virus en el PC. Instala siempre el paquete oficial completo.</div>
+
+    <h2>6. Actualiza el controlador de la gráfica</h2>
+    <ul>
+      <li><strong>Windows:</strong> Inicio → escribe <strong>«actualizar»</strong> → <strong>Buscar actualizaciones</strong>. Instala todo y reinicia. En Windows 11 mira también <strong>Opciones avanzadas → Actualizaciones opcionales</strong>.</li>
+      <li><strong>Tarjeta gráfica NVIDIA:</strong> descarga la <a href="https://www.nvidia.com/es-es/software/nvidia-app/" target="_blank" rel="noopener noreferrer">aplicación NVIDIA</a> y actualiza el controlador desde ahí.</li>
+      <li><strong>Tarjeta gráfica AMD:</strong> usa el <a href="https://www.amd.com/es/support/download/drivers.html" target="_blank" rel="noopener noreferrer">programa oficial AMD Software: Adrenalin Edition</a>.</li>
+      <li><strong>Gráficos Intel</strong> (portátiles sin gráfica aparte): usa el <a href="https://www.intel.es/content/www/es/es/support/detect.html" target="_blank" rel="noopener noreferrer">asistente oficial de Intel</a>.</li>
+    </ul>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Tengo que formatear el PC?</h3>
+    <p>Casi nunca. En la gran mayoría de casos se arregla con los pasos 2 a 5. Formatear sería el último recurso.</p>
+    <h3>¿Sirve para el error 0xc00007b (con un cero menos)?</h3>
+    <p>Sí, es el mismo error escrito de otra forma. Los pasos son iguales.</p>
+    <h3>¿Por qué me pasa solo con un juego?</h3>
+    <p>Porque cada juego usa sus propias piezas. Si solo falla uno, empieza por verificar sus archivos (paso 4) y por instalar Visual C++ x86 (paso 2).</p>
+
+    <p class="meta">Pasos comprobados con la ayuda oficial de cada fabricante (diciembre de 2026). Si nada funciona, contacta con el soporte del juego o de la tienda.</p>
+    <aside class="relacionados">
+      <h2>Otras soluciones</h2>
+      <ul>
+        <li><a href="falta-msvcp140-dll.html">Falta MSVCP140.dll o VCRUNTIME140.dll</a></li>
+        <li><a href="juego-se-cierra-al-iniciar.html">El juego se cierra solo al iniciar</a></li>
+        <li><a href="./">Todas las soluciones</a></li>
+      </ul>
+    </aside>
+  </article>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Algunos enlaces de esta web son de afiliado: si compras a través de ellos podemos recibir una pequeña comisión, sin coste extra para ti.</p>
+      <p class="nota-marcas">Steam es una marca de Valve Corporation. Epic Games Store, GOG y el resto de marcas citadas pertenecen a sus respectivos propietarios. ChollosGamer no tiene relación con ellas, salvo los programas de afiliados de Instant Gaming y Eneba (detalles en el aviso legal); los logotipos se usan solo para identificar cada tienda.</p>
+      <p class="pie-telegram"><a class="boton-telegram" href="https://t.me/chollosgamerweb" target="_blank" rel="noopener noreferrer">📢 Únete al canal de Telegram</a> Chollos y juegos gratis cada día, sin depender de nadie.</p>
+      <nav class="enlaces-pie" aria-label="Información legal">
+        <a href="../sobre-nosotros.html">Sobre nosotros</a>
+        <a href="../legal/aviso-legal.html">Aviso legal</a>
+        <a href="../legal/privacidad.html">Privacidad</a>
+        <a href="../legal/cookies.html">Cookies</a>
+      </nav>
+      <p class="copyright">© 2026 ChollosGamer</p>
+    </div>
+  </footer>
+</body>
+</html>
