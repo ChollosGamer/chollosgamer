@@ -235,6 +235,24 @@ a { color: #93c5fd; }
 header.cabecera { background: rgba(9, 14, 31, .92); border-bottom: 2px solid var(--acento); box-shadow: 0 6px 24px rgba(0, 0, 0, .45); }
 .cabecera nav a { text-transform: uppercase; font-size: .85rem; letter-spacing: .06em; }
 .cabecera nav a:hover { background: var(--acento); color: #0b1533; }
+/* Barra del menú pulida: subrayado naranja al pasar, página actual marcada y botón destacado al final */
+.cabecera nav { display: flex; align-items: center; gap: 4px; }
+.cabecera nav a { position: relative; margin-left: 0; padding: 8px 12px; border-radius: 6px; color: #c9d3ee; transition: color .15s, background-color .15s; }
+.cabecera nav a::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; background: var(--acento); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+.cabecera nav a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+.cabecera nav a:hover::after, .cabecera nav a[aria-current="page"]::after { transform: scaleX(1); }
+.cabecera nav a[aria-current="page"] { color: #fff; }
+.cabecera nav a:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.cabecera nav a.nav-destacado { margin-left: 14px; padding: 8px 14px; color: #0b1533; font-weight: 800; background: linear-gradient(135deg, #fb923c, #f97316); border-radius: 0; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); box-shadow: 0 0 18px rgba(249, 115, 22, .55); }
+.cabecera nav a.nav-destacado::after { display: none; }
+.cabecera nav a.nav-destacado:hover, .cabecera nav a.nav-destacado:focus-visible { background: linear-gradient(135deg, #fdba74, #fb923c); color: #0b1533; }
+@media (max-width: 700px) {
+  .cabecera nav { gap: 2px; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
+  .cabecera nav a { padding: 7px 9px; font-size: .8rem; }
+  .cabecera nav a::after { left: 9px; right: 9px; }
+  .cabecera nav a.nav-destacado { order: -1; margin: 0 6px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cabecera nav a, .cabecera nav a::after { transition: none; } }
 
 /* Portada con franja inclinada */
 .portada {
