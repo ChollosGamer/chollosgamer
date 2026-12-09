@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101d45"/><stop offset="1" stop-color="#0b1533"/></linearGradient>
+<radialGradient id="luz" cx="0.5" cy="0.62" r="0.55"><stop offset="0" stop-color="#f97316" stop-opacity=".35"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>
+<pattern id="rej" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<rect width="640" height="360" fill="url(#rej)"/>
+<rect width="640" height="360" fill="url(#luz)"/>
+<!-- velocímetro -->
+<g transform="translate(320 250)" filter="url(#sh)">
+<path d="M-170 0 A170 170 0 0 1 -120.2 -120.2" fill="none" stroke="#ef4444" stroke-width="30"/>
+<path d="M-117.4 -123 A170 170 0 0 1 -42 -164.7" fill="none" stroke="#f59e0b" stroke-width="30"/>
+<path d="M-38 -165.7 A170 170 0 0 1 38 -165.7" fill="none" stroke="#eab308" stroke-width="30"/>
+<path d="M42 -164.7 A170 170 0 0 1 117.4 -123" fill="none" stroke="#22c55e" stroke-width="30"/>
+<path d="M120.2 -120.2 A170 170 0 0 1 170 0" fill="none" stroke="#38bdf8" stroke-width="30"/>
+<g font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="15" fill="#e8ecf7" text-anchor="middle">
+<text x="-118" y="-22">BAJO</text><text x="-70" y="-98">MEDIO</text><text x="0" y="-122">ALTO</text><text x="70" y="-98">ULTRA</text><text x="118" y="-22">4K</text>
+</g>
+<g transform="rotate(38)"><path d="M-7 0 L0 -140 L7 0 Z" fill="#f97316"/></g>
+<circle r="20" fill="#f97316"/><circle r="8" fill="#0b1533"/>
+</g>
+<!-- etiquetas de piezas -->
+<g font-family="Segoe UI,Arial,sans-serif" font-weight="800" font-size="17">
+<g transform="translate(30 40) rotate(-6)" filter="url(#sh)"><rect width="96" height="40" rx="8" fill="#151d3a" stroke="#f97316" stroke-width="2"/><text x="48" y="27" text-anchor="middle" fill="#fb923c">CPU</text></g>
+<g transform="translate(272 22)" filter="url(#sh)"><rect width="96" height="40" rx="8" fill="#151d3a" stroke="#f97316" stroke-width="2"/><text x="48" y="27" text-anchor="middle" fill="#fb923c">GPU</text></g>
+<g transform="translate(514 34) rotate(6)" filter="url(#sh)"><rect width="96" height="40" rx="8" fill="#151d3a" stroke="#f97316" stroke-width="2"/><text x="48" y="27" text-anchor="middle" fill="#fb923c">RAM</text></g>
+</g>
+<text x="320" y="320" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="900" font-style="italic" fill="#fff">¿LO MUEVE MI PC?</text>
+</svg>
