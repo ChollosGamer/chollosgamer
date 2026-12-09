@@ -11,6 +11,8 @@
   var caja = document.getElementById('lm-resultado');
   var lista = document.getElementById('lm-lista');
   var bloqueLista = document.getElementById('lm-todos');
+  /* Ficha de un juego (/requisitos/<juego>/): el juego viene fijado en el formulario (data-juego) */
+  var fijo = form.dataset.juego || '';
 
   var NIVELES = [
     { clase: 'nivel-0', titulo: 'No llega a los mínimos', ajustes: 'Puede que ni arranque o que vaya a tirones. Mira abajo qué pieza se queda corta.' },
@@ -100,6 +102,7 @@
   }
 
   buscador(selCpu); buscador(selGpu); buscador(selJuego);
+  if (fijo) selJuego.value = fijo;
 
   function puntos(sel) { var o = sel.options[sel.selectedIndex]; return o && o.dataset.p ? +o.dataset.p : null; }
 
@@ -171,7 +174,7 @@
     caja.appendChild(ul);
 
     /* Mejor precio en nuestras ofertas */
-    var of = j.steam && ofertas[j.steam];
+    var of = !fijo && j.steam && ofertas[j.steam]; /* en las fichas la oferta va en su propio bloque */
     if (of) {
       var bo = el('div', 'lm-oferta');
       var txt = el('p', 'lm-oferta-texto');
@@ -200,7 +203,8 @@
       caja.appendChild(flojo);
     }
 
-    /* Requisitos oficiales */
+    /* Requisitos oficiales (en las fichas ya están en la página, no se repiten) */
+    if (fijo) return;
     var req = el('div', 'lm-requisitos');
     req.appendChild(el('h3', null, 'Requisitos oficiales de ' + j.nombre));
     var tabla = el('table');
@@ -226,10 +230,16 @@
     if (j.steam) { a.href = 'https://store.steampowered.com/app/' + j.steam + '/'; a.textContent = 'Ver el juego en Steam ↗'; }
     else { a.href = j.oficial; a.textContent = 'Ver la web oficial ↗'; }
     req.appendChild(a);
+    if (j.ficha) {
+      var fi = document.createElement('a');
+      fi.className = 'lm-enlace lm-enlace-ficha'; fi.href = j.ficha; fi.textContent = 'Ficha completa de ' + j.nombre + ': requisitos en sencillo y errores típicos';
+      req.appendChild(fi);
+    }
     caja.appendChild(req);
   }
 
   function pintarLista(c, g, r) {
+    if (!lista || !bloqueLista) return;
     lista.textContent = '';
     var res = D.juegos.map(function (j) { return { j: j, n: evaluar(j, c, g, r) }; });
     res.sort(function (a, b) { return b.n.total - a.n.total || a.j.nombre.localeCompare(b.j.nombre, 'es'); });
@@ -254,14 +264,15 @@
     bloqueLista.hidden = false;
   }
   var verTodos = false;
-  document.getElementById('lm-ver-todos').addEventListener('click', function () { verTodos = true; actualizar(); });
+  var botonTodos = document.getElementById('lm-ver-todos');
+  if (botonTodos) botonTodos.addEventListener('click', function () { verTodos = true; actualizar(); });
 
   function guardarEnUrl() {
     var q = new URLSearchParams();
     if (selCpu.value) q.set('cpu', selCpu.value);
     if (selGpu.value) q.set('grafica', selGpu.value);
     if (selRam.value) q.set('ram', selRam.value);
-    if (selJuego.value) q.set('juego', selJuego.value);
+    if (selJuego.value && !fijo) q.set('juego', selJuego.value);
     var s = q.toString();
     history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
   }
@@ -273,7 +284,7 @@
     guardar();
     var listo = c != null && g != null && r != null;
     document.getElementById('lm-falta').hidden = listo;
-    if (!listo) { caja.hidden = true; bloqueLista.hidden = true; return; }
+    if (!listo) { caja.hidden = true; if (bloqueLista) bloqueLista.hidden = true; return; }
     pintarLista(c, g, r);
     var j = D.juegos.filter(function (x) { return x.id === selJuego.value; })[0];
     if (j) pintarDetalle(j, evaluar(j, c, g, r), c, g, r); else caja.hidden = true;
@@ -343,7 +354,7 @@
 
   form.addEventListener('change', actualizar);
   form.addEventListener('submit', function (e) { e.preventDefault(); actualizar(); if (!caja.hidden) caja.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  lista.addEventListener('click', function (e) {
+  if (lista) lista.addEventListener('click', function (e) {
     var b = e.target.closest('.lm-chip');
     if (!b) return;
     selJuego.value = b.dataset.id;
@@ -351,5 +362,31 @@
     caja.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   actualizar();
-  ofertasListas.then(function () { if (Object.keys(ofertas).length) actualizar(); });
+  ofertasListas.then(function () { if (Object.keys(ofertas).length) actualizar(); pintarOfertaFicha(); });
+
+  /* Ficha: mejor oferta del juego ahora mismo (sale sola de nuestras páginas de ofertas y desaparece al caducar) */
+  function pintarOfertaFicha() {
+    var hueco = document.getElementById('ficha-oferta');
+    if (!fijo || !hueco) return;
+    var j = D.juegos.filter(function (x) { return x.id === fijo; })[0];
+    var of = j && j.steam && ofertas[j.steam];
+    if (!of) return; /* sin oferta: se queda el texto que ya trae la página */
+    hueco.textContent = '';
+    var txt = el('p', 'lm-oferta-texto');
+    txt.appendChild(document.createTextNode(of.chollazo ? '🔥 Chollazo ahora: ' : 'Mejor precio ahora: '));
+    txt.appendChild(el('strong', null, euros(of.precio)));
+    txt.appendChild(document.createTextNode(' en ' + of.tienda));
+    hueco.appendChild(txt);
+    var ao = document.createElement('a');
+    ao.className = 'boton boton-principal';
+    ao.href = of.url; ao.target = '_blank';
+    ao.rel = of.afiliado ? 'sponsored nofollow noopener' : 'nofollow noopener noreferrer';
+    ao.textContent = 'Ver la oferta ↗';
+    hueco.appendChild(ao);
+    if (of.afiliado) hueco.appendChild(el('span', 'marca-afiliado', 'Enlace de afiliado'));
+    var av = document.createElement('a');
+    av.className = 'lm-enlace'; av.href = '/pc/#ofertas'; av.textContent = 'Comparar con otras tiendas';
+    hueco.appendChild(av);
+    hueco.classList.add('con-oferta');
+  }
 })();

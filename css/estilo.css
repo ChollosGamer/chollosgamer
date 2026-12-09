@@ -729,3 +729,10 @@ article.articulo code { background: #0f1630; color: #fde68a; padding: 2px 6px; b
 .filtros-compactos .filtro { padding: 5px 12px; font-size: .74rem; }
 .sin-resultados p { margin: 0 0 10px; }
 .sin-resultados .boton { border: 0; cursor: pointer; font: inherit; font-weight: 800; }
+
+/* Enlaces cruzados: ofertas → ¿Lo mueve mi PC? / fichas de requisitos, y guías de Soluciones → herramienta */
+.oferta-fin .enlace-requisitos { display: block; margin-top: 2px; font-size: .8rem; font-weight: 700; color: #fdba74; text-decoration: underline; text-underline-offset: 2px; }
+.oferta-fin .enlace-requisitos::before { content: "🖥️ "; text-decoration: none; display: inline-block; margin-right: 2px; }
+.oferta-fin .enlace-requisitos:hover, .oferta-fin .enlace-requisitos:focus-visible { color: #fff; }
+.caja-lomueve { margin: 28px 0 0; padding: 14px 18px; border: 1px solid var(--acento); border-radius: 10px; background: rgba(249, 115, 22, .08); }
+.caja-lomueve a { font-weight: 800; color: #fdba74; }

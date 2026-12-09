@@ -66,3 +66,31 @@
 .lm-chip-precio { flex-basis: 100%; font-size: .78rem; font-weight: 700; color: #fdba74; }
 .lm-chip { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; }
 .lm-chip-precio { grid-column: 1 / -1; }
+
+/* Fichas de requisitos (/requisitos/<juego>/) */
+.ficha-cabecera { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 24px; align-items: center; margin-bottom: 8px; }
+.ficha-portada { width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .45); border: 1px solid var(--borde); }
+.ficha-cabecera .titulo-categoria { margin-top: 0; }
+.ficha-chips { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.ficha-chips li { display: flex; flex-direction: column; padding: 6px 12px; background: #0f1630; border: 1px solid var(--borde); border-left: 3px solid var(--acento); border-radius: 6px; }
+.ficha-chips span { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--texto-suave); font-weight: 700; }
+.ficha-chips strong { font-size: .98rem; color: #fff; }
+.ficha-bloque { margin-top: 34px; }
+.ficha-bloque > p { color: var(--texto-suave); }
+.lm-form-ficha { grid-template-columns: repeat(3, 1fr); }
+.lm-form-ficha .lm-campo[hidden] { display: none; }
+.ficha-requisitos .lm-requisitos table { background: var(--panel); border: 1px solid var(--borde); }
+.tabla-scroll { overflow-x: auto; }
+.ficha-oferta { margin-top: 0; }
+.ficha-errores { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.ficha-errores a { display: block; padding: 12px 14px; background: var(--panel); border: 1px solid var(--borde); border-left: 4px solid #60a5fa; font-weight: 700; color: var(--texto); text-decoration: none; }
+.ficha-errores a::before { content: "🛠️ "; }
+.ficha-errores a:hover, .ficha-errores a:focus-visible { border-color: #60a5fa; color: #fff; }
+.ficha-requisitos .lm-explica h3 { font-size: 1.02rem; margin: 18px 0 4px; color: var(--texto); }
+.lm-enlace-ficha { display: block; margin-top: 12px; font-weight: 700; color: #fdba74; }
+@media (max-width: 900px) { .lm-form-ficha { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .ficha-cabecera { grid-template-columns: 1fr; gap: 14px; }
+  .ficha-errores { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) { .lm-form-ficha { grid-template-columns: 1fr; } }
