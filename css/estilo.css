@@ -719,3 +719,7 @@ article.articulo code { background: #0f1630; color: #fde68a; padding: 2px 6px; b
 .resultado-busqueda { margin: -4px 0 12px; font-size: .9rem; color: var(--texto-suave); min-height: 1em; }
 .sin-resultados { padding: 16px 18px; border: 1px dashed var(--borde); border-radius: 10px; color: var(--texto-suave); }
 .rejilla > .tarjeta[hidden] { display: none; }
+.filtros-soluciones { align-items: center; margin-bottom: 10px; }
+.filtros-titulo { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--texto-suave); min-width: 92px; }
+.filtros-soluciones .filtro[hidden] { display: none; }
+@media (max-width: 600px) { .filtros-titulo { flex-basis: 100%; } }

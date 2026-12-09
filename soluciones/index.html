@@ -57,16 +57,31 @@
         <label for="busca-error">Busca tu error</label>
         <input id="busca-error" type="search" placeholder="Escribe el error o el código, por ejemplo: dll, 0xc000007b, no abre…" autocomplete="off">
       </div>
-      <div class="filtros filtros-soluciones" aria-label="Filtrar por tipo de error">
-        <button type="button" class="filtro activo" data-cat="todo">Todo</button>
-        <button type="button" class="filtro" data-cat="arranque">No abre o se cierra</button>
-        <button type="button" class="filtro" data-cat="dll">DLL y códigos de error</button>
-        <button type="button" class="filtro" data-cat="lanzadores">Lanzadores y tiendas</button>
-        <button type="button" class="filtro" data-cat="disco">Instalar y descargar</button>
+      <div class="filtros filtros-soluciones" data-grupo="cat" aria-label="Qué te pasa">
+        <span class="filtros-titulo">Qué te pasa</span>
+        <button type="button" class="filtro activo" data-valor="todo">Todo</button>
+        <button type="button" class="filtro" data-valor="no-abre">No abre</button>
+        <button type="button" class="filtro" data-valor="se-cierra">Se cierra o crashea</button>
+        <button type="button" class="filtro" data-valor="lento">Va lento o con tirones</button>
+        <button type="button" class="filtro" data-valor="graficos">Pantalla negra o gráficos</button>
+        <button type="button" class="filtro" data-valor="sonido-mando">Sonido, mando o teclado</button>
+        <button type="button" class="filtro" data-valor="online">Conexión y online</button>
+        <button type="button" class="filtro" data-valor="instalar">Instalar y actualizar</button>
+        <button type="button" class="filtro" data-valor="codigos">Códigos de error y DLL</button>
+      </div>
+      <div class="filtros filtros-soluciones" data-grupo="plat" aria-label="Dónde">
+        <span class="filtros-titulo">Dónde</span>
+        <button type="button" class="filtro activo" data-valor="todo">Todo</button>
+        <button type="button" class="filtro" data-valor="steam">Steam</button>
+        <button type="button" class="filtro" data-valor="epic">Epic</button>
+        <button type="button" class="filtro" data-valor="xbox">Xbox / Game Pass</button>
+        <button type="button" class="filtro" data-valor="ea">EA app</button>
+        <button type="button" class="filtro" data-valor="battlenet">Battle.net</button>
+        <button type="button" class="filtro" data-valor="windows">Windows en general</button>
       </div>
       <p class="resultado-busqueda" id="resultado-busqueda" aria-live="polite"></p>
       <div class="rejilla">
-        <div class="tarjeta" data-cat="lanzadores" data-busca="steam launcher cliente no carga no arranca cargando">
+        <div class="tarjeta" data-cat="no-abre" data-plat="steam" data-busca="steam launcher cliente no carga no arranca cargando">
           <a href="steam-no-abre.html"><img src="../img/soluciones/steam-no-abre.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -74,7 +89,7 @@
             <p>Se queda cargando, no hace nada o se cierra solo. Pasos sin perder tus juegos.</p>
           </div>
         </div>
-        <div class="tarjeta" data-cat="arranque" data-busca="crash cierra se cierra pantallazo escritorio no inicia no arranca">
+        <div class="tarjeta" data-cat="se-cierra" data-plat="windows" data-busca="crash cierra se cierra pantallazo escritorio no inicia no arranca">
           <a href="juego-se-cierra-al-iniciar.html"><img src="../img/soluciones/juego-se-cierra-al-iniciar.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -82,7 +97,7 @@
             <p>Le das a Jugar y se cierra sin avisar. Las causas típicas y cómo arreglarlas.</p>
           </div>
         </div>
-        <div class="tarjeta" data-cat="dll" data-busca="dll vcruntime140 msvcp140 visual c++ redistributable falta archivo">
+        <div class="tarjeta" data-cat="codigos no-abre" data-plat="windows" data-busca="dll vcruntime140 msvcp140 visual c++ redistributable falta archivo">
           <a href="falta-msvcp140-dll.html"><img src="../img/soluciones/falta-msvcp140-dll.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -90,7 +105,7 @@
             <p>El error de DLL más común en juegos. La solución oficial y segura en 5 minutos.</p>
           </div>
         </div>
-        <div class="tarjeta" data-cat="dll" data-busca="0xc000007b dll directx aplicacion no se ha podido iniciar correctamente codigo error">
+        <div class="tarjeta" data-cat="codigos no-abre" data-plat="windows" data-busca="0xc000007b dll directx aplicacion no se ha podido iniciar correctamente codigo error">
           <a href="error-0xc000007b.html"><img src="../img/soluciones/error-0xc000007b.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -98,7 +113,7 @@
             <p>«La aplicación no se ha podido iniciar correctamente». Qué significa y cómo arreglarlo.</p>
           </div>
         </div>
-        <div class="tarjeta" data-cat="disco" data-busca="disco escritura instalar actualizar descarga espacio permisos">
+        <div class="tarjeta" data-cat="instalar" data-plat="steam" data-busca="disco escritura instalar actualizar descarga espacio permisos">
           <a href="steam-error-escritura-disco.html"><img src="../img/soluciones/steam-error-escritura-disco.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
