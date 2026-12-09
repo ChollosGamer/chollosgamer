@@ -11,14 +11,19 @@ if (/\/index\.html$/.test(location.pathname) && window.history && history.replac
   if (!tarjetas.length || !vacio) return;
   // El texto va en <template> para que Google no lo lea; se copia solo si hace falta.
   var plantilla = vacio.querySelector('template');
+  var LIMITE = 9, todasVisibles = false;
+  var botonMas = document.getElementById('ver-todas-guias');
+  if (botonMas) botonMas.addEventListener('click', function () { todasVisibles = true; aplicar(false); });
   function aplicar(desplazar) {
     var cat = location.hash.replace('#', '');
     if (validos.indexOf(cat) === -1) cat = 'todo';
-    var visibles = 0;
+    var visibles = 0, recortadas = 0;
     // En Navidad, con "Todo", las guías que ya salen en el bloque "Navidad gamer" no se repiten aquí
     var ocultarNavidad = cat === 'todo' && document.documentElement.classList.contains('navidad');
     tarjetas.forEach(function (t) {
       var ok = (cat === 'todo' || (t.dataset.cat || '').split(' ').indexOf(cat) !== -1) && !(ocultarNavidad && t.hasAttribute('data-navidad'));
+      // Con "Todo" solo se ven las primeras 9; el botón "Ver todas" enseña el resto
+      if (ok && botonMas && cat === 'todo' && !todasVisibles && visibles >= LIMITE) { ok = false; recortadas++; }
       t.hidden = !ok;
       if (ok) visibles++;
     });
@@ -29,6 +34,7 @@ if (/\/index\.html$/.test(location.pathname) && window.history && history.replac
     });
     if (!visibles && plantilla && plantilla.parentNode) vacio.innerHTML = plantilla.innerHTML;
     vacio.hidden = visibles > 0;
+    if (botonMas) { botonMas.hidden = !recortadas; botonMas.textContent = 'Ver todas las guías (' + (visibles + recortadas) + ')'; }
     if (desplazar && cat !== 'todo') document.getElementById('articulos').scrollIntoView({ behavior: 'smooth' });
   }
   window.addEventListener('hashchange', function () { aplicar(true); });
