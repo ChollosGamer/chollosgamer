@@ -666,3 +666,5 @@ html.navidad footer.pie::before {
 @media (min-width: 1000px) { .ofertas-consola .rejilla-ofertas { grid-template-columns: repeat(4, 1fr); } }
 .total-tarjeta { display: block; font-size: .8rem; color: var(--texto-suave); margin-top: 2px; }
 .total-tarjeta strong { color: var(--texto); }
+.destacado-ganador { border: 1px solid var(--acento); border-radius: 10px; padding: 12px 16px; background: rgba(255, 140, 0, .08); }
+.ganador-pendiente { color: var(--texto-suave); font-style: italic; }
