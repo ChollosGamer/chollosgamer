@@ -664,3 +664,5 @@ html.navidad footer.pie::before {
 
 /* Chollos de consola en la portada: 4 tarjetas en una fila en escritorio */
 @media (min-width: 1000px) { .ofertas-consola .rejilla-ofertas { grid-template-columns: repeat(4, 1fr); } }
+.total-tarjeta { display: block; font-size: .8rem; color: var(--texto-suave); margin-top: 2px; }
+.total-tarjeta strong { color: var(--texto); }
