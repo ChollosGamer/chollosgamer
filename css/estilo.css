@@ -235,6 +235,10 @@ a { color: #93c5fd; }
 header.cabecera { background: rgba(9, 14, 31, .92); border-bottom: 2px solid var(--acento); box-shadow: 0 6px 24px rgba(0, 0, 0, .45); }
 .cabecera nav a { text-transform: uppercase; font-size: .85rem; letter-spacing: .06em; }
 .cabecera nav a:hover { background: var(--acento); color: #0b1533; }
+/* Botón destacado del menú: «¿Lo mueve mi PC?» (en móvil sale el primero para que se vea sin deslizar) */
+.cabecera nav a.nav-destacado { background: var(--acento); color: #0b1533; font-weight: 800; box-shadow: 0 0 16px rgba(249, 115, 22, .55); margin-left: 10px; }
+.cabecera nav a.nav-destacado:hover, .cabecera nav a.nav-destacado:focus-visible { background: #fb923c; color: #0b1533; }
+@media (max-width: 700px) { .cabecera nav a.nav-destacado { order: -1; margin-left: 0; margin-right: 4px; } }
 
 /* Portada con franja inclinada */
 .portada {
