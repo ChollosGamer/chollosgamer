@@ -16,3 +16,14 @@
     if (aviso) { var t = aviso.querySelector('template'); if (t) aviso.innerHTML = t.innerHTML; aviso.hidden = false; }
   }
 })();
+// Chollos de consola en la portada: misma regla de caducidad; si no queda ninguno, se oculta la sección.
+(function () {
+  var seccion = document.getElementById('ofertas-consola');
+  if (!seccion) return;
+  var ahora = Date.now(), quedan = 0;
+  seccion.querySelectorAll('.oferta').forEach(function (o) {
+    var fin = Date.parse(o.dataset.caduca || '');
+    if (!isNaN(fin) && fin <= ahora) o.hidden = true; else quedan++;
+  });
+  if (!quedan) seccion.hidden = true;
+})();
