@@ -630,7 +630,7 @@ html.navidad footer.pie::before {
 .filtros { gap: 10px; }
 .filtro { padding: 8px 16px; font-weight: 800; border-width: 2px; }
 .filtro:focus-visible { outline: 3px solid #fb923c; outline-offset: 2px; }
-@media (max-width: 520px) { .ofertas-compactas .boton-oferta-steam { padding: 10px 4px; font-size: .78rem; white-space: nowrap; } }
+@media (max-width: 520px) { .ofertas-compactas .boton-oferta-steam { padding: 10px 4px; font-size: .78rem; white-space: normal; line-height: 1.2; } }
 
 /* ===== Pulido 2: móvil (cabeceras inclinadas, portada) y tarjetas de oferta alineadas ===== */
 @media (min-width: 1760px) { :root { --ancho: 1260px; } }
@@ -668,3 +668,7 @@ html.navidad footer.pie::before {
 .total-tarjeta strong { color: var(--texto); }
 .destacado-ganador { border: 1px solid var(--acento); border-radius: 10px; padding: 12px 16px; background: rgba(255, 140, 0, .08); }
 .ganador-pendiente { color: var(--texto-suave); font-style: italic; }
+
+/* Enlace a la tienda oficial dentro de su fila (el botón grande lleva a la tienda del chollazo) */
+.precio-fila .enlace-oficial { align-self: flex-start; font-size: .78rem; font-weight: 600; color: var(--texto-suave); text-decoration: underline; text-underline-offset: 2px; }
+.precio-fila .enlace-oficial:hover, .precio-fila .enlace-oficial:focus-visible { color: #fff; }
