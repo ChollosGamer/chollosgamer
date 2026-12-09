@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Lo mueve mi PC? Comprueba si tu PC puede con un juego · ChollosGamer</title>
+  <meta name="description" content="Elige tu procesador, tu gráfica y tu RAM y te decimos si tu PC mueve Cyberpunk 2077, Elden Ring, GTA V, Battlefield 6 y más, y con qué ajustes. Gratis y al momento.">
+  <!-- meta-comun -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://chollosgamer.goatcounter.com; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b1533">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/icono-180.png">
+  <link rel="canonical" href="https://chollosgamer.es/lo-mueve-mi-pc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ChollosGamer">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="¿Lo mueve mi PC? Comprueba si tu PC puede con un juego">
+  <meta property="og:description" content="Elige tu procesador, tu gráfica y tu RAM y te decimos si tu PC mueve Cyberpunk 2077, Elden Ring, GTA V, Battlefield 6 y más, y con qué ajustes. Gratis y al momento.">
+  <meta property="og:url" content="https://chollosgamer.es/lo-mueve-mi-pc/">
+  <meta property="og:image" content="https://chollosgamer.es/img/compartir.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"¿Lo mueve mi PC?","url":"https://chollosgamer.es/lo-mueve-mi-pc/","description":"Elige tu procesador, tu gráfica y tu RAM y te decimos si tu PC mueve Cyberpunk 2077, Elden Ring, GTA V, Battlefield 6 y más, y con qué ajustes. Gratis y al momento.","applicationCategory":"GameApplication","operatingSystem":"Cualquiera (funciona en el navegador)","inLanguage":"es-ES","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"ChollosGamer","url":"https://chollosgamer.es/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://chollosgamer.es/"},{"@type":"ListItem","position":2,"name":"¿Lo mueve mi PC?","item":"https://chollosgamer.es/lo-mueve-mi-pc/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo sé qué gráfica y qué procesador tengo?","acceptedAnswer":{"@type":"Answer","text":"En Windows pulsa Ctrl + Mayús + Esc para abrir el Administrador de tareas y entra en Rendimiento: ahí verás el nombre de tu procesador (CPU), de tu gráfica (GPU) y cuánta memoria RAM tienes."}},{"@type":"Question","name":"¿Es fiable el resultado?","acceptedAnswer":{"@type":"Answer","text":"Es una estimación: comparamos tus piezas con los requisitos oficiales que publica cada juego. El rendimiento real depende también de los drivers, la temperatura, la resolución y las actualizaciones del juego."}}]}]}</script>
+  <script src="/js/visitas.js" defer></script>
+  <script src="/js/navidad.js"></script>
+  <!-- /meta-comun -->
+  <script src="/js/lo-mueve-datos.js" defer></script>
+  <script src="/js/lo-mueve.js" defer></script>
+  <link rel="stylesheet" href="../css/estilo.css">
+  <link rel="stylesheet" href="../css/lo-mueve.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="/"><img class="logo-icono" src="../img/logo.svg" alt="" width="34" height="34">Chollos<span>Gamer</span></a>
+      <nav aria-label="Menú principal">
+        <a href="/">Inicio</a>
+        <a href="/#ofertas">Ofertas</a>
+        <a href="/#guias">Guías</a>
+        <a href="/#gratis">Gratis</a>
+        <a href="/#rebajas">Rebajas</a>
+        <a href="../sobre-nosotros.html">Nosotros</a>
+      </nav>
+    </div>
+  </header>
+
+    <main class="contenedor pagina-categoria">
+    <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <span>¿Lo mueve mi PC?</span></nav>
+    <h1 class="titulo-categoria">¿Lo mueve mi PC?</h1>
+    <p class="intro-categoria">Elige tu procesador, tu gráfica y tu memoria RAM, y te decimos <strong>qué juegos puede mover tu PC y con qué ajustes</strong>. Comparamos tus piezas con los requisitos oficiales de cada juego. Todo se calcula en tu navegador: no guardamos nada.</p>
+
+    <form id="lm-form" class="lm-form" aria-label="Tu PC">
+      <div class="lm-campo">
+        <label for="lm-cpu">Procesador</label>
+        <select id="lm-cpu" name="cpu"><option value="">Elige tu procesador</option></select>
+      </div>
+      <div class="lm-campo">
+        <label for="lm-gpu">Tarjeta gráfica</label>
+        <select id="lm-gpu" name="grafica"><option value="">Elige tu gráfica</option></select>
+      </div>
+      <div class="lm-campo">
+        <label for="lm-ram">Memoria RAM</label>
+        <select id="lm-ram" name="ram"><option value="">Elige tu RAM</option></select>
+      </div>
+      <div class="lm-campo">
+        <label for="lm-juego">Juego</label>
+        <select id="lm-juego" name="juego"><option value="">Elige un juego (opcional)</option></select>
+      </div>
+      <div class="lm-acciones">
+        <button class="boton boton-principal" type="submit">Comprobar</button>
+        <p class="lm-falta" id="lm-falta">¿No sabes qué piezas tienes? En Windows pulsa <strong>Ctrl + Mayús + Esc</strong> y entra en <strong>Rendimiento</strong>. Si tu pieza no sale, elige la más parecida.</p>
+      </div>
+    </form>
+
+    <section id="lm-resultado" class="lm-resultado" aria-live="polite" hidden></section>
+
+    <section id="lm-todos" class="lm-todos" hidden aria-labelledby="titulo-todos">
+      <h2 class="titulo-seccion" id="titulo-todos">Así irían los juegos más jugados en tu PC</h2>
+      <p>Toca un juego para ver el detalle y sus requisitos oficiales.</p>
+      <ul id="lm-lista" class="lm-lista"></ul>
+    </section>
+
+    <section class="lm-explica" aria-labelledby="titulo-como">
+      <h2 class="titulo-seccion" id="titulo-como">Cómo lo calculamos</h2>
+      <p>Cada juego publica en su tienda unos <strong>requisitos mínimos</strong> (para jugar en bajo) y unos <strong>recomendados</strong> (para jugar bien a 1080p). Comparamos la potencia de tu gráfica y tu procesador con las piezas que pide el juego, y miramos si tienes la RAM suficiente. La pieza más floja es la que marca el resultado.</p>
+      <ul>
+        <li><strong>No llega:</strong> alguna pieza está por debajo del mínimo.</li>
+        <li><strong>Justito y medio:</strong> estás entre el mínimo y el recomendado.</li>
+        <li><strong>Alto:</strong> cumples el recomendado.</li>
+        <li><strong>Ultra y Ultra 1440p+:</strong> vas muy por encima de lo recomendado.</li>
+      </ul>
+      <p><strong>Es una estimación, no una promesa.</strong> El rendimiento real también depende de los drivers, la temperatura de tu PC, si usas portátil, la resolución de tu monitor y los parches del juego. Requisitos comprobados el 9 de diciembre de 2026.</p>
+      <h2>¿Cómo sé qué piezas tengo?</h2>
+      <p>En Windows pulsa <strong>Ctrl + Mayús + Esc</strong> para abrir el Administrador de tareas y entra en <strong>Rendimiento</strong>: ahí salen tu procesador (CPU), tu gráfica (GPU) y cuánta memoria tienes. En un portátil, la gráfica suele rendir algo menos que la de sobremesa con el mismo nombre: elige un modelo por debajo.</p>
+      <p>¿Tu PC no llega? Echa un vistazo a <a href="/articulos/juegos-pc-portatil-flojo.html">juegos para PC o portátil flojo</a>, y si te falta un juego, búscalo en <a href="/pc/#ofertas">las ofertas de PC</a>.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Algunos enlaces de esta web son de afiliado: si compras a través de ellos podemos recibir una pequeña comisión, sin coste extra para ti.</p>
+      <p class="nota-marcas">Steam es una marca de Valve Corporation. Epic Games Store, GOG y el resto de marcas citadas pertenecen a sus respectivos propietarios. ChollosGamer no tiene relación con ellas, salvo los programas de afiliados de Instant Gaming y Eneba (detalles en el aviso legal); los logotipos se usan solo para identificar cada tienda.</p>
+      <p class="pie-telegram"><a class="boton-telegram" href="https://t.me/chollosgamerweb" target="_blank" rel="noopener noreferrer">📢 Únete al canal de Telegram</a> Chollos y juegos gratis cada día, sin depender de nadie.</p>
+      <nav class="enlaces-pie" aria-label="Información legal">
+        <a href="../sobre-nosotros.html">Sobre nosotros</a>
+        <a href="../legal/aviso-legal.html">Aviso legal</a>
+        <a href="../legal/privacidad.html">Privacidad</a>
+        <a href="../legal/cookies.html">Cookies</a>
+      </nav>
+      <p class="copyright">© 2026 ChollosGamer</p>
+    </div>
+  </footer>
+</body>
+</html>
