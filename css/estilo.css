@@ -356,7 +356,7 @@ footer.pie { background: #080c1c; border-top: 2px solid var(--acento); }
 /* Fichas de juegos con imagen dentro de los artículos */
 .rejilla-juegos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin: 18px 0 8px; }
 .juego { background: #0f1630; border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; }
-.juego img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.juego img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .juego div { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; }
 .juego strong { color: #fff; }
 .juego span { color: var(--texto-suave); font-size: .9rem; }
