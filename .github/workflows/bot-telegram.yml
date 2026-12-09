@@ -1,0 +1,70 @@
+# Bot de Telegram de ChollosGamer: publica en @chollosgamerweb lo nuevo de chollosgamer.es.
+# Horario en UTC: 9:00 y 16:15 UTC = 10:00 y 17:15 en Madrid en invierno (en verano sería una hora más tarde).
+# GitHub puede retrasar las ejecuciones programadas unos minutos.
+name: Bot de Telegram
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+    - cron: '15 16 * * *'
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'Solo prueba (no publica nada)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bot-telegram
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/bot
+
+      - name: Traer el estado (lo ya publicado)
+        run: |
+          mkdir -p estado
+          if git fetch --depth=1 origin bot-estado; then
+            git show FETCH_HEAD:estado.json > estado/estado.json
+            git show FETCH_HEAD:registro.txt > estado/registro.txt || touch estado/registro.txt
+          else
+            echo "Primera vez: parto del estado que traía el bot del PC."
+            cp .github/bot/estado-inicial.json estado/estado.json
+            touch estado/registro.txt
+          fi
+
+      - name: Ejecutar el bot
+        shell: pwsh
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          BOT_ESTADO: ${{ github.workspace }}/estado/estado.json
+          BOT_REGISTRO: ${{ github.workspace }}/estado/registro.txt
+          PRUEBA: ${{ github.event_name == 'workflow_dispatch' && inputs.prueba }}
+        run: |
+          if ($env:PRUEBA -eq 'true') {
+            ./.github/bot/bot-chollos.ps1 -Prueba
+          } else {
+            if (-not $env:TELEGRAM_TOKEN) { throw 'Falta el secreto TELEGRAM_TOKEN en Settings > Secrets and variables > Actions' }
+            ./.github/bot/bot-chollos.ps1
+          }
+
+      - name: Guardar el estado
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.prueba) }}
+        run: |
+          cd estado
+          git init -q -b bot-estado
+          git config user.name "ChollosGamer bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          tail -n 300 registro.txt > r.tmp && mv r.tmp registro.txt
+          git add estado.json registro.txt
+          git commit -q -m "Estado del bot $(date -u +%F' '%H:%M)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" bot-estado
