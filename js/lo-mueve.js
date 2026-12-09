@@ -78,6 +78,7 @@
   var NOMBRE = { gpu: 'la gráfica', cpu: 'el procesador', ram: 'la memoria RAM' };
   var ESTADO = function (lv) { return lv === 0 ? ['mal', 'Por debajo del mínimo'] : lv <= 2 ? ['justo', 'Entre el mínimo y el recomendado'] : ['bien', 'Cumple el recomendado']; };
 
+  function gb(n) { return n < 1 ? Math.round(n * 1024) + ' MB' : String(n).replace('.', ',') + ' GB'; }
   function el(tag, clase, texto) { var e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; }
 
   function pintarDetalle(j, n, c, g, r) {
@@ -122,15 +123,15 @@
     var filas = [
       ['Procesador', j.min.txt[0], j.rec ? j.rec.txt[0] : '—'],
       ['Gráfica', j.min.txt[1], j.rec ? j.rec.txt[1] : '—'],
-      ['RAM', j.min.ram + ' GB', j.rec ? j.rec.ram + ' GB' : '—'],
-      ['Espacio', j.disco + ' GB', j.disco + ' GB']
+      ['RAM', gb(j.min.ram), j.rec ? gb(j.rec.ram) : '—'],
+      ['Espacio', j.disco ? j.disco + ' GB' : 'No lo indica', j.disco ? j.disco + ' GB' : 'No lo indica']
     ];
     filas.forEach(function (f) {
       var tr = el('tr'); tr.appendChild(el('th', null, f[0])); tr.appendChild(el('td', null, f[1])); tr.appendChild(el('td', null, f[2])); tb.appendChild(tr);
     });
     tabla.appendChild(tb); req.appendChild(tabla);
     if (!j.rec) req.appendChild(el('p', 'lm-nota', 'Este juego solo publica requisitos mínimos. Para calcular los niveles altos usamos el doble de lo mínimo como referencia.'));
-    req.appendChild(el('p', 'lm-nota', 'Necesitas ' + j.disco + ' GB libres; mejor en un SSD para que cargue rápido.'));
+    if (j.disco) req.appendChild(el('p', 'lm-nota', 'Necesitas ' + j.disco + ' GB libres; mejor en un SSD para que cargue rápido.'));
     var a = document.createElement('a');
     a.className = 'boton boton-principal';
     a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -144,8 +145,10 @@
     lista.textContent = '';
     var res = D.juegos.map(function (j) { return { j: j, n: evaluar(j, c, g, r) }; });
     res.sort(function (a, b) { return b.n.total - a.n.total || a.j.nombre.localeCompare(b.j.nombre, 'es'); });
-    res.forEach(function (x) {
+    var MAX = 24;
+    res.forEach(function (x, i) {
       var li = el('li');
+      if (i >= MAX && !verTodos && x.j.id !== selJuego.value) li.hidden = true;
       var b = el('button', 'lm-chip nivel-' + x.n.total);
       b.type = 'button';
       b.dataset.id = x.j.id;
@@ -155,8 +158,13 @@
       li.appendChild(b);
       lista.appendChild(li);
     });
+    var boton = document.getElementById('lm-ver-todos');
+    boton.hidden = verTodos || res.length <= MAX;
+    boton.textContent = 'Ver los ' + res.length + ' juegos';
     bloqueLista.hidden = false;
   }
+  var verTodos = false;
+  document.getElementById('lm-ver-todos').addEventListener('click', function () { verTodos = true; actualizar(); });
 
   function guardarEnUrl() {
     var q = new URLSearchParams();

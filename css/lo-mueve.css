@@ -50,3 +50,6 @@
 .lm-explica p, .lm-explica li { color: var(--texto-suave); }
 .lm-explica strong { color: var(--texto); }
 @media (prefers-reduced-motion: reduce) { .lm-chip { transition: none; } }
+.lm-lista li[hidden] { display: none; }
+.lm-mas { margin: 16px 0 0; }
+.lm-mas .boton { border: 0; cursor: pointer; font: inherit; font-weight: 800; color: #fff; }
