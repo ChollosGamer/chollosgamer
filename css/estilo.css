@@ -709,3 +709,13 @@ article.articulo code { background: #0f1630; color: #fde68a; padding: 2px 6px; b
 .caja-rapida ol { margin: 6px 0; }
 .caja-aviso { background: rgba(239, 68, 68, .1); border-left: 3px solid #ef4444; border-radius: 6px; padding: 12px 16px; margin: 1em 0; }
 .ventana-error { background: #e8edf6; color: #0b1533; border-radius: 8px; padding: 14px 18px; margin: 1em 0; font-family: "Segoe UI", Arial, sans-serif; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); border-top: 26px solid #c7d0e0; }
+
+/* Soluciones: buscador y filtros (js/soluciones.js) */
+.buscador-soluciones { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 14px; max-width: 640px; }
+.buscador-soluciones label { font-weight: 800; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: #fb923c; }
+.buscador-soluciones input { width: 100%; padding: 12px 14px 12px 42px; font: inherit; color: var(--texto); background: #0f1630 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239fabcb' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 14px center; border: 2px solid var(--borde); border-radius: 10px; }
+.buscador-soluciones input:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 3px rgba(249, 115, 22, .25); }
+.filtros-soluciones .filtro { cursor: pointer; font-family: inherit; }
+.resultado-busqueda { margin: -4px 0 12px; font-size: .9rem; color: var(--texto-suave); min-height: 1em; }
+.sin-resultados { padding: 16px 18px; border: 1px dashed var(--borde); border-radius: 10px; color: var(--texto-suave); }
+.rejilla > .tarjeta[hidden] { display: none; }
