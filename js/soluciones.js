@@ -1,4 +1,4 @@
-/* Buscador y filtros de /soluciones/ (dos filas: «Qué te pasa» = data-cat y «Dónde» = data-plat).
+/* Buscador y filtros de /soluciones/ (dos filas: «Tipo de fallo» = data-cat y «Plataforma» = data-plat), chips de búsqueda rápida y sinónimos.
    Para una guía nueva: copiar una .tarjeta y poner data-cat (uno o varios, separados por espacios),
    data-plat y data-busca (palabras clave sin tildes). Los botones sin guías se ocultan solos. */
 (function () {
@@ -8,11 +8,22 @@
   var resumen = document.getElementById('resultado-busqueda');
   if (!input || !tarjetas.length) return;
   var elegido = { cat: 'todo', plat: 'todo' };
-  var PARAM = { cat: 'tipo', plat: 'donde' };
+  var PARAM = { cat: 'tipo', plat: 'plataforma' };
+  /* Sinónimos: si se escribe la clave, vale cualquiera de las alternativas */
+  var SINONIMOS = {
+    crash: ['crash', 'se cierra', 'cierra'], crashea: ['crash', 'se cierra'], pantallazo: ['pantalla negra', 'pantallazo', 'se cierra'],
+    vcruntime: ['vcruntime', 'msvcp', 'visual c++'], msvcp: ['msvcp', 'vcruntime', 'visual c++'], redistributable: ['visual c++', 'redistributable'],
+    antitrampas: ['anticheat', 'antitrampas'], anticheat: ['anticheat', 'antitrampas'], arranca: ['no arranca', 'no abre', 'no inicia'],
+    abre: ['abre', 'arranca', 'inicia'], descarga: ['descarga', 'instalar', 'actualizar'], disco: ['disco'], lanzador: ['launcher', 'lanzador', 'steam', 'epic']
+  };
+  function coincide(texto, palabra) {
+    var alts = SINONIMOS[palabra] || [palabra];
+    return alts.some(function (a) { return texto.indexOf(normal(a)) !== -1; }) || texto.indexOf(palabra) !== -1;
+  }
 
   function normal(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function lista(t, grupo) { return (t.dataset[grupo] || '').split(' '); }
-  var textos = tarjetas.map(function (t) { return normal(t.textContent + ' ' + (t.dataset.busca || '')); });
+  var textos = tarjetas.map(function (t) { return normal(t.textContent + ' ' + (t.dataset.busca || '') + ' ' + (t.dataset.plat || '')); });
   var grupos = Array.prototype.slice.call(document.querySelectorAll('.filtros-soluciones[data-grupo]'));
 
   grupos.forEach(function (g) {
@@ -35,13 +46,13 @@
     var vistas = 0;
     tarjetas.forEach(function (t, i) {
       var ok = ['cat', 'plat'].every(function (g) { return elegido[g] === 'todo' || lista(t, g).indexOf(elegido[g]) !== -1; }) &&
-        palabras.every(function (p) { return textos[i].indexOf(p) !== -1; });
+        palabras.every(function (p) { return coincide(textos[i], p); });
       t.hidden = !ok;
       if (ok) vistas++;
     });
     vacio.hidden = vistas > 0;
-    var filtrando = palabras.length || elegido.cat !== 'todo' || elegido.plat !== 'todo';
-    resumen.textContent = filtrando ? (vistas === 1 ? '1 solución encontrada' : vistas + ' soluciones encontradas') : '';
+    resumen.textContent = 'Mostrando ' + vistas + (vistas === 1 ? ' solución' : ' soluciones') + ' de ' + tarjetas.length;
+    chips.forEach(function (c) { c.classList.toggle('activo', normal(input.value.trim()) === normal(c.dataset.busca)); });
     var q = new URLSearchParams(location.search);
     if (input.value.trim()) q.set('q', input.value.trim()); else q.delete('q');
     Object.keys(PARAM).forEach(function (g) { if (elegido[g] !== 'todo') q.set(PARAM[g], elegido[g]); else q.delete(PARAM[g]); });
@@ -49,6 +60,18 @@
     history.replaceState(null, '', location.pathname + (s ? '?' + s : ''));
   }
 
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip-rapido'));
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { input.value = c.dataset.busca; aplicar(); });
+  });
+  function limpiar() {
+    input.value = '';
+    grupos.forEach(function (g) { var t = g.querySelector('.filtro[data-valor="todo"]'); if (t) t.click(); });
+    aplicar();
+    input.focus();
+  }
+  var botonLimpiar = document.getElementById('limpiar-filtros');
+  if (botonLimpiar) botonLimpiar.addEventListener('click', limpiar);
   input.addEventListener('input', aplicar);
   var q = new URLSearchParams(location.search);
   if (q.get('q')) input.value = q.get('q');
