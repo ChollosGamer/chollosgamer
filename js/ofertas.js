@@ -13,7 +13,8 @@
   if (quedan === 0) {
     seccion.querySelector('.rejilla-ofertas').hidden = true;
     var aviso = seccion.querySelector('.vacio-ofertas');
-    if (aviso) { var t = aviso.querySelector('template'); if (t) aviso.innerHTML = t.innerHTML; aviso.hidden = false; }
+    // El texto se pone desde aquí (no en el HTML) para que Google y los lectores no lo vean cuando hay ofertas.
+    if (aviso) { aviso.textContent = 'Estas ofertas ya han terminado. ¡Estamos preparando las siguientes!'; aviso.hidden = false; }
   }
 })();
 // Chollos de consola en la portada: misma regla de caducidad; si no queda ninguno, se oculta la sección.

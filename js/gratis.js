@@ -11,6 +11,7 @@
   if (quedan === 0) {
     seccion.querySelector('.rejilla-ofertas').hidden = true;
     var aviso = seccion.querySelector('.vacio-ofertas');
-    if (aviso) { var t = aviso.querySelector('template'); if (t) aviso.innerHTML = t.innerHTML; aviso.hidden = false; }
+    // El texto se pone desde aquí (no en el HTML) para que Google y los lectores no lo vean cuando hay juegos.
+    if (aviso) { aviso.innerHTML = 'Estamos actualizando los juegos gratis de esta semana. Mientras tanto, mira el <a href="/articulos/juegos-gratis-semana.html">calendario de juegos gratis</a>.'; aviso.hidden = false; }
   }
 })();
