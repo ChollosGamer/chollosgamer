@@ -20,6 +20,42 @@
     new Image().src = 'https://' + CODIGO + '.goatcounter.com/count?' + partes.join('&');
   }
 
+  // Clics en enlaces externos (tiendas, Telegram…): se apuntan como "eventos" en GoatCounter,
+  // con la tienda y el juego, para saber qué ofertas y tiendas funcionan. Sin cookies.
+  var TIENDAS = { 'instant-gaming.com': 'Instant Gaming', 'eneba.com': 'Eneba', 'kinguin.net': 'Kinguin',
+    'g2a.com': 'G2A', 'steampowered.com': 'Steam', 'epicgames.com': 'Epic Games', 'gog.com': 'GOG',
+    'playstation.com': 'PlayStation Store', 'nintendo.com': 'Nintendo eShop', 'nintendo.es': 'Nintendo eShop',
+    'xbox.com': 'Xbox', 'humblebundle.com': 'Humble', 'fanatical.com': 'Fanatical', 'amazon.es': 'Amazon', 't.me': 'Telegram' };
+  function tienda(host) {
+    host = host.replace(/^www\./, '');
+    for (var d in TIENDAS) if (host === d || host.slice(-d.length - 1) === '.' + d) return TIENDAS[d];
+    return host;
+  }
+  function juego(a) {
+    var caja = a.closest('.oferta, tr, li, .tarjeta, .juego');
+    var t = caja && (caja.querySelector('h3, h2') || caja.querySelector('td:first-child strong') || caja.querySelector('td:first-child') || caja.querySelector('strong'));
+    var texto = (t ? t.textContent : document.title.split(' · ')[0]) || '';
+    return texto.replace(/\s+/g, ' ').trim().slice(0, 80);
+  }
+  function limpio(x) {
+    return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a || a.hostname === host || a.protocol.indexOf('http') !== 0) return;
+    var t = tienda(a.hostname), j = juego(a);
+    var datos = {
+      p: 'clic-' + limpio(t) + '-' + limpio(j),
+      t: t + ' ← ' + j + (/sponsored/.test(a.rel) ? ' (afiliado)' : ''),
+      r: location.pathname,
+      e: 'true',
+      rnd: Math.random().toString(36).slice(2)
+    };
+    var partes = [];
+    for (var k in datos) partes.push(k + '=' + encodeURIComponent(datos[k]));
+    new Image().src = 'https://' + CODIGO + '.goatcounter.com/count?' + partes.join('&');
+  });
+
   // Si la página se abre en segundo plano (precarga), espera a que se vea de verdad.
   if (document.visibilityState === 'prerender' || document.visibilityState === 'hidden') {
     document.addEventListener('visibilitychange', function cuandoSeVea() {
