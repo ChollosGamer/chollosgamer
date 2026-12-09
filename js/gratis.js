@@ -11,6 +11,6 @@
   if (quedan === 0) {
     seccion.querySelector('.rejilla-ofertas').hidden = true;
     var aviso = seccion.querySelector('.vacio-ofertas');
-    if (aviso) aviso.hidden = false;
+    if (aviso) { var t = aviso.querySelector('template'); if (t) aviso.innerHTML = t.innerHTML; aviso.hidden = false; }
   }
 })();

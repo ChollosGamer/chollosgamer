@@ -657,3 +657,7 @@ html.navidad footer.pie::before {
   .rejilla-alineada > .oferta > .boton-oferta-steam { justify-self: start; }
   .ofertas-compactas .rejilla-alineada > .oferta > .boton-oferta-steam { justify-self: stretch; }
 }
+
+/* Fecha visible de comprobación de precios y aviso de comisiones de reventa */
+.fecha-precios { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border: 1px solid var(--acento); border-radius: 999px; font-size: .85rem; font-weight: 600; color: var(--texto); background: rgba(255, 140, 0, .1); }
+.aviso-comision { border-left: 3px solid var(--acento); padding-left: 12px; }
