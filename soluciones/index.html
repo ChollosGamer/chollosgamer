@@ -55,18 +55,34 @@
       <h2 class="titulo-seccion" id="lista-soluciones">Errores más buscados</h2>
       <div class="buscador-soluciones">
         <label for="busca-error">Busca tu error</label>
-        <input id="busca-error" type="search" placeholder="Escribe el error o el código, por ejemplo: dll, 0xc000007b, no abre…" autocomplete="off">
+        <input id="busca-error" type="search" placeholder="Escribe el error o el código, por ejemplo: vcruntime, pantalla negra, 0xc000007b…" autocomplete="off">
       </div>
-      <div class="filtros filtros-soluciones" aria-label="Filtrar por tipo de error">
-        <button type="button" class="filtro activo" data-cat="todo">Todo</button>
-        <button type="button" class="filtro" data-cat="arranque">No abre o se cierra</button>
-        <button type="button" class="filtro" data-cat="dll">DLL y códigos de error</button>
-        <button type="button" class="filtro" data-cat="lanzadores">Lanzadores y tiendas</button>
-        <button type="button" class="filtro" data-cat="disco">Instalar y descargar</button>
+      <div class="chips-rapidos" aria-label="Búsquedas frecuentes">
+        <span class="filtros-titulo">Lo más buscado</span>
+        <button type="button" class="chip-rapido" data-busca="0xc000007b">0xc000007b</button>
+        <button type="button" class="chip-rapido" data-busca="msvcp140">MSVCP140.dll</button>
+        <button type="button" class="chip-rapido" data-busca="steam no abre">Steam no abre</button>
+        <button type="button" class="chip-rapido" data-busca="error de disco">Error de disco</button>
+      </div>
+      <div class="filtros filtros-soluciones" data-grupo="cat" aria-label="Tipo de fallo">
+        <span class="filtros-titulo">Tipo de fallo</span>
+        <button type="button" class="filtro activo" data-valor="todo">Todo</button>
+        <button type="button" class="filtro" data-valor="arranque">No abre o se cierra</button>
+        <button type="button" class="filtro" data-valor="dll">DLL y códigos de error</button>
+        <button type="button" class="filtro" data-valor="lanzadores">Lanzadores y tiendas</button>
+        <button type="button" class="filtro" data-valor="disco">Instalar y descargar</button>
+      </div>
+      <div class="filtros filtros-soluciones filtros-compactos" data-grupo="plat" aria-label="Plataforma">
+        <span class="filtros-titulo">Plataforma</span>
+        <button type="button" class="filtro activo" data-valor="todo">Todos</button>
+        <button type="button" class="filtro" data-valor="windows">Windows</button>
+        <button type="button" class="filtro" data-valor="steam">Steam</button>
+        <button type="button" class="filtro" data-valor="epic">Epic Games</button>
+        <button type="button" class="filtro" data-valor="directx">DirectX / Anticheat</button>
       </div>
       <p class="resultado-busqueda" id="resultado-busqueda" aria-live="polite"></p>
       <div class="rejilla">
-        <div class="tarjeta" data-cat="lanzadores" data-busca="steam launcher cliente no carga no arranca cargando">
+        <div class="tarjeta" data-cat="arranque lanzadores" data-plat="steam" data-busca="steam launcher cliente no carga no arranca cargando no responde">
           <a href="steam-no-abre.html"><img src="../img/soluciones/steam-no-abre.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -74,7 +90,7 @@
             <p>Se queda cargando, no hace nada o se cierra solo. Pasos sin perder tus juegos.</p>
           </div>
         </div>
-        <div class="tarjeta" data-cat="arranque" data-busca="crash cierra se cierra pantallazo escritorio no inicia no arranca">
+        <div class="tarjeta" data-cat="arranque" data-plat="windows steam epic directx" data-busca="crash crashea cierra se cierra solo pantallazo escritorio no inicia no arranca pantalla negra anticheat antitrampas verificar archivos">
           <a href="juego-se-cierra-al-iniciar.html"><img src="../img/soluciones/juego-se-cierra-al-iniciar.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -82,7 +98,7 @@
             <p>Le das a Jugar y se cierra sin avisar. Las causas típicas y cómo arreglarlas.</p>
           </div>
         </div>
-        <div class="tarjeta" data-cat="dll" data-busca="dll vcruntime140 msvcp140 visual c++ redistributable falta archivo">
+        <div class="tarjeta" data-cat="dll" data-plat="windows directx" data-busca="dll vcruntime vcruntime140 msvcp msvcp140 visual c++ redistributable falta archivo">
           <a href="falta-msvcp140-dll.html"><img src="../img/soluciones/falta-msvcp140-dll.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -90,7 +106,7 @@
             <p>El error de DLL más común en juegos. La solución oficial y segura en 5 minutos.</p>
           </div>
         </div>
-        <div class="tarjeta" data-cat="dll" data-busca="0xc000007b dll directx aplicacion no se ha podido iniciar correctamente codigo error">
+        <div class="tarjeta" data-cat="dll arranque" data-plat="windows directx epic steam" data-busca="0xc000007b dll directx aplicacion no se ha podido iniciar correctamente codigo error 32 bits 64 bits">
           <a href="error-0xc000007b.html"><img src="../img/soluciones/error-0xc000007b.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -98,7 +114,7 @@
             <p>«La aplicación no se ha podido iniciar correctamente». Qué significa y cómo arreglarlo.</p>
           </div>
         </div>
-        <div class="tarjeta" data-cat="disco" data-busca="disco escritura instalar actualizar descarga espacio permisos">
+        <div class="tarjeta" data-cat="disco lanzadores" data-plat="steam" data-busca="disco escritura error de disco instalar actualizar descarga espacio permisos biblioteca">
           <a href="steam-error-escritura-disco.html"><img src="../img/soluciones/steam-error-escritura-disco.svg" alt="" width="640" height="360" loading="lazy"></a>
           <div class="cuerpo">
             <span class="etiqueta etq-soluciones">Solución</span>
@@ -107,7 +123,7 @@
           </div>
         </div>
       </div>
-      <p class="sin-resultados" id="sin-resultados" hidden>No tenemos todavía una guía para ese error. Prueba con otra palabra o con el código que te sale (por ejemplo, <strong>0xc000007b</strong>).</p>
+      <div class="sin-resultados" id="sin-resultados" hidden><p>No hemos encontrado ninguna solución con esa búsqueda. Prueba con otra palabra o con el código que te sale (por ejemplo, <strong>0xc000007b</strong>).</p><button type="button" class="boton boton-principal" id="limpiar-filtros">Limpiar filtros</button></div>
     </section>
   </main>
 

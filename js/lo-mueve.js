@@ -43,6 +43,64 @@
     var o = document.createElement('option'); o.value = j.id; o.textContent = j.nombre; selJuego.appendChild(o);
   });
 
+  /* Campos con búsqueda: el <select> sigue guardando el valor (oculto) y encima va un campo de texto con
+     autocompletado (<datalist>) para encontrar la pieza o el juego escribiendo. */
+  function normal(t) { return (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim(); }
+  var buscadores = [];
+  function buscador(sel) {
+    var opciones = Array.prototype.filter.call(sel.options, function (o) { return o.value; });
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.id = sel.id + '-buscar';
+    input.className = 'lm-buscar';
+    input.autocomplete = 'off';
+    input.spellcheck = false;
+    input.placeholder = sel.options[0].textContent.replace('Elige', 'Escribe o elige');
+    var dl = document.createElement('datalist');
+    dl.id = sel.id + '-lista';
+    opciones.forEach(function (o) {
+      var op = document.createElement('option');
+      op.value = o.textContent;
+      if (o.parentNode && o.parentNode.label) op.label = o.parentNode.label;
+      dl.appendChild(op);
+    });
+    input.setAttribute('list', dl.id);
+    var aviso = document.createElement('small');
+    aviso.className = 'lm-aviso-campo';
+    aviso.hidden = true;
+    aviso.textContent = 'No lo encontramos: elige uno de la lista (o el más parecido).';
+    var label = form.querySelector('label[for="' + sel.id + '"]');
+    if (label) label.htmlFor = input.id;
+    sel.hidden = true;
+    sel.tabIndex = -1;
+    sel.setAttribute('aria-hidden', 'true');
+    sel.parentNode.insertBefore(input, sel);
+    sel.parentNode.insertBefore(dl, sel);
+    sel.parentNode.insertBefore(aviso, sel.nextSibling);
+    function elegir(final) {
+      var t = normal(input.value);
+      var exacta = opciones.filter(function (o) { return normal(o.textContent) === t; })[0];
+      var parecidas = t ? opciones.filter(function (o) { return normal(o.textContent).indexOf(t) !== -1; }) : [];
+      var o = exacta || (final && parecidas.length === 1 ? parecidas[0] : null);
+      if (o) {
+        if (final) input.value = o.textContent;
+        aviso.hidden = true;
+        if (sel.value !== o.value) { sel.value = o.value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+      } else if (final) {
+        aviso.hidden = !t;
+        if (!t && sel.value) { sel.value = ''; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+      }
+    }
+    input.addEventListener('input', function () { elegir(false); });
+    input.addEventListener('change', function (e) { e.stopPropagation(); elegir(true); });
+    input.addEventListener('focus', function () { input.select(); });
+    var b = { sincronizar: function () { if (document.activeElement === input) return; var o = sel.options[sel.selectedIndex]; input.value = o && o.value ? o.textContent : ''; aviso.hidden = true; } };
+    buscadores.push(b);
+    return b;
+  }
+
+  buscador(selCpu); buscador(selGpu); buscador(selJuego);
+
   function puntos(sel) { var o = sel.options[sel.selectedIndex]; return o && o.dataset.p ? +o.dataset.p : null; }
 
   /* Nivel de una pieza frente a los requisitos: 0 no llega … 5 sobrada */
@@ -112,6 +170,36 @@
     });
     caja.appendChild(ul);
 
+    /* Mejor precio en nuestras ofertas */
+    var of = j.steam && ofertas[j.steam];
+    if (of) {
+      var bo = el('div', 'lm-oferta');
+      var txt = el('p', 'lm-oferta-texto');
+      txt.appendChild(document.createTextNode(of.chollazo ? '🔥 Chollazo: ' : 'Mejor precio ahora: '));
+      txt.appendChild(el('strong', null, euros(of.precio)));
+      txt.appendChild(document.createTextNode(' en ' + of.tienda));
+      bo.appendChild(txt);
+      var ao = document.createElement('a');
+      ao.className = 'boton boton-principal';
+      ao.href = of.url; ao.target = '_blank';
+      ao.rel = of.afiliado ? 'sponsored nofollow noopener' : 'noopener noreferrer';
+      ao.textContent = 'Ver la oferta ↗';
+      bo.appendChild(ao);
+      if (of.afiliado) bo.appendChild(el('span', 'marca-afiliado', 'Enlace de afiliado'));
+      var av = document.createElement('a');
+      av.className = 'lm-enlace'; av.href = '/pc/#ofertas'; av.textContent = 'Comparar con otras tiendas';
+      bo.appendChild(av);
+      caja.appendChild(bo);
+    }
+    if (n.total === 0) {
+      var flojo = el('p', 'lm-cuello');
+      flojo.appendChild(document.createTextNode('¿Tu PC no llega? Mira los '));
+      var af = document.createElement('a'); af.href = '/articulos/juegos-pc-portatil-flojo.html'; af.textContent = 'juegos que van bien en PC o portátil flojo';
+      flojo.appendChild(af);
+      flojo.appendChild(document.createTextNode('.'));
+      caja.appendChild(flojo);
+    }
+
     /* Requisitos oficiales */
     var req = el('div', 'lm-requisitos');
     req.appendChild(el('h3', null, 'Requisitos oficiales de ' + j.nombre));
@@ -155,6 +243,8 @@
       if (x.j.id === selJuego.value) b.classList.add('activo');
       b.appendChild(el('span', 'lm-chip-juego', x.j.nombre));
       b.appendChild(el('span', 'lm-chip-nivel', CORTO[x.n.total]));
+      var of = x.j.steam && ofertas[x.j.steam];
+      if (of) b.appendChild(el('span', 'lm-chip-precio', (of.chollazo ? '🔥 ' : '') + euros(of.precio)));
       li.appendChild(b);
       lista.appendChild(li);
     });
@@ -179,6 +269,8 @@
   function actualizar() {
     var c = puntos(selCpu), g = puntos(selGpu), r = selRam.value ? +selRam.value : null;
     guardarEnUrl();
+    buscadores.forEach(function (b) { b.sincronizar(); });
+    guardar();
     var listo = c != null && g != null && r != null;
     document.getElementById('lm-falta').hidden = listo;
     if (!listo) { caja.hidden = true; bloqueLista.hidden = true; return; }
@@ -187,12 +279,67 @@
     if (j) pintarDetalle(j, evaluar(j, c, g, r), c, g, r); else caja.hidden = true;
   }
 
-  /* Recuperar lo elegido desde la dirección (para compartir el resultado) */
+  /* Recordar mi PC (opcional): se guarda solo en este navegador (localStorage), nunca se envía a ningún sitio */
+  var CLAVE = 'chollosgamer-mi-pc';
+  var recordar = document.getElementById('lm-recordar');
+  function leerGuardado() { try { return JSON.parse(localStorage.getItem(CLAVE) || 'null'); } catch (e) { return null; } }
+  function guardar() {
+    try {
+      if (recordar && recordar.checked && selCpu.value && selGpu.value && selRam.value) {
+        localStorage.setItem(CLAVE, JSON.stringify({ cpu: selCpu.value, grafica: selGpu.value, ram: selRam.value }));
+      }
+    } catch (e) { /* navegador sin almacenamiento: no pasa nada */ }
+  }
+  if (recordar) recordar.addEventListener('change', function () {
+    if (recordar.checked) guardar();
+    else { try { localStorage.removeItem(CLAVE); } catch (e) {} }
+  });
+
+  /* Mejor precio de cada juego: se lee de nuestras propias páginas de ofertas (mismo dominio), así siempre
+     coincide con lo publicado y las ofertas caducadas desaparecen solas. Clave: id de Steam del juego. */
+  var ofertas = {};
+  function precioNum(t) { var m = (t || '').replace(/\./g, '').match(/(\d+(?:,\d+)?)\s*€/); return m ? parseFloat(m[1].replace(',', '.')) : null; }
+  function leerOfertas(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var ahora = Date.now();
+    doc.querySelectorAll('.oferta').forEach(function (o) {
+      var fin = Date.parse(o.dataset.caduca || '');
+      if (!isNaN(fin) && fin <= ahora) return;
+      var st = o.querySelector('a[href*="store.steampowered.com/app/"]');
+      var m = st && st.getAttribute('href').match(/app\/(\d+)/);
+      if (!m) return;
+      var fila = o.querySelector('.precio-fila.chollazo') || o.querySelector('.precio-fila.precio-oficial');
+      var precio = fila && precioNum((fila.querySelector('.precio strong') || {}).textContent);
+      if (precio == null) return;
+      var tipo = (fila.querySelector('.precio-tipo') || {}).textContent || '';
+      var tienda = tipo.split('·').pop().replace('Chollazo', '').trim();
+      var boton = o.querySelector('a.boton-oferta-steam') || st;
+      var id = +m[1];
+      if (!ofertas[id] || precio < ofertas[id].precio) {
+        ofertas[id] = { precio: precio, tienda: tienda, url: boton.getAttribute('href'), afiliado: /sponsored/.test(boton.getAttribute('rel') || ''), chollazo: fila.classList.contains('chollazo') };
+      }
+    });
+  }
+  function euros(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+  var ofertasListas = Promise.all(['/pc/', '/minimos-historicos/', '/'].map(function (u) {
+    return fetch(u, { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.text() : ''; }).then(leerOfertas).catch(function () {});
+  }));
+
+  /* Recuperar lo elegido: primero la dirección (enlace compartido); si no trae nada, el PC recordado */
   var q = new URLSearchParams(location.search);
   [[selCpu, 'cpu'], [selGpu, 'grafica'], [selRam, 'ram'], [selJuego, 'juego']].forEach(function (p) {
     var v = q.get(p[1]);
     if (v && Array.prototype.some.call(p[0].options, function (o) { return o.value === v; })) p[0].value = v;
   });
+  var guardado = leerGuardado();
+  if (guardado && !q.get('cpu') && !q.get('grafica')) {
+    [[selCpu, 'cpu'], [selGpu, 'grafica'], [selRam, 'ram']].forEach(function (p) {
+      var v = guardado[p[1]];
+      if (v && Array.prototype.some.call(p[0].options, function (o) { return o.value === v; })) p[0].value = v;
+    });
+    if (recordar) recordar.checked = true;
+  }
+  buscadores.forEach(function (b) { b.sincronizar(); });
 
   form.addEventListener('change', actualizar);
   form.addEventListener('submit', function (e) { e.preventDefault(); actualizar(); if (!caja.hidden) caja.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
@@ -204,4 +351,5 @@
     caja.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   actualizar();
+  ofertasListas.then(function () { if (Object.keys(ofertas).length) actualizar(); });
 })();

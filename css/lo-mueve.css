@@ -53,3 +53,16 @@
 .lm-lista li[hidden] { display: none; }
 .lm-mas { margin: 16px 0 0; }
 .lm-mas .boton { border: 0; cursor: pointer; font: inherit; font-weight: 800; color: #fff; }
+.lm-buscar { width: 100%; padding: 10px 12px; font: inherit; font-size: .95rem; color: var(--texto); background: #0f1630; border: 1px solid var(--borde); border-radius: 8px; }
+.lm-buscar:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+.lm-aviso-campo { color: #fbbf24 !important; }
+.lm-recordar { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; color: var(--texto-suave); cursor: pointer; }
+.lm-recordar input { width: 18px; height: 18px; accent-color: var(--acento); }
+.lm-oferta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 16px 0 0; padding: 12px 14px; border: 1px solid var(--acento); border-radius: 10px; background: rgba(249, 115, 22, .08); }
+.lm-oferta-texto { margin: 0; font-size: 1.02rem; }
+.lm-oferta-texto strong { color: #fdba74; font-size: 1.2rem; }
+.lm-enlace { font-size: .85rem; }
+.lm-chip { flex-wrap: wrap; }
+.lm-chip-precio { flex-basis: 100%; font-size: .78rem; font-weight: 700; color: #fdba74; }
+.lm-chip { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; }
+.lm-chip-precio { grid-column: 1 / -1; }
