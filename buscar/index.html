@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscar · ChollosGamer</title>
+  <meta name="description" content="Busca en ChollosGamer: ofertas, guías, soluciones a errores y requisitos de juegos.">
+  <!-- meta-comun -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://chollosgamer.goatcounter.com; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="robots" content="noindex, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b1533">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icono-180.png">
+  <link rel="canonical" href="https://chollosgamer.es/buscar/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ChollosGamer">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Buscar en ChollosGamer">
+  <meta property="og:description" content="Busca en ChollosGamer: ofertas, guías, soluciones a errores y requisitos de juegos.">
+  <meta property="og:url" content="https://chollosgamer.es/buscar/">
+  <meta property="og:image" content="https://chollosgamer.es/img/compartir.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="/js/visitas.js" defer></script>
+  <script src="/js/navidad.js"></script>
+  <!-- /meta-comun -->
+  <link rel="stylesheet" href="/css/estilo.css">
+  <script src="/js/buscar.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="/"><img class="logo-icono" src="/img/logo.svg" alt="" width="34" height="34">Chollos<span>Gamer</span></a>
+      <nav aria-label="Menú principal">
+        <a href="/">Inicio</a>
+        <a href="/#ofertas">Ofertas</a>
+        <a href="/#guias">Guías</a>
+        <a href="/#gratis">Gratis</a>
+        <a href="/#rebajas">Rebajas</a>
+        <a href="/soluciones/">Soluciones</a>
+        <a href="/sobre-nosotros.html">Nosotros</a>
+        <a class="nav-buscar" href="/buscar/" title="Buscar en la web"><span aria-hidden="true">🔍</span><span class="solo-lectores">Buscar</span></a>
+        <a class="nav-destacado" href="/lo-mueve-mi-pc/">¿Lo mueve mi PC?</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor pagina-categoria">
+    <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › Buscar</nav>
+    <h1 class="titulo-categoria">Buscar en ChollosGamer</h1>
+    <form class="buscador-general" id="buscador-general" role="search" action="/buscar/" method="get">
+      <label for="q" class="solo-lectores">Qué buscas</label>
+      <input type="search" id="q" name="q" placeholder="Un juego, un error, una gráfica…" autocomplete="off" spellcheck="false">
+      <button type="submit" class="boton boton-principal">Buscar</button>
+    </form>
+    <p class="resultado-busqueda" id="buscar-resumen" aria-live="polite"></p>
+    <ol class="buscar-resultados" id="buscar-resultados"></ol>
+    <p class="lm-nota" id="buscar-ayuda">Busca en las ofertas de esta semana, las guías, las soluciones a errores y los requisitos de los juegos. Por ejemplo: <a href="/buscar/?q=elden+ring">elden ring</a>, <a href="/buscar/?q=vanguard">vanguard</a>, <a href="/buscar/?q=rtx+3060">rtx 3060</a> o <a href="/buscar/?q=steam+no+abre">steam no abre</a>.</p>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Algunos enlaces de esta web son de afiliado: si compras a través de ellos podemos recibir una pequeña comisión, sin coste extra para ti.</p>
+      <p class="nota-marcas">Steam es una marca de Valve Corporation. Epic Games Store, GOG y el resto de marcas citadas pertenecen a sus respectivos propietarios. ChollosGamer no tiene relación con ellas, salvo los programas de afiliados de Instant Gaming y Eneba (detalles en el aviso legal); los logotipos se usan solo para identificar cada tienda.</p>
+      <p class="pie-telegram"><a class="boton-telegram" href="https://t.me/chollosgamerweb" target="_blank" rel="noopener noreferrer">📢 Únete al canal de Telegram</a> Chollos y juegos gratis cada día, sin depender de nadie.</p>
+      <nav class="enlaces-pie" aria-label="Información legal">
+        <a href="/sobre-nosotros.html">Sobre nosotros</a>
+        <a href="/como-comprobamos-los-precios.html">Cómo comprobamos los precios</a>
+        <a href="/legal/aviso-legal.html">Aviso legal</a>
+        <a href="/legal/privacidad.html">Privacidad</a>
+        <a href="/legal/cookies.html">Cookies</a>
+      </nav>
+      <p class="copyright">© 2026 ChollosGamer</p>
+    </div>
+  </footer>
+</body>
+</html>
