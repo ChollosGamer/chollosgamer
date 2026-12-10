@@ -9,6 +9,11 @@
     var fin = Date.parse(d.dataset.caduca);
     if (!isNaN(fin) && fin <= ahora) d.remove();
   });
+  // Y las que aún no tocan (data-desde): salen solas a esa hora
+  carrusel.querySelectorAll('.diapo[data-desde]').forEach(function (d) {
+    var ini = Date.parse(d.dataset.desde);
+    if (!isNaN(ini) && ini > ahora) d.remove();
+  });
 
   var diapos = Array.prototype.slice.call(carrusel.querySelectorAll('.diapo'));
   if (diapos.length < 2) return;

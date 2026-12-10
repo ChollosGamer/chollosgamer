@@ -7,6 +7,7 @@
   seccion.querySelectorAll('.oferta').forEach(function (o) {
     var fin = Date.parse(o.dataset.caduca || '');
     if (!isNaN(fin) && fin <= ahora) o.hidden = true;
+    else if (Date.parse(o.dataset.desde || '') > ahora) o.hidden = true;
     else if (seccion.classList.contains('ofertas-compactas') && quedan >= 10) o.hidden = true;
     else quedan++;
   });
