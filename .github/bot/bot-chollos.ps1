@@ -139,7 +139,8 @@ foreach ($tipo in @(@{ id = 'solucion'; patron = '/soluciones/(?!index)[a-z0-9-]
   }
 }
 
-$nuevos = @($items | Where-Object { $publicado -notcontains $_.clave })
+# Alex (10 dic 2026): el bot solo anuncia juegos gratis y chollos del día; las guías, soluciones y fichas no se anuncian.
+$nuevos = @($items | Where-Object { $publicado -notcontains $_.clave -and $_.seccion -in @('gratis', 'pc', 'ps5', 'switch') })
 
 # 3) Un solo mensaje resumen (partido entre secciones si pasa de $MaxLargo caracteres)
 $MaxLargo = 3900
