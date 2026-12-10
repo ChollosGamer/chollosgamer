@@ -747,3 +747,10 @@ article.articulo code { background: #0f1630; color: #fde68a; padding: 2px 6px; b
 .lista-juegos-grafica li, .lista-graficas li { break-inside: avoid; margin: 0 0 6px; }
 .cuenta-nivel { font-size: .8em; opacity: .75; }
 .lista-grafica.nivel-0 .titulo-seccion { filter: grayscale(.6); }
+
+/* Comparativas de gráficas (/requisitos/comparar/) */
+.tabla-comparar { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tabla-comparar th, .tabla-comparar td { padding: 8px 12px; border-bottom: 1px solid var(--borde); text-align: left; }
+.tabla-comparar thead th { color: #fb923c; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
+.tabla-comparar td { font-weight: 700; }
+.tabla-comparar tbody th { font-weight: 600; }
