@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>¿Me sale a cuenta Game Pass o PS Plus? Calculadora gratis</title>
+  <meta name="description" content="Calcula si te sale más barato pagar Game Pass o PS Plus o comprar los juegos sueltos. Con los precios oficiales de cada plan en España. Gratis y sin registro.">
+  <!-- meta-comun -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://chollosgamer.goatcounter.com; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b1533">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/icono-180.png">
+  <link rel="canonical" href="https://chollosgamer.es/game-pass-o-ps-plus/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ChollosGamer">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="¿Me sale a cuenta Game Pass o PS Plus? Calculadora gratis">
+  <meta property="og:description" content="Calcula si te sale más barato pagar Game Pass o PS Plus o comprar los juegos sueltos. Con los precios oficiales de cada plan en España. Gratis y sin registro.">
+  <meta property="og:url" content="https://chollosgamer.es/game-pass-o-ps-plus/">
+  <meta property="og:image" content="https://chollosgamer.es/img/compartir.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Calculadora Game Pass o PS Plus","url":"https://chollosgamer.es/game-pass-o-ps-plus/","description":"Calcula si te sale más barato pagar Game Pass o PS Plus o comprar los juegos sueltos. Con los precios oficiales de cada plan en España. Gratis y sin registro.","applicationCategory":"FinanceApplication","operatingSystem":"Cualquiera (funciona en el navegador)","inLanguage":"es-ES","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"ChollosGamer","url":"https://chollosgamer.es/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://chollosgamer.es/"},{"@type":"ListItem","position":2,"name":"Game Pass o PS Plus","item":"https://chollosgamer.es/game-pass-o-ps-plus/"}]}]}</script>
+  <script src="/js/visitas.js" defer></script>
+  <script src="/js/navidad.js"></script>
+  <!-- /meta-comun -->
+  <link rel="stylesheet" href="/css/estilo.css">
+  <script src="/js/suscripciones.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="/"><img class="logo-icono" src="/img/logo.svg" alt="" width="34" height="34">Chollos<span>Gamer</span></a>
+      <nav aria-label="Menú principal">
+        <a href="/">Inicio</a>
+        <a href="/#ofertas">Ofertas</a>
+        <a href="/#guias">Guías</a>
+        <a href="/#gratis">Gratis</a>
+        <a href="/#rebajas">Rebajas</a>
+        <a href="/soluciones/">Soluciones</a>
+        <a href="/sobre-nosotros.html">Nosotros</a>
+        <a class="nav-buscar" href="/buscar/" title="Buscar en la web"><span aria-hidden="true">🔍</span><span class="solo-lectores">Buscar</span></a>
+        <a class="nav-destacado" href="/lo-mueve-mi-pc/">¿Lo mueve mi PC?</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor pagina-categoria">
+    <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <span>Game Pass o PS Plus</span></nav>
+    <h1 class="titulo-categoria">¿Me sale a cuenta Game Pass o PS Plus?</h1>
+    <p class="intro-categoria">Elige el plan, cuántos meses lo pagarías y apunta los juegos que quieres jugar que están en su catálogo. Te decimos si te sale más barato suscribirte o comprarlos.</p>
+
+    <form id="sc-form" class="sc-form" aria-label="Calculadora">
+      <div class="sc-campo">
+        <label for="sc-plan">Plan</label>
+        <select id="sc-plan">
+          <optgroup label="Xbox Game Pass">
+            <option value="gp-essential">Game Pass Essential · 8,99 €/mes</option>
+            <option value="gp-premium">Game Pass Premium · 12,99 €/mes</option>
+            <option value="gp-pc" selected>PC Game Pass · 12,99 €/mes</option>
+            <option value="gp-ultimate">Game Pass Ultimate · 20,99 €/mes</option>
+          </optgroup>
+          <optgroup label="PlayStation Plus">
+            <option value="ps-essential">PS Plus Essential · desde 9,99 €/mes</option>
+            <option value="ps-extra">PS Plus Extra · desde 15,99 €/mes</option>
+            <option value="ps-premium">PS Plus Premium · desde 18,99 €/mes</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="sc-campo">
+        <label for="sc-meses">Meses que lo pagarías</label>
+        <input type="number" id="sc-meses" min="1" max="24" value="3" inputmode="numeric">
+      </div>
+      <div class="sc-campo sc-online" id="sc-online-campo">
+        <label class="sc-check"><input type="checkbox" id="sc-online"> Ya pagaría Essential igualmente para jugar online en consola</label>
+      </div>
+
+      <fieldset class="sc-juegos">
+        <legend>Juegos del catálogo que quieres jugar</legend>
+        <p class="lm-nota">Pon lo que te costaría comprar cada uno (mira su precio en oferta: en nuestra web o en la tienda).</p>
+        <div id="sc-lista"></div>
+        <button type="button" class="boton boton-secundario" id="sc-anadir">+ Añadir otro juego</button>
+      </fieldset>
+    </form>
+
+    <section id="sc-resultado" class="sc-resultado" aria-live="polite"></section>
+
+    <section class="lm-explica">
+      <h2>Cómo se calcula</h2>
+      <ul>
+        <li><strong>Suscripción:</strong> el precio oficial del plan por los meses que pongas. En PS Plus elegimos la combinación más barata de pagos de 1, 3 y 12 meses.</li>
+        <li><strong>Comprar:</strong> la suma de lo que pagarías por los juegos que has apuntado.</li>
+        <li><strong>Si ya pagarías Essential</strong> para jugar online en consola, solo contamos lo que pagas de más por el plan que elijas.</li>
+      </ul>
+      <p>Ten en cuenta que los juegos de la suscripción solo los puedes jugar <strong>mientras pagas</strong> y mientras sigan en el catálogo. Los que compras son tuyos.</p>
+      <p>¿Qué incluye cada plan? Míralo en <a href="/articulos/xbox-game-pass-precios.html">Game Pass: precios de cada plan</a> y en <a href="/articulos/ps-plus-niveles-precios.html">PS Plus: precios de cada nivel</a>.</p>
+      <p class="lm-nota">Precios oficiales en España comprobados el 9 de diciembre de 2026. Pueden cambiar: mira siempre el precio final antes de pagar.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Algunos enlaces de esta web son de afiliado: si compras a través de ellos podemos recibir una pequeña comisión, sin coste extra para ti.</p>
+      <p class="nota-marcas">Steam es una marca de Valve Corporation. Epic Games Store, GOG y el resto de marcas citadas pertenecen a sus respectivos propietarios. ChollosGamer no tiene relación con ellas, salvo los programas de afiliados de Instant Gaming y Eneba (detalles en el aviso legal); los logotipos se usan solo para identificar cada tienda.</p>
+      <p class="pie-telegram"><a class="boton-telegram" href="https://t.me/chollosgamerweb" target="_blank" rel="noopener noreferrer">📢 Únete al canal de Telegram</a> Chollos y juegos gratis cada día, sin depender de nadie.</p>
+      <nav class="enlaces-pie" aria-label="Información legal">
+        <a href="/sobre-nosotros.html">Sobre nosotros</a>
+        <a href="/como-comprobamos-los-precios.html">Cómo comprobamos los precios</a>
+        <a href="/legal/aviso-legal.html">Aviso legal</a>
+        <a href="/legal/privacidad.html">Privacidad</a>
+        <a href="/legal/cookies.html">Cookies</a>
+      </nav>
+      <p class="copyright">© 2026 ChollosGamer</p>
+    </div>
+  </footer>
+</body>
+</html>

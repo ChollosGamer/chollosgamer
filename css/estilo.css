@@ -766,3 +766,24 @@ article.articulo code { background: #0f1630; color: #fde68a; padding: 2px 6px; b
 .buscar-tipo { margin-right: 8px; }
 .cabecera nav a.nav-buscar { font-size: 1rem; }
 .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Calculadora Game Pass o PS Plus (/game-pass-o-ps-plus/) */
+.sc-form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 20px; background: var(--panel); border: 1px solid var(--borde); margin: 18px 0; }
+.sc-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sc-campo[hidden] { display: none; }
+.sc-campo > label:not(.sc-check) { font-weight: 800; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: #fb923c; }
+.sc-form select, .sc-form input[type=number], .sc-form input[type=text] { width: 100%; padding: 10px 12px; font: inherit; font-size: .95rem; color: var(--texto); background: #0f1630; border: 1px solid var(--borde); border-radius: 8px; box-sizing: border-box; }
+.sc-check { display: flex; gap: 8px; align-items: flex-start; font-size: .9rem; line-height: 1.4; padding-top: 22px; }
+.sc-juegos { grid-column: 1 / -1; border: 1px solid var(--borde); border-radius: 8px; padding: 12px 14px; margin: 0; }
+.sc-juegos legend { font-weight: 800; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: #fb923c; padding: 0 6px; }
+.sc-fila { display: grid; grid-template-columns: 1fr 120px 40px; gap: 8px; margin-bottom: 8px; }
+.sc-quitar { background: transparent; color: var(--texto-suave); border: 1px solid var(--borde); border-radius: 8px; cursor: pointer; font: inherit; }
+.sc-resultado { padding: 18px 22px; background: var(--panel); border: 1px solid var(--borde); border-left: 6px solid var(--borde); margin: 10px 0 24px; }
+.sc-resultado.sc-si { border-left-color: #22c55e; }
+.sc-resultado.sc-no { border-left-color: var(--acento); }
+.sc-resultado h2 { margin-top: 0; }
+.sc-cifras { list-style: none; padding: 0; margin: 0 0 12px; }
+.sc-cifras strong { white-space: nowrap; }
+.sc-cifras li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--borde); }
+.sc-veredicto { font-size: 1.05rem; margin: 10px 0 0; }
+@media (max-width: 720px) { .sc-form { grid-template-columns: 1fr; } .sc-check { padding-top: 0; } .sc-fila { grid-template-columns: 1fr 96px 40px; } }
