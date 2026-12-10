@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Error VAN 9003 (Valorant y LoL): activar el arranque seguro</title>
+  <meta name="description" content="¿Valorant o LoL dan el error VAN 9003? Vanguard pide el arranque seguro (Secure Boot) activado. Cómo comprobarlo con msinfo32 y activarlo, paso a paso.">
+  <!-- meta-comun -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://chollosgamer.goatcounter.com; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b1533">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/icono-180.png">
+  <link rel="canonical" href="https://chollosgamer.es/soluciones/vanguard-error-van-9003.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ChollosGamer">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Error VAN 9003 (Valorant y LoL): activar el arranque seguro">
+  <meta property="og:description" content="¿Valorant o LoL dan el error VAN 9003? Vanguard pide el arranque seguro (Secure Boot) activado. Cómo comprobarlo con msinfo32 y activarlo, paso a paso.">
+  <meta property="og:url" content="https://chollosgamer.es/soluciones/vanguard-error-van-9003.html">
+  <meta property="og:image" content="https://chollosgamer.es/img/compartir.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Error VAN 9003 en Valorant y LoL: cómo activar el arranque seguro","description":"¿Valorant o LoL dan el error VAN 9003? Vanguard pide el arranque seguro (Secure Boot) activado. Cómo comprobarlo con msinfo32 y activarlo, paso a paso.","image":"https://chollosgamer.es/img/compartir.png","datePublished":"2026-12-10","dateModified":"2026-12-10","inLanguage":"es-ES","mainEntityOfPage":"https://chollosgamer.es/soluciones/vanguard-error-van-9003.html","author":{"@type":"Organization","name":"ChollosGamer","url":"https://chollosgamer.es/"},"publisher":{"@type":"Organization","name":"ChollosGamer","logo":{"@type":"ImageObject","url":"https://chollosgamer.es/img/icono-180.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://chollosgamer.es/"},{"@type":"ListItem","position":2,"name":"Soluciones","item":"https://chollosgamer.es/soluciones/"},{"@type":"ListItem","position":3,"name":"Error VAN 9003 en Valorant y LoL: cómo activar el arranque seguro","item":"https://chollosgamer.es/soluciones/vanguard-error-van-9003.html"}]}</script>
+  <script src="/js/visitas.js" defer></script>
+  <script src="/js/navidad.js"></script>
+  <!-- /meta-comun -->
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="/"><img class="logo-icono" src="../img/logo.svg" alt="" width="34" height="34">Chollos<span>Gamer</span></a>
+      <nav aria-label="Menú principal">
+        <a href="/">Inicio</a>
+        <a href="/#ofertas">Ofertas</a>
+        <a href="/#guias">Guías</a>
+        <a href="/#gratis">Gratis</a>
+        <a href="/#rebajas">Rebajas</a>
+        <a href="/soluciones/" aria-current="page">Soluciones</a>
+        <a href="../sobre-nosotros.html">Nosotros</a>
+        <a class="nav-destacado" href="/lo-mueve-mi-pc/">¿Lo mueve mi PC?</a>
+      </nav>
+    </div>
+  </header>
+
+  <article class="articulo">
+    <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <a href="./">Soluciones</a> › <span>Error VAN 9003 (arranque seguro)</span></nav>
+    <h1>Error VAN 9003 en Valorant y LoL: cómo activar el arranque seguro</h1>
+    <p class="meta">Solución · Actualizada el 10 de diciembre de 2026</p>
+    <img class="imagen-portada" src="../img/soluciones/vanguard-error-van-9003.svg" alt="" width="640" height="360">
+
+    <p>El error <strong>VAN 9003</strong> sale con el mensaje <em>«Esta versión de Vanguard requiere que el arranque seguro esté activado para poder jugar»</em>. El <strong>arranque seguro</strong> (Secure Boot) es una opción de la BIOS que impide que se carguen programas no firmados al encender el PC. Vanguard la necesita.</p>
+    <div class="ventana-error"><strong>Vanguard</strong><br>Esta versión de Vanguard requiere que el arranque seguro esté activado para poder jugar. Código de error: VAN 9003</div>
+
+    <h2>Resumen rápido</h2>
+    <div class="caja-rapida"><ol>
+      <li>Mira en <code>msinfo32</code> el <strong>modo de BIOS</strong> y el <strong>estado de arranque seguro</strong>.</li>
+      <li>Si el modo es <strong>UEFI</strong>: activa el arranque seguro en la BIOS y listo.</li>
+      <li>Si el modo es <strong>Heredado (Legacy)</strong>: primero hay que convertir el disco a GPT (paso 2).</li>
+    </ol></div>
+
+    <h2>1. Comprueba cómo está tu PC</h2>
+    <ol>
+      <li>Pulsa <strong>Windows + R</strong>, escribe <code>msinfo32</code> y pulsa Intro.</li>
+      <li>En <strong>Resumen del sistema</strong> mira <strong>Modo de BIOS</strong> y <strong>Estado de arranque seguro</strong>.</li>
+      <li><strong>UEFI + Activado:</strong> ya lo tienes; reinicia y prueba.</li>
+      <li><strong>UEFI + Desactivado:</strong> salta al paso 3.</li>
+      <li><strong>Heredado:</strong> sigue con el paso 2.</li>
+    </ol>
+
+    <h2>2. Solo si el modo es «Heredado»: pasa el disco a GPT</h2>
+    <div class="caja-aviso"><strong>Haz antes una copia de seguridad.</strong> Este cambio no se puede deshacer. Y si pasas la BIOS a UEFI <strong>sin</strong> convertir antes el disco, Windows no arrancará.</div>
+    <ol>
+      <li>Mira el tipo de disco: clic derecho en el botón Inicio → <strong>Administración de discos</strong> → clic derecho en el disco de Windows → <strong>Propiedades</strong> → pestaña <strong>Volúmenes</strong>. Si pone <strong>GPT</strong>, salta al paso 3.</li>
+      <li>Si pone <strong>MBR</strong>: necesitas Windows de 64 bits (10 versión 1703 o posterior), BitLocker apagado y como mucho tres particiones en ese disco.</li>
+      <li>Abre el <strong>Símbolo del sistema como administrador</strong> y escribe <code>mbr2gpt /validate /allowFullOS</code>. Si dice que la validación es correcta, escribe <code>mbr2gpt /convert /allowFullOS</code>.</li>
+      <li><strong>No reinicies Windows todavía</strong>: pasa directamente al paso 3 para cambiar la BIOS.</li>
+    </ol>
+
+    <h2>3. Activa el arranque seguro en la BIOS</h2>
+    <ol>
+      <li>Entra en la BIOS: <strong>Configuración</strong> → <strong>Sistema</strong> → <strong>Recuperación</strong> → <strong>Inicio avanzado</strong> → <strong>Reiniciar ahora</strong> → <strong>Solucionar problemas</strong> → <strong>Opciones avanzadas</strong> → <strong>Configuración de firmware UEFI</strong>. O pulsa <strong>Supr</strong>, <strong>F2</strong> o <strong>F10</strong> al encender.</li>
+      <li>Si acabas de convertir el disco, cambia el modo de arranque de <strong>Legacy/CSM</strong> a <strong>UEFI</strong> (y desactiva <strong>CSM</strong> si aparece).</li>
+      <li>En la pestaña de arranque (<em>Boot</em>), pon <strong>Secure Boot</strong> en <strong>Enabled</strong>.</li>
+      <li>Guarda y sal (normalmente <strong>F10</strong>). Al volver a Windows, abre <code>msinfo32</code> y comprueba que pone <strong>UEFI</strong> y <strong>Activado</strong>.</li>
+    </ol>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>La opción sale en gris o no se queda activada</h3>
+    <p>Las claves de arranque seguro pueden estar dañadas. En la BIOS, busca la gestión de claves (<em>Key Management</em>) y restaura las claves de fábrica. Si aun así falla, actualiza la BIOS con la herramienta del fabricante, sin apagar el PC mientras tanto.</p>
+    <h3>Uso BitLocker, ¿pasa algo?</h3>
+    <p>Al tocar el arranque seguro, BitLocker te pedirá la clave de recuperación en el siguiente arranque. Suspéndelo antes o ten esa clave a mano.</p>
+    <h3>¿Y si me pide también el TPM?</h3>
+    <p>Eso es el <a href="vanguard-error-van-9001.html">error VAN 9001</a>.</p>
+
+    <p class="meta">Pasos comprobados con la ayuda oficial de cada fabricante (diciembre de 2026). Si nada funciona, contacta con el soporte del juego o de la tienda.</p>
+    <aside class="caja-lomueve"><strong>¿Y si el problema es que tu PC no llega?</strong> Compruébalo en 10 segundos: elige tu procesador, tu gráfica y tu RAM en <a href="/lo-mueve-mi-pc/">¿Lo mueve mi PC?</a> y te decimos si el juego va y con qué ajustes.</aside>
+    <aside class="relacionados">
+      <h2>Otras soluciones</h2>
+      <ul>
+        <li><a href="vanguard-error-van-9001.html">Error VAN 9001 (TPM 2.0)</a></li>
+        <li><a href="vanguard-error-van-1067.html">Error VAN 1067 de Vanguard</a></li>
+        <li><a href="vanguard-error-van-0.html">Error VAN 0 de Vanguard en Valorant y LoL</a></li>
+        <li><a href="./">Todas las soluciones</a></li>
+      </ul>
+    </aside>
+  </article>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Algunos enlaces de esta web son de afiliado: si compras a través de ellos podemos recibir una pequeña comisión, sin coste extra para ti.</p>
+      <p class="nota-marcas">Steam es una marca de Valve Corporation. Epic Games Store, GOG y el resto de marcas citadas pertenecen a sus respectivos propietarios. ChollosGamer no tiene relación con ellas, salvo los programas de afiliados de Instant Gaming y Eneba (detalles en el aviso legal); los logotipos se usan solo para identificar cada tienda.</p>
+      <p class="pie-telegram"><a class="boton-telegram" href="https://t.me/chollosgamerweb" target="_blank" rel="noopener noreferrer">📢 Únete al canal de Telegram</a> Chollos y juegos gratis cada día, sin depender de nadie.</p>
+      <nav class="enlaces-pie" aria-label="Información legal">
+        <a href="../sobre-nosotros.html">Sobre nosotros</a>
+        <a href="../legal/aviso-legal.html">Aviso legal</a>
+        <a href="../legal/privacidad.html">Privacidad</a>
+        <a href="../legal/cookies.html">Cookies</a>
+      </nav>
+      <p class="copyright">© 2026 ChollosGamer</p>
+    </div>
+  </footer>
+</body>
+</html>

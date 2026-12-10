@@ -6,6 +6,7 @@
 #   - tarjetas de "Ofertas de la semana" (portada, #ofertas; solo las 10 que se ven, no las de reserva)
 #   - ofertas de consola (/ps5/#ofertas y /switch/#ofertas)
 #   - guías nuevas (las que aparecen en sitemap.xml)
+#   - soluciones a errores y fichas de requisitos nuevas (sitemap, solo las añadidas después del 10 dic 2026)
 # Cada mensaje lleva la vista previa grande de la web y, en PC, el total pagando con tarjeta.
 # Cada ejecución publica UN mensaje resumen con todo lo nuevo, por secciones (se parte si pasa de 3900 caracteres).
 # No repite nada (estado.json) y no publica nada caducado (data-caduca).
@@ -122,6 +123,22 @@ foreach ($m in [regex]::Matches($sitemap, '<loc>([^<]+/articulos/[^<]+\.html)</l
   [void]$items.Add([pscustomobject]@{ seccion = 'guia'; clave = $clave; linea = "• <a href=`"$(Html $url)`">$(Html $titulo)</a>" })
 }
 
+# 2b) Soluciones y fichas de requisitos nuevas (sitemap). Solo las añadidas DESPUÉS del 10 dic 2026,
+#     para no mandar de golpe las 52 guías y 104 fichas que ya había ese día.
+$Corte = '2026-12-10'
+foreach ($tipo in @(@{ id = 'solucion'; patron = '/soluciones/(?!index)[a-z0-9-]+\.html' }, @{ id = 'ficha'; patron = '/requisitos/[a-z0-9-]+/' })) {
+  foreach ($m in [regex]::Matches($sitemap, '<loc>([^<]+' + $tipo.patron + ')</loc><lastmod>([0-9-]+)</lastmod>')) {
+    $url = $m.Groups[1].Value
+    if ($m.Groups[2].Value -le $Corte) { continue }
+    $clave = "$($tipo.id)|$url"
+    if ($publicado -contains $clave) { continue }
+    $titulo = ''
+    if (-not $Inicializar) { try { $titulo = Texto (Primero '<meta property="og:title" content="([^"]+)"' (Bajar $url)) } catch {} }
+    if (-not $titulo) { $titulo = $url }
+    [void]$items.Add([pscustomobject]@{ seccion = $tipo.id; clave = $clave; linea = "• <a href=`"$(Html $url)`">$(Html $titulo)</a>" })
+  }
+}
+
 $nuevos = @($items | Where-Object { $publicado -notcontains $_.clave })
 
 # 3) Un solo mensaje resumen (partido entre secciones si pasa de $MaxLargo caracteres)
@@ -131,7 +148,9 @@ $Secciones = @(
   @{ id = 'pc';     titulo = '💻 <b>PC</b>';            enlace = "$Web/#ofertas" },
   @{ id = 'ps5';    titulo = '🎮 <b>PS5</b>';           enlace = "$Web/ps5/#ofertas" },
   @{ id = 'switch'; titulo = '🕹️ <b>Switch</b>';        enlace = "$Web/switch/#ofertas" },
-  @{ id = 'guia';   titulo = '📘 <b>Guías nuevas</b>';  enlace = '' }
+  @{ id = 'guia';   titulo = '📘 <b>Guías nuevas</b>';  enlace = '' },
+  @{ id = 'solucion'; titulo = '🛠️ <b>Soluciones a errores</b>'; enlace = "$Web/soluciones/" },
+  @{ id = 'ficha';  titulo = '🖥️ <b>¿Lo mueve tu PC? Fichas nuevas</b>'; enlace = "$Web/requisitos/" }
 )
 $Cabecera = "🔥 <b>Chollos de hoy en ChollosGamer</b>"
 
@@ -166,7 +185,7 @@ foreach ($t in $trozos) {
 if ($claves.Count) { [void]$envios.Add([pscustomobject]@{ texto = $texto; claves = $claves }) }
 
 if ($Inicializar) {
-  $marcar = @($nuevos | Where-Object { $c = $_.clave; ($_.seccion -eq 'guia') -or (@($YaPublicado | Where-Object { $c -like "*$_*" }).Count -gt 0) })
+  $marcar = @($nuevos | Where-Object { $c = $_.clave; ($_.seccion -in @('guia', 'solucion', 'ficha')) -or (@($YaPublicado | Where-Object { $c -like "*$_*" }).Count -gt 0) })
   $publicado += @($marcar | ForEach-Object { $_.clave })
   Log "Inicializado: $($marcar.Count) elementos marcados como ya publicados (no se ha enviado nada)."
 } elseif ($envios.Count -eq 0) {

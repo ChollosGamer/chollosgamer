@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Error VAN 9001 (Valorant y LoL): activar TPM 2.0 paso a paso</title>
+  <meta name="description" content="¿Valorant o LoL dan el error VAN 9001? Vanguard necesita el TPM 2.0 activado. Cómo comprobarlo y activarlo en la BIOS (Intel PTT o AMD fTPM), en sencillo.">
+  <!-- meta-comun -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://chollosgamer.goatcounter.com; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#0b1533">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/icono-180.png">
+  <link rel="canonical" href="https://chollosgamer.es/soluciones/vanguard-error-van-9001.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ChollosGamer">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Error VAN 9001 (Valorant y LoL): activar TPM 2.0 paso a paso">
+  <meta property="og:description" content="¿Valorant o LoL dan el error VAN 9001? Vanguard necesita el TPM 2.0 activado. Cómo comprobarlo y activarlo en la BIOS (Intel PTT o AMD fTPM), en sencillo.">
+  <meta property="og:url" content="https://chollosgamer.es/soluciones/vanguard-error-van-9001.html">
+  <meta property="og:image" content="https://chollosgamer.es/img/compartir.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Error VAN 9001 en Valorant y LoL: cómo activar el TPM 2.0","description":"¿Valorant o LoL dan el error VAN 9001? Vanguard necesita el TPM 2.0 activado. Cómo comprobarlo y activarlo en la BIOS (Intel PTT o AMD fTPM), en sencillo.","image":"https://chollosgamer.es/img/compartir.png","datePublished":"2026-12-10","dateModified":"2026-12-10","inLanguage":"es-ES","mainEntityOfPage":"https://chollosgamer.es/soluciones/vanguard-error-van-9001.html","author":{"@type":"Organization","name":"ChollosGamer","url":"https://chollosgamer.es/"},"publisher":{"@type":"Organization","name":"ChollosGamer","logo":{"@type":"ImageObject","url":"https://chollosgamer.es/img/icono-180.png"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://chollosgamer.es/"},{"@type":"ListItem","position":2,"name":"Soluciones","item":"https://chollosgamer.es/soluciones/"},{"@type":"ListItem","position":3,"name":"Error VAN 9001 en Valorant y LoL: cómo activar el TPM 2.0","item":"https://chollosgamer.es/soluciones/vanguard-error-van-9001.html"}]}</script>
+  <script src="/js/visitas.js" defer></script>
+  <script src="/js/navidad.js"></script>
+  <!-- /meta-comun -->
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="/"><img class="logo-icono" src="../img/logo.svg" alt="" width="34" height="34">Chollos<span>Gamer</span></a>
+      <nav aria-label="Menú principal">
+        <a href="/">Inicio</a>
+        <a href="/#ofertas">Ofertas</a>
+        <a href="/#guias">Guías</a>
+        <a href="/#gratis">Gratis</a>
+        <a href="/#rebajas">Rebajas</a>
+        <a href="/soluciones/" aria-current="page">Soluciones</a>
+        <a href="../sobre-nosotros.html">Nosotros</a>
+        <a class="nav-destacado" href="/lo-mueve-mi-pc/">¿Lo mueve mi PC?</a>
+      </nav>
+    </div>
+  </header>
+
+  <article class="articulo">
+    <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <a href="./">Soluciones</a> › <span>Error VAN 9001 (TPM 2.0)</span></nav>
+    <h1>Error VAN 9001 en Valorant y LoL: cómo activar el TPM 2.0</h1>
+    <p class="meta">Solución · Actualizada el 10 de diciembre de 2026</p>
+    <img class="imagen-portada" src="../img/soluciones/vanguard-error-van-9001.svg" alt="" width="640" height="360">
+
+    <p>El error <strong>VAN 9001</strong> significa que <strong>Vanguard</strong>, el antitrampas de Riot, necesita el <strong>TPM 2.0</strong> y no lo encuentra activado en tu PC. El TPM es un chip de seguridad que casi todos los PC modernos tienen <strong>dentro del procesador</strong>; solo hay que encenderlo en la BIOS.</p>
+    <div class="ventana-error"><strong>Vanguard</strong><br>Esta versión de Vanguard requiere TPM versión 2.0 para jugar. Código de error: VAN 9001</div>
+
+    <h2>Resumen rápido</h2>
+    <div class="caja-rapida"><ol>
+      <li>Comprueba el TPM con <code>tpm.msc</code>.</li>
+      <li>Si no aparece, actívalo en la BIOS: <strong>Intel PTT</strong> o <strong>AMD fTPM</strong>.</li>
+      <li>Reinicia y abre el juego.</li>
+    </ol></div>
+
+    <h2>1. Comprueba si tienes el TPM activado</h2>
+    <ol>
+      <li>Pulsa <strong>Windows + R</strong>, escribe <code>tpm.msc</code> y pulsa Intro.</li>
+      <li>Si pone <strong>«El TPM está listo para usarse»</strong> y la <strong>versión de la especificación</strong> es <strong>2.0</strong>, ya está: reinicia y prueba el juego.</li>
+      <li>Si pone <strong>«No se encuentra un TPM compatible»</strong> o la ventana no abre, está apagado en la BIOS: sigue al paso 2.</li>
+      <li>Si la versión es <strong>1.2</strong>, no vale. Algunas placas permiten cambiarlo a 2.0 en la BIOS (lee el aviso de abajo).</li>
+    </ol>
+
+    <h2>2. Actívalo en la BIOS</h2>
+    <div class="caja-aviso"><strong>Ojo con la BIOS.</strong> Cambia solo la opción que se indica. Un ajuste equivocado puede hacer que el PC no arranque. Si no te ves seguro, pide ayuda o mira el manual de tu placa base.</div>
+    <ol>
+      <li>Entra en la BIOS: <strong>Configuración</strong> → <strong>Sistema</strong> → <strong>Recuperación</strong> → <strong>Inicio avanzado</strong> → <strong>Reiniciar ahora</strong>, y luego <strong>Solucionar problemas</strong> → <strong>Opciones avanzadas</strong> → <strong>Configuración de firmware UEFI</strong>. También vale pulsar <strong>Supr</strong>, <strong>F2</strong> o <strong>F10</strong> al encender, según la marca.</li>
+      <li><strong>Con procesador Intel:</strong> busca <strong>Intel Platform Trust Technology (PTT)</strong> (suele estar en <em>Advanced → PCH-FW Configuration</em> o en <em>Security → Trusted Computing</em>) y ponlo en <strong>Enabled</strong>.</li>
+      <li><strong>Con procesador AMD:</strong> busca <strong>AMD fTPM</strong> o <strong>TPM Device Selection</strong> (suele estar en <em>Advanced → AMD fTPM Configuration</em>) y elige el TPM del procesador (<strong>Firmware TPM</strong>).</li>
+      <li>Guarda y sal (normalmente <strong>F10</strong>).</li>
+      <li>Ya en Windows, vuelve a abrir <code>tpm.msc</code> y comprueba que pone <strong>listo para usarse</strong> y versión <strong>2.0</strong>.</li>
+    </ol>
+
+    <h2>Preguntas frecuentes</h2>
+    <h3>¿Tengo que comprar un chip TPM?</h3>
+    <p>No. Los procesadores Intel desde la 4.ª generación y los AMD Ryzen desde la serie 1000 lo traen dentro. Solo hay que activarlo.</p>
+    <h3>Uso BitLocker, ¿pasa algo?</h3>
+    <p>Si cambias el TPM de la versión 1.2 a la 2.0 se borran sus claves. Antes, suspende BitLocker o ten a mano tu <strong>clave de recuperación</strong>.</p>
+    <h3>¿Y si también sale el VAN 9003?</h3>
+    <p>Te falta el arranque seguro: mira <a href="vanguard-error-van-9003.html">la guía del VAN 9003</a>.</p>
+
+    <p class="meta">Pasos comprobados con la ayuda oficial de cada fabricante (diciembre de 2026). Si nada funciona, contacta con el soporte del juego o de la tienda.</p>
+    <aside class="caja-lomueve"><strong>¿Y si el problema es que tu PC no llega?</strong> Compruébalo en 10 segundos: elige tu procesador, tu gráfica y tu RAM en <a href="/lo-mueve-mi-pc/">¿Lo mueve mi PC?</a> y te decimos si el juego va y con qué ajustes.</aside>
+    <aside class="relacionados">
+      <h2>Otras soluciones</h2>
+      <ul>
+        <li><a href="vanguard-error-van-9003.html">Error VAN 9003 (arranque seguro)</a></li>
+        <li><a href="vanguard-error-van-1067.html">Error VAN 1067 de Vanguard</a></li>
+        <li><a href="vanguard-error-van-128.html">Error VAN 128 de Vanguard: «se va a cerrar el cliente», solución</a></li>
+        <li><a href="./">Todas las soluciones</a></li>
+      </ul>
+    </aside>
+  </article>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Algunos enlaces de esta web son de afiliado: si compras a través de ellos podemos recibir una pequeña comisión, sin coste extra para ti.</p>
+      <p class="nota-marcas">Steam es una marca de Valve Corporation. Epic Games Store, GOG y el resto de marcas citadas pertenecen a sus respectivos propietarios. ChollosGamer no tiene relación con ellas, salvo los programas de afiliados de Instant Gaming y Eneba (detalles en el aviso legal); los logotipos se usan solo para identificar cada tienda.</p>
+      <p class="pie-telegram"><a class="boton-telegram" href="https://t.me/chollosgamerweb" target="_blank" rel="noopener noreferrer">📢 Únete al canal de Telegram</a> Chollos y juegos gratis cada día, sin depender de nadie.</p>
+      <nav class="enlaces-pie" aria-label="Información legal">
+        <a href="../sobre-nosotros.html">Sobre nosotros</a>
+        <a href="../legal/aviso-legal.html">Aviso legal</a>
+        <a href="../legal/privacidad.html">Privacidad</a>
+        <a href="../legal/cookies.html">Cookies</a>
+      </nav>
+      <p class="copyright">© 2026 ChollosGamer</p>
+    </div>
+  </footer>
+</body>
+</html>
