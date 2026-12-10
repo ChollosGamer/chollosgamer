@@ -742,3 +742,8 @@ article.articulo code { background: #0f1630; color: #fde68a; padding: 2px 6px; b
 .tarjeta .etiqueta.etq-medio { color: #facc15; background: transparent; border: 1px solid currentColor; }
 .tarjeta .etiqueta.etq-exigente { color: #f87171; background: transparent; border: 1px solid currentColor; }
 .tarjeta-ficha img { aspect-ratio: 460 / 215; }
+/* Páginas «Juegos que mueve una …» */
+.lista-juegos-grafica, .lista-graficas { columns: 3 220px; column-gap: 28px; padding-left: 18px; margin: 8px 0 0; }
+.lista-juegos-grafica li, .lista-graficas li { break-inside: avoid; margin: 0 0 6px; }
+.cuenta-nivel { font-size: .8em; opacity: .75; }
+.lista-grafica.nivel-0 .titulo-seccion { filter: grayscale(.6); }
