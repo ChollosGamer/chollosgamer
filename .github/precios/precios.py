@@ -347,7 +347,7 @@ def pagina_juego(j, g, hoy, desde):
                                         "offerCount": len(ofertas)}})
 
     cab, pie, *_ = COMUN
-    return f"""{cabeza(titulo, desc, url, og, ld)}{cab}<main class="contenedor pagina-categoria ficha-requisitos ficha-precios">
+    return f"""{cabeza(titulo, desc, url, og, ld, '  <script src="/js/mi-lista.js" defer></script>' + chr(10))}{cab}<main class="contenedor pagina-categoria ficha-requisitos ficha-precios">
     <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <a href="/precios/">Precios</a> › <span>{esc(nombre)}</span></nav>
     <div class="ficha-cabecera">
       <img class="ficha-portada" src="{img}" alt="{esc(nombre)}" width="460" height="215">
@@ -361,6 +361,7 @@ def pagina_juego(j, g, hoy, desde):
     <section class="ficha-bloque pr-gana" aria-labelledby="titulo-gana">
       <h2 class="titulo-seccion" id="titulo-gana">Lo más barato hoy</h2>
       {gana}
+      <div><button type="button" class="ml-boton" id="ml-boton" data-juego="{j["id"]}" data-nombre="{esc(nombre)}" data-precio="{min(ofertas) if ofertas else 0}" aria-pressed="false" hidden>☆ Avísame cuando baje</button><a class="ml-ver lm-enlace" id="ml-ver" href="/mi-lista/" hidden>Ver mi lista</a></div>
     </section>
 
     <section class="ficha-bloque" aria-labelledby="titulo-tabla">
@@ -440,7 +441,7 @@ def pagina_indice(juegos, datos, hoy):
     return f"""{cabeza(titulo, desc, url, WEB + "/img/juegos/ofertas/1091500.jpg", ld, '  <script src="/js/soluciones.js" defer></script>' + chr(10))}{cab}<main class="contenedor pagina-categoria">
     <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <span>Precios de juegos de PC</span></nav>
     <h1 class="titulo-categoria">Precios de juegos de PC hoy</h1>
-    <p class="intro-categoria">El precio de <strong>{n} juegos</strong> en Steam y en Instant Gaming, comprobado cada mañana. Arriba, los que más han bajado. Entra en un juego para ver dónde es más barato y si es buen momento para comprarlo.</p>
+    <p class="intro-categoria">El precio de <strong>{n} juegos</strong> en Steam y en Instant Gaming, comprobado cada mañana. Arriba, los que más han bajado. Entra en un juego para ver dónde es más barato y si es buen momento para comprarlo. Pulsa <strong>«Avísame cuando baje»</strong> y lo verás en <a href="/mi-lista/">tu lista</a>.</p>
     <p class="pr-fecha">Precios comprobados el {esc(fecha_larga(datos["actualizado"]))} a las {hora}.</p>
     <section class="bloque-articulos" aria-labelledby="lista-precios">
       <h2 class="titulo-seccion" id="lista-precios">Todos los juegos</h2>
@@ -472,6 +473,27 @@ def pagina_indice(juegos, datos, hoy):
 {pie}"""
 
 
+def pagina_mi_lista():
+    titulo = "Mi lista: avísame cuando bajen mis juegos"
+    desc = "Guarda los juegos de PC que quieres y mira de un vistazo cuáles han bajado de precio desde que los guardaste. Sin registrarte."
+    url = WEB + "/mi-lista/"
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "description": desc, "url": url, "inLanguage": "es-ES"}
+    cab, pie, *_ = COMUN
+    return f"""{cabeza(titulo, desc, url, WEB + "/img/juegos/ofertas/1091500.jpg", ld, '  <script src="/js/mi-lista.js" defer></script>' + chr(10))}{cab}<main class="contenedor pagina-categoria">
+    <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <a href="/precios/">Precios</a> › <span>Mi lista</span></nav>
+    <h1 class="titulo-categoria">Mi lista: avísame cuando baje</h1>
+    <p class="intro-categoria">Los juegos que has guardado con el botón <strong>«Avísame cuando baje»</strong>, comparados con el precio de hoy (lo comprobamos cada mañana). Se guarda <strong>solo en este navegador</strong>: no hace falta registrarse y no sale de tu dispositivo.</p>
+    <p class="ml-resumen" id="ml-resumen" aria-live="polite" hidden></p>
+    <div class="ml-lista" id="ml-lista"></div>
+    <p id="ml-vacia" hidden>Tu lista está vacía. Entra en <a href="/precios/">los precios de cualquier juego</a> y pulsa «Avísame cuando baje».</p>
+    <section class="ficha-bloque lm-explica" aria-labelledby="titulo-avisos">
+      <h2 class="titulo-seccion" id="titulo-avisos">¿Quieres el aviso en el móvil?</h2>
+      <p>En nuestro <a href="https://t.me/chollosgamerweb" target="_blank" rel="noopener noreferrer">canal de Telegram</a> avisamos de los chollazos nada más publicarlos. Si uno de tus juegos se pone a precio mínimo, saldrá ahí.</p>
+    </section>
+  </main>
+{pie}"""
+
+
 # ---------------------------------------------------------------- fichas y sitemap
 MARCA = "<!-- precios-juego -->"
 
@@ -495,7 +517,7 @@ def enlazar_ficha(j):
 def sitemap(juegos, hoy):
     f = os.path.join(RAIZ, "sitemap.xml")
     t = open(f, encoding="utf-8").read()
-    urls = [WEB + "/precios/"] + [f"{WEB}/precios/{j['id']}/" for j in juegos]
+    urls = [WEB + "/precios/", WEB + "/mi-lista/"] + [f"{WEB}/precios/{j['id']}/" for j in juegos]
     for u in urls:
         linea = f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod></url>"
         pat = re.compile(r"  <url><loc>" + re.escape(u) + r"</loc><lastmod>[^<]*</lastmod></url>")
@@ -533,6 +555,8 @@ def main():
         enlazar_ficha(j)
         con_pagina.append(j)
     open(os.path.join(RAIZ, "precios", "index.html"), "w", encoding="utf-8").write(pagina_indice(juegos, datos, hoy_datos))
+    os.makedirs(os.path.join(RAIZ, "mi-lista"), exist_ok=True)
+    open(os.path.join(RAIZ, "mi-lista", "index.html"), "w", encoding="utf-8").write(pagina_mi_lista())
     sitemap(con_pagina, hoy_datos)
     print(f"Páginas de precios: {len(con_pagina)}")
 

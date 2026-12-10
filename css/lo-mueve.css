@@ -111,3 +111,16 @@
 .pr-desc { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #16a34a; color: #fff; font-weight: 800; font-size: .85rem; }
 .pr-tabla .marca-afiliado { display: block; }
 .pr-enlaces { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+/* «Avísame cuando baje» */
+.ml-boton { margin-top: 12px; padding: 10px 16px; font: inherit; font-weight: 700; color: var(--texto); background: transparent; border: 2px solid var(--acento); border-radius: 8px; cursor: pointer; }
+.ml-boton[aria-pressed="true"] { background: rgba(249, 115, 22, .15); }
+.ml-boton:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.ml-ver { display: inline-block; margin: 10px 0 0 12px; }
+.ml-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-top: 16px; }
+.ml-juego { padding: 16px; background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; }
+.ml-juego h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.ml-baja { color: #22c55e; font-weight: 800; }
+.ml-sube { color: var(--texto-suave); }
+.ml-desde { font-size: .85rem; color: var(--texto-suave); }
+.ml-quitar { padding: 4px 10px; font: inherit; font-size: .85rem; color: var(--texto-suave); background: transparent; border: 1px solid var(--borde); border-radius: 6px; cursor: pointer; }
+.ml-resumen { font-size: 1.1rem; font-weight: 700; }
