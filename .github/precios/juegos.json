@@ -3,7 +3,8 @@
   "id": "cyberpunk-2077",
   "nombre": "Cyberpunk 2077",
   "steam": 1091500,
-  "ficha": "/requisitos/cyberpunk-2077/"
+  "ficha": "/requisitos/cyberpunk-2077/",
+  "ig": "https://www.instant-gaming.com/es/840-comprar-gog-com-cyberpunk-2077-pc-juego-gog-com/"
  },
  {
   "id": "elden-ring",
@@ -38,7 +39,7 @@
   "nombre": "Hogwarts Legacy",
   "steam": 990080,
   "ficha": "/requisitos/hogwarts-legacy/",
-  "ig": "https://www.instant-gaming.com/es/12738-comprar-steam-hogwarts-legacy-deluxe-edition-deluxe-edition-pc-juego-steam-europe-us-canada/"
+  "ig": "https://www.instant-gaming.com/es/7072-comprar-steam-hogwarts-legacy-pc-juego-steam-europe-us-canada/"
  },
  {
   "id": "helldivers-2",
@@ -51,19 +52,22 @@
   "id": "monster-hunter-wilds",
   "nombre": "Monster Hunter Wilds",
   "steam": 2246340,
-  "ficha": "/requisitos/monster-hunter-wilds/"
+  "ficha": "/requisitos/monster-hunter-wilds/",
+  "ig": "https://www.instant-gaming.com/es/7930-comprar-steam-monster-hunter-wilds-pc-steam/"
  },
  {
   "id": "the-witcher-3",
   "nombre": "The Witcher 3: Wild Hunt",
   "steam": 292030,
-  "ficha": "/requisitos/the-witcher-3/"
+  "ficha": "/requisitos/the-witcher-3/",
+  "ig": "https://www.instant-gaming.com/es/1497-comprar-gog-com-the-witcher-3-wild-hunt-remastered-pc-gog-com/"
  },
  {
   "id": "stardew-valley",
   "nombre": "Stardew Valley",
   "steam": 413150,
-  "ficha": "/requisitos/stardew-valley/"
+  "ficha": "/requisitos/stardew-valley/",
+  "ig": "https://www.instant-gaming.com/es/1767-comprar-steam-stardew-valley-pc-mac-juego-steam/"
  },
  {
   "id": "clair-obscur-expedition-33",
@@ -97,7 +101,8 @@
   "id": "gta-v-enhanced",
   "nombre": "GTA V (versión mejorada)",
   "steam": 3240220,
-  "ficha": "/requisitos/gta-5/"
+  "ficha": "/requisitos/gta-5/",
+  "ig": "https://www.instant-gaming.com/es/4211-comprar-rockstar-grand-theft-auto-v-enhanced-pc-rockstar/"
  },
  {
   "id": "ea-sports-fc-26",
@@ -221,7 +226,8 @@
   "id": "kingdom-come-deliverance-ii",
   "nombre": "Kingdom Come: Deliverance II",
   "steam": 1771300,
-  "ficha": "/requisitos/kingdom-come-deliverance-2/"
+  "ficha": "/requisitos/kingdom-come-deliverance-2/",
+  "ig": "https://www.instant-gaming.com/es/8988-comprar-steam-kingdom-come-deliverance-ii-pc-steam/"
  },
  {
   "id": "vampire-survivors",
@@ -268,7 +274,8 @@
   "id": "warhammer-40-000-rogue-trader",
   "nombre": "Warhammer 40,000: Rogue Trader",
   "steam": 2186680,
-  "ficha": "/requisitos/warhammer-40-000-rogue-trader/"
+  "ficha": "/requisitos/warhammer-40-000-rogue-trader/",
+  "ig": "https://www.instant-gaming.com/es/13193-comprar-steam-warhammer-40-000-rogue-trader-pc-steam/"
  },
  {
   "id": "hotline-miami",
@@ -308,7 +315,8 @@
   "id": "planet-coaster-2",
   "nombre": "Planet Coaster 2",
   "steam": 2688950,
-  "ficha": "/requisitos/planet-coaster-2/"
+  "ficha": "/requisitos/planet-coaster-2/",
+  "ig": "https://www.instant-gaming.com/es/17213-comprar-steam-planet-coaster-2-pc-juego-steam-europe-us-canada/"
  },
  {
   "id": "cuphead",
@@ -342,7 +350,8 @@
   "id": "hollow-knight",
   "nombre": "Hollow Knight",
   "steam": 367520,
-  "ficha": "/requisitos/hollow-knight/"
+  "ficha": "/requisitos/hollow-knight/",
+  "ig": "https://www.instant-gaming.com/es/2198-comprar-steam-hollow-knight-pc-mac-steam/"
  },
  {
   "id": "resident-evil-requiem",
@@ -362,7 +371,8 @@
   "id": "dead-by-daylight",
   "nombre": "Dead by Daylight",
   "steam": 381210,
-  "ficha": "/requisitos/dead-by-daylight/"
+  "ficha": "/requisitos/dead-by-daylight/",
+  "ig": "https://www.instant-gaming.com/es/1904-comprar-steam-dead-by-daylight-pc-steam/"
  },
  {
   "id": "star-wars-galactic-racer",
@@ -432,7 +442,7 @@
   "nombre": "Monster Hunter: World",
   "steam": 582010,
   "ficha": "/requisitos/monster-hunter-world/",
-  "ig": "https://www.instant-gaming.com/es/16981-comprar-steam-monster-hunter-world-iceborne-master-edition-master-edition-pc-juego-steam-europe/"
+  "ig": "https://www.instant-gaming.com/es/2155-comprar-steam-monster-hunter-world-pc-juego-steam-europe/"
  },
  {
   "id": "dead-cells",
@@ -445,7 +455,8 @@
   "id": "hunt-showdown-1896",
   "nombre": "Hunt: Showdown 1896",
   "steam": 594650,
-  "ficha": "/requisitos/hunt-showdown-1896/"
+  "ficha": "/requisitos/hunt-showdown-1896/",
+  "ig": "https://www.instant-gaming.com/es/2464-comprar-steam-hunt-showdown-1896-pc-steam/"
  },
  {
   "id": "portal-2",
@@ -472,7 +483,8 @@
   "id": "planet-zoo",
   "nombre": "Planet Zoo",
   "steam": 703080,
-  "ficha": "/requisitos/planet-zoo/"
+  "ficha": "/requisitos/planet-zoo/",
+  "ig": "https://www.instant-gaming.com/es/4479-comprar-steam-planet-zoo-pc-steam/"
  },
  {
   "id": "blasphemous",
@@ -499,7 +511,8 @@
   "id": "among-us",
   "nombre": "Among Us",
   "steam": 945360,
-  "ficha": "/requisitos/among-us/"
+  "ficha": "/requisitos/among-us/",
+  "ig": "https://www.instant-gaming.com/es/7522-comprar-steam-among-us-pc-steam/"
  },
  {
   "id": "resident-evil-3",
@@ -512,7 +525,8 @@
   "id": "rust",
   "nombre": "Rust",
   "steam": 252490,
-  "ficha": "/requisitos/rust/"
+  "ficha": "/requisitos/rust/",
+  "ig": "https://www.instant-gaming.com/es/1230-comprar-steam-rust-pc-mac-juego-steam/"
  },
  {
   "id": "palworld",
@@ -546,13 +560,15 @@
   "id": "sekiro",
   "nombre": "Sekiro: Shadows Die Twice",
   "steam": 814380,
-  "ficha": "/requisitos/sekiro/"
+  "ficha": "/requisitos/sekiro/",
+  "ig": "https://www.instant-gaming.com/es/3325-comprar-steam-sekiro-shadows-die-twice-goty-edition-goty-edition-pc-juego-steam-europe/"
  },
  {
   "id": "god-of-war",
   "nombre": "God of War",
   "steam": 1593500,
-  "ficha": "/requisitos/god-of-war/"
+  "ficha": "/requisitos/god-of-war/",
+  "ig": "https://www.instant-gaming.com/es/7325-comprar-steam-god-of-war-pc-juego-steam-europe/"
  },
  {
   "id": "ghost-of-tsushima",
@@ -614,79 +630,92 @@
   "id": "slay-the-spire-2",
   "nombre": "Slay the Spire 2",
   "steam": 2868840,
-  "ficha": "/requisitos/slay-the-spire-2/"
+  "ficha": "/requisitos/slay-the-spire-2/",
+  "ig": "https://www.instant-gaming.com/es/16589-comprar-steam-slay-the-spire-2-pc-mac-steam/"
  },
  {
   "id": "football-manager-27",
   "nombre": "Football Manager 27",
   "steam": 4530370,
-  "ficha": "/requisitos/football-manager-27/"
+  "ficha": "/requisitos/football-manager-27/",
+  "ig": "https://www.instant-gaming.com/es/23818-comprar-steam-football-manager-27-pc-mac-steam/"
  },
  {
   "id": "dont-starve-together",
   "nombre": "Don't Starve Together",
   "steam": 322330,
-  "ficha": "/requisitos/dont-starve-together/"
+  "ficha": "/requisitos/dont-starve-together/",
+  "ig": "https://www.instant-gaming.com/es/5415-comprar-steam-don-t-starve-together-pc-mac-steam/"
  },
  {
   "id": "ea-sports-fc-27",
   "nombre": "EA Sports FC 27",
   "steam": 4080220,
-  "ficha": "/requisitos/ea-sports-fc-27/"
+  "ficha": "/requisitos/ea-sports-fc-27/",
+  "ig": "https://www.instant-gaming.com/es/21656-comprar-ea-app-ea-sports-fc-27-pc-ea-app/"
  },
  {
   "id": "project-zomboid",
   "nombre": "Project Zomboid",
   "steam": 108600,
-  "ficha": "/requisitos/project-zomboid/"
+  "ficha": "/requisitos/project-zomboid/",
+  "ig": "https://www.instant-gaming.com/es/953-comprar-steam-project-zomboid-pc-mac-steam/"
  },
  {
   "id": "hearts-of-iron-4",
   "nombre": "Hearts of Iron IV",
   "steam": 394360,
-  "ficha": "/requisitos/hearts-of-iron-4/"
+  "ficha": "/requisitos/hearts-of-iron-4/",
+  "ig": "https://www.instant-gaming.com/es/1284-comprar-steam-hearts-of-iron-iv-pc-mac-steam/"
  },
  {
   "id": "civilization-6",
   "nombre": "Civilization VI",
   "steam": 289070,
-  "ficha": "/requisitos/civilization-6/"
+  "ficha": "/requisitos/civilization-6/",
+  "ig": "https://www.instant-gaming.com/es/1437-comprar-steam-sid-meier-s-civilization-vi-pc-mac-juego-steam-europe/"
  },
  {
   "id": "rimworld",
   "nombre": "RimWorld",
   "steam": 294100,
-  "ficha": "/requisitos/rimworld/"
+  "ficha": "/requisitos/rimworld/",
+  "ig": "https://www.instant-gaming.com/es/3237-comprar-steam-rimworld-pc-mac-juego-steam/"
  },
  {
   "id": "mount-and-blade-2-bannerlord",
   "nombre": "Mount & Blade II: Bannerlord",
   "steam": 261550,
-  "ficha": "/requisitos/mount-and-blade-2-bannerlord/"
+  "ficha": "/requisitos/mount-and-blade-2-bannerlord/",
+  "ig": "https://www.instant-gaming.com/es/761-comprar-steam-mount-blade-ii-bannerlord-pc-steam/"
  },
  {
   "id": "arc-raiders",
   "nombre": "ARC Raiders",
   "steam": 1808500,
-  "ficha": "/requisitos/arc-raiders/"
+  "ficha": "/requisitos/arc-raiders/",
+  "ig": "https://www.instant-gaming.com/es/10142-comprar-steam-arc-raiders-pc-steam/"
  },
  {
   "id": "dayz",
   "nombre": "DayZ",
   "steam": 221100,
-  "ficha": "/requisitos/dayz/"
+  "ficha": "/requisitos/dayz/",
+  "ig": "https://www.instant-gaming.com/es/3393-comprar-steam-dayz-pc-steam/"
  },
  {
   "id": "total-war-warhammer-3",
   "nombre": "Total War: WARHAMMER III",
   "steam": 1142710,
-  "ficha": "/requisitos/total-war-warhammer-3/"
+  "ficha": "/requisitos/total-war-warhammer-3/",
+  "ig": "https://www.instant-gaming.com/es/8144-comprar-steam-total-war-warhammer-iii-pc-mac-steam/"
  },
  {
   "id": "7-days-to-die",
   "nombre": "7 Days to Die",
   "steam": 251570,
-  "ficha": "/requisitos/7-days-to-die/"
+  "ficha": "/requisitos/7-days-to-die/",
+  "ig": "https://www.instant-gaming.com/es/1028-comprar-steam-7-days-to-die-pc-mac-juego-steam/"
  },
  {
   "id": "diablo-4",
@@ -698,67 +727,78 @@
   "id": "elden-ring-nightreign",
   "nombre": "Elden Ring Nightreign",
   "steam": 2622380,
-  "ficha": "/requisitos/elden-ring-nightreign/"
+  "ficha": "/requisitos/elden-ring-nightreign/",
+  "ig": "https://www.instant-gaming.com/es/18294-comprar-steam-elden-ring-nightreign-pc-steam/"
  },
  {
   "id": "skyrim-special-edition",
   "nombre": "Skyrim Special Edition",
   "steam": 489830,
-  "ficha": "/requisitos/skyrim-special-edition/"
+  "ficha": "/requisitos/skyrim-special-edition/",
+  "ig": "https://www.instant-gaming.com/es/1512-comprar-steam-the-elder-scrolls-v-skyrim-special-edition-special-edition-pc-juego-steam/"
  },
  {
   "id": "ark-survival-ascended",
   "nombre": "ARK: Survival Ascended",
   "steam": 2399830,
-  "ficha": "/requisitos/ark-survival-ascended/"
+  "ficha": "/requisitos/ark-survival-ascended/",
+  "ig": "https://www.instant-gaming.com/es/14543-comprar-steam-ark-survival-ascended-pc-juego-steam/"
  },
  {
   "id": "farming-simulator-25",
   "nombre": "Farming Simulator 25",
   "steam": 2300320,
-  "ficha": "/requisitos/farming-simulator-25/"
+  "ficha": "/requisitos/farming-simulator-25/",
+  "ig": "https://www.instant-gaming.com/es/16993-comprar-steam-farming-simulator-25-pc-mac-juego-steam-europe-us-canada/"
  },
  {
   "id": "crusader-kings-3",
   "nombre": "Crusader Kings III",
   "steam": 1158310,
-  "ficha": "/requisitos/crusader-kings-3/"
+  "ficha": "/requisitos/crusader-kings-3/",
+  "ig": "https://www.instant-gaming.com/es/5692-comprar-steam-crusader-kings-iii-pc-mac-steam/"
  },
  {
   "id": "left-4-dead-2",
   "nombre": "Left 4 Dead 2",
   "steam": 550,
-  "ficha": "/requisitos/left-4-dead-2/"
+  "ficha": "/requisitos/left-4-dead-2/",
+  "ig": "https://www.instant-gaming.com/es/733-comprar-steam-left-4-dead-2-pc-mac-juego-steam/"
  },
  {
   "id": "escape-from-tarkov",
   "nombre": "Escape from Tarkov",
   "steam": 3932890,
-  "ficha": "/requisitos/escape-from-tarkov/"
+  "ficha": "/requisitos/escape-from-tarkov/",
+  "ig": "https://www.instant-gaming.com/es/20441-comprar-steam-escape-from-tarkov-pc-steam/"
  },
  {
   "id": "dawn-of-war-4",
   "nombre": "Warhammer 40,000: Dawn of War IV",
   "steam": 2272360,
-  "ficha": "/requisitos/dawn-of-war-4/"
+  "ficha": "/requisitos/dawn-of-war-4/",
+  "ig": "https://www.instant-gaming.com/es/20153-comprar-steam-warhammer-40-000-dawn-of-war-iv-pc-steam/"
  },
  {
   "id": "marathon",
   "nombre": "Marathon",
   "steam": 3065800,
-  "ficha": "/requisitos/marathon/"
+  "ficha": "/requisitos/marathon/",
+  "ig": "https://www.instant-gaming.com/es/14206-comprar-steam-marathon-pc-steam/"
  },
  {
   "id": "nba-2k27",
   "nombre": "NBA 2K27",
   "steam": 4356430,
-  "ficha": "/requisitos/nba-2k27/"
+  "ficha": "/requisitos/nba-2k27/",
+  "ig": "https://www.instant-gaming.com/es/22993-comprar-steam-nba-2k27-pc-steam/"
  },
  {
   "id": "warhammer-40000-darktide",
   "nombre": "Warhammer 40,000: Darktide",
   "steam": 1361210,
-  "ficha": "/requisitos/warhammer-40000-darktide/"
+  "ficha": "/requisitos/warhammer-40000-darktide/",
+  "ig": "https://www.instant-gaming.com/es/7368-comprar-steam-warhammer-40-000-darktide-pc-juego-steam/"
  },
  {
   "id": "dragon-quest-monsters-el-reino-marchito",
@@ -770,19 +810,22 @@
   "id": "age-of-empires-2-definitive-edition",
   "nombre": "Age of Empires II: Definitive Edition",
   "steam": 813780,
-  "ficha": "/requisitos/age-of-empires-2-definitive-edition/"
+  "ficha": "/requisitos/age-of-empires-2-definitive-edition/",
+  "ig": "https://www.instant-gaming.com/es/4820-comprar-steam-age-of-empires-ii-definitive-edition-definitive-edition-pc-juego-steam/"
  },
  {
   "id": "beamng-drive",
   "nombre": "BeamNG.drive",
   "steam": 284160,
-  "ficha": "/requisitos/beamng-drive/"
+  "ficha": "/requisitos/beamng-drive/",
+  "ig": "https://www.instant-gaming.com/es/8689-comprar-steam-beamng-drive-pc-steam/"
  },
  {
   "id": "ark-survival-evolved",
   "nombre": "ARK: Survival Evolved",
   "steam": 346110,
-  "ficha": "/requisitos/ark-survival-evolved/"
+  "ficha": "/requisitos/ark-survival-evolved/",
+  "ig": "https://www.instant-gaming.com/es/904-comprar-steam-ark-survival-evolved-pc-mac-juego-steam/"
  },
  {
   "id": "the-binding-of-isaac-rebirth",
@@ -794,6 +837,7 @@
   "id": "geometry-dash",
   "nombre": "Geometry Dash",
   "steam": 322170,
-  "ficha": "/requisitos/geometry-dash/"
+  "ficha": "/requisitos/geometry-dash/",
+  "ig": "https://www.instant-gaming.com/es/21651-comprar-steam-geometry-dash-pc-mac-steam/"
  }
 ]
