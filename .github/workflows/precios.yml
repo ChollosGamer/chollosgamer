@@ -1,0 +1,56 @@
+# Precios por juego de ChollosGamer: cada mañana mira el precio de cada juego en Steam y en Instant Gaming,
+# guarda el histórico (datos/precios.json) y rehace /precios/. Si algo cambia, lo sube a main y GitHub Pages lo publica.
+# Hora en UTC: 6:41 = 7:41 en Madrid en invierno (8:41 en verano). Minuto «raro» a propósito.
+# En las ramas claude/* solo se prueba: descarga precios y rehace páginas, pero no sube nada.
+name: Precios por juego
+
+on:
+  schedule:
+    - cron: '41 6 * * *'
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/precios/**', '.github/workflows/precios.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: precios
+  cancel-in-progress: false
+
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descargar precios y rehacer páginas
+        run: python3 .github/precios/precios.py
+
+      - name: Resumen de la prueba
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: |
+          git status --short | head -20
+          python3 - <<'PY'
+          import json
+          d = json.load(open('datos/precios.json'))
+          print('Actualizado:', d.get('actualizado'))
+          for k, v in list(d['juegos'].items())[:8]:
+              print(k, v.get('steam'), v.get('ig'))
+          PY
+
+      - name: Subir a main
+        if: ${{ github.ref == 'refs/heads/main' }}
+        run: |
+          git config user.name "ChollosGamer bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A datos precios sitemap.xml requisitos
+          if git diff --cached --quiet; then echo "Nada nuevo."; exit 0; fi
+          git commit -q -m "Precios del $(TZ=Europe/Madrid date +%d/%m/%Y)"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1
