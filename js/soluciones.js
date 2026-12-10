@@ -51,7 +51,8 @@
       if (ok) vistas++;
     });
     vacio.hidden = vistas > 0;
-    resumen.textContent = 'Mostrando ' + vistas + (vistas === 1 ? ' solución' : ' soluciones') + ' de ' + tarjetas.length;
+    var nom = (resumen.dataset.nombre || 'solución|soluciones').split('|');
+    resumen.textContent = 'Mostrando ' + vistas + ' ' + (vistas === 1 ? nom[0] : nom[1]) + ' de ' + tarjetas.length;
     chips.forEach(function (c) { c.classList.toggle('activo', normal(input.value.trim()) === normal(c.dataset.busca)); });
     var q = new URLSearchParams(location.search);
     if (input.value.trim()) q.set('q', input.value.trim()); else q.delete('q');
