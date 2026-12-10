@@ -800,3 +800,12 @@ footer.pie a.boton-whatsapp:hover, footer.pie a.boton-whatsapp:focus-visible { b
 .burbuja-whatsapp { background: #25d366; }
 @media (max-width: 600px) { .burbujas { right: 10px; bottom: 12px; gap: 8px; } .burbuja { width: 44px; height: 44px; } }
 @media print { .burbujas { display: none; } }
+
+/* Desglose de precio al pasar el cursor (o tocar en móvil) */
+.total-tarjeta.con-desglose { position: relative; cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+.total-tarjeta .desglose { display: none; position: absolute; left: 0; bottom: calc(100% + 6px); right: 0; z-index: 20; padding: 10px 12px; background: #1b1f2a; color: #fff; border: 1px solid #3a4157; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.35); font-size: .8rem; line-height: 1.5; text-decoration: none; cursor: default; }
+.total-tarjeta .desglose span { display: flex; justify-content: space-between; gap: 14px; }
+.total-tarjeta .desglose b { white-space: nowrap; }
+.total-tarjeta .desglose .d-total { margin-top: 4px; padding-top: 4px; border-top: 1px solid #3a4157; font-weight: 700; }
+.total-tarjeta .desglose .d-menos b { color: #7ee2a8; }
+.total-tarjeta.con-desglose:hover .desglose, .total-tarjeta.con-desglose:focus .desglose, .total-tarjeta.con-desglose:focus-within .desglose { display: block; }
