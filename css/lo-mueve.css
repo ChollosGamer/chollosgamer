@@ -94,3 +94,6 @@
   .ficha-errores { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) { .lm-form-ficha { grid-template-columns: 1fr; } }
+
+/* Gráfica detectada sola (WebGL) */
+.lm-detectada { margin: 6px 0 0; font-size: .82rem; color: #fb923c; }

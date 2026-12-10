@@ -350,6 +350,45 @@
     });
     if (recordar) recordar.checked = true;
   }
+  /* Detectar la gráfica: el navegador dice qué gráfica usa (WebGL). Se hace aquí, en tu equipo; no se envía a ningún sitio.
+     Solo rellena el campo si está vacío, y avisa para que la persona lo compruebe. */
+  var QUITAR = /\((r|tm)\)|\b(nvidia|geforce|amd|ati|radeon|intel|graphics|laptop gpu|gpu|series)\b/g;
+  function limpiarGpu(t) { return normal(t).replace(QUITAR, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function rendererGpu() {
+    try {
+      var c = document.createElement('canvas');
+      var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (!gl) return '';
+      var ext = gl.getExtension('WEBGL_debug_renderer_info');
+      return String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
+    } catch (e) { return ''; }
+  }
+  function detectarGpu() {
+    var r = limpiarGpu(rendererGpu());
+    if (!r) return null;
+    var mejor = null, largo = 0;
+    Array.prototype.forEach.call(selGpu.options, function (o) {
+      if (!o.value) return;
+      var partes = o.value.split(' / '), base = limpiarGpu(partes[0]), prefijo = base.replace(/\s*\S+$/, '');
+      partes.forEach(function (pt, i) {
+        var alt = i === 0 ? base : (/^\d+$/.test(pt.trim()) ? prefijo + ' ' + pt.trim() : limpiarGpu(pt));
+        [alt, alt.replace(/\s\d+\s?gb$/, '')].forEach(function (a) {
+          if (!a) return;
+          var re = new RegExp('(^|[^a-z0-9])' + a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z0-9]| (ti|super|xt|xtx|gre)\\b)');
+          if (re.test(r) && a.length > largo) { mejor = o.value; largo = a.length; }
+        });
+      });
+    });
+    return mejor;
+  }
+  var avisoGpu = document.getElementById('lm-gpu-detectada');
+  if (!selGpu.value) {
+    var gpuDetectada = detectarGpu();
+    if (gpuDetectada) {
+      selGpu.value = gpuDetectada;
+      if (avisoGpu) { avisoGpu.textContent = 'Hemos detectado tu gráfica: ' + gpuDetectada + (/laptop|mobile|max-q/i.test(rendererGpu()) ? ' (de portátil, rinde algo menos que la de sobremesa)' : '') + '. Si no es la tuya, cámbiala.'; avisoGpu.hidden = false; }
+    }
+  }
   buscadores.forEach(function (b) { b.sincronizar(); });
 
   form.addEventListener('change', actualizar);
