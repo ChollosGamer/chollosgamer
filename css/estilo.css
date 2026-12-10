@@ -754,3 +754,15 @@ article.articulo code { background: #0f1630; color: #fde68a; padding: 2px 6px; b
 .tabla-comparar thead th { color: #fb923c; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; }
 .tabla-comparar td { font-weight: 700; }
 .tabla-comparar tbody th { font-weight: 600; }
+
+/* Buscador general (/buscar/) */
+.buscador-general { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.buscador-general input { flex: 1 1 260px; padding: 12px 14px; font: inherit; color: var(--texto); background: #0f1630; border: 1px solid var(--borde); border-radius: 8px; }
+.buscador-general input:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+.buscar-resultados { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.buscar-resultados li { padding: 12px 14px; background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; }
+.buscar-resultados a { font-weight: 700; color: #fff; }
+.buscar-resultados p { margin: 4px 0 0; font-size: .9rem; color: var(--texto-suave); }
+.buscar-tipo { margin-right: 8px; }
+.cabecera nav a.nav-buscar { font-size: 1rem; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
