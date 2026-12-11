@@ -87,15 +87,15 @@ function LeerOfertas($html, $seccion, $etiqueta, $maxOfertas) {
       $chollo = Primero '<div class="precio-fila[^"]*chollazo[^"]*">(.*?)</div>' $b
       $pChollo = Texto (Primero '<strong>(.*?)</strong>' $chollo)
       $tChollo = (Texto (Primero '<span class="precio-tipo">(.*?)</span>\s*<span class="precio">' $chollo)) -replace '^Chollazo\s*',''
-      $l = "• $(Html $nombre)"
-      if ($pOficial) { $l += ": $(Html $pOficial)"; if ($tOficial) { $l += " ($(Html $tOficial))" } }
+      $l = "• <b>$(Html $nombre)</b>"
+      if ($pOficial) { $l += "`n   $(Html $pOficial)"; if ($tOficial) { $l += " ($(Html $tOficial))" } }
       if ($pChollo -and $pChollo -ne $pOficial) { $l += " → chollazo desde <b>$(Html $pChollo)</b>"; if ($tChollo) { $l += " ($(Html $tChollo))" } }
       # Total pagando con tarjeta (comisión incluida), si la web lo tiene en alguna fila
       $total = Primero '<span class="total-tarjeta">(.*?)</span>' $b
       if ($total) {
         $pTotal = (Texto (Primero '<strong>(.*?)</strong>' $total)) -replace '^desde\s*',''
         $tTotal = Texto (Primero '\(([^)]+)\)\s*$' $total)
-        if ($pTotal) { $l += " · con tarjeta: $(Html $pTotal)"; if ($tTotal) { $l += " en $(Html $tTotal)" } }
+        if ($pTotal) { $l += "`n   💳 Con tarjeta: $(Html $pTotal)"; if ($tTotal) { $l += " en $(Html $tTotal)" } }
       }
       [void]$items.Add([pscustomobject]@{ seccion = $seccion; clave = "oferta|$etiqueta$nombre|$caduca"; linea = $l })
     }
@@ -160,17 +160,17 @@ $trozos = New-Object System.Collections.ArrayList
 foreach ($s in $Secciones) {
   $suyos = @($nuevos | Where-Object { $_.seccion -eq $s.id })
   if (-not $suyos.Count) { continue }
-  $pie = ''; if ($s.enlace) { $pie = "`n👉 $($s.enlace)" }
+  $pie = ''; if ($s.enlace) { $pie = "`n`n👉 $($s.enlace)" }
   $lineas = @(); $claves = @()
   foreach ($it in $suyos) {
-    $candidato = (@($s.titulo) + $lineas + @($it.linea)) -join "`n"
+    $candidato = (@($s.titulo) + $lineas + @($it.linea)) -join "`n`n"
     if ($lineas.Count -and ($Cabecera.Length + 2 + $candidato.Length + $pie.Length) -gt $MaxLargo) {
-      [void]$trozos.Add([pscustomobject]@{ texto = ((@($s.titulo) + $lineas) -join "`n") + $pie; claves = $claves })
+      [void]$trozos.Add([pscustomobject]@{ texto = ((@($s.titulo) + $lineas) -join "`n`n") + $pie; claves = $claves })
       $lineas = @(); $claves = @()
     }
     $lineas += $it.linea; $claves += $it.clave
   }
-  [void]$trozos.Add([pscustomobject]@{ texto = ((@($s.titulo) + $lineas) -join "`n") + $pie; claves = $claves })
+  [void]$trozos.Add([pscustomobject]@{ texto = ((@($s.titulo) + $lineas) -join "`n`n") + $pie; claves = $claves })
 }
 
 # Mensajes: se juntan trozos mientras quepan
