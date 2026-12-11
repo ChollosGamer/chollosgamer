@@ -140,7 +140,10 @@ foreach ($tipo in @(@{ id = 'solucion'; patron = '/soluciones/(?!index)[a-z0-9-]
 }
 
 # Alex (10 dic 2026): el bot solo anuncia juegos gratis y chollos del día; las guías, soluciones y fichas no se anuncian.
-$nuevos = @($items | Where-Object { $publicado -notcontains $_.clave -and $_.seccion -in @('gratis', 'pc', 'ps5', 'switch') })
+# Por la mañana (antes de las 14:00 en Madrid) se enseñan TODOS los chollos vigentes; por la tarde, solo los nuevos
+$horaMadrid = 12; try { $horaMadrid = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'Europe/Madrid').Hour } catch {}
+$completo = ($horaMadrid -lt 14) -and (-not $Inicializar)
+$nuevos = @($items | Where-Object { ($completo -or $publicado -notcontains $_.clave) -and $_.seccion -in @('gratis', 'pc', 'ps5', 'switch') })
 
 # 3) Un solo mensaje resumen (partido entre secciones si pasa de $MaxLargo caracteres)
 $MaxLargo = 3900
