@@ -809,3 +809,5 @@ footer.pie a.boton-whatsapp:hover, footer.pie a.boton-whatsapp:focus-visible { b
 .total-tarjeta .desglose .d-total { margin-top: 4px; padding-top: 4px; border-top: 1px solid #3a4157; font-weight: 700; }
 .total-tarjeta .desglose .d-menos b { color: #7ee2a8; }
 .total-tarjeta.con-desglose:hover .desglose, .total-tarjeta.con-desglose:focus .desglose, .total-tarjeta.con-desglose:focus-within .desglose { display: block; }
+
+.rejilla-juegos.sin-recorte .juego img { aspect-ratio: 460 / 215; object-fit: contain; }
