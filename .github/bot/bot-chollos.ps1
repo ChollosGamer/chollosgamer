@@ -140,11 +140,17 @@ foreach ($tipo in @(@{ id = 'solucion'; patron = '/soluciones/(?!index)[a-z0-9-]
 }
 
 # Alex (10 dic 2026): el bot solo anuncia juegos gratis y chollos del día; las guías, soluciones y fichas no se anuncian.
-# Por la mañana (antes de las 14:00 en Madrid) se enseñan TODOS los chollos vigentes; por la tarde, solo los nuevos
+# Siempre se enseña la lista COMPLETA de chollos vigentes (gratis, PC, PS5, Switch), con 🆕 en lo que aún no se había enviado.
+# Por la mañana (antes de las 14:00 en Madrid) se envía siempre; por la tarde, solo si hay algo nuevo desde la mañana.
 $horaMadrid = 12; try { $horaMadrid = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'Europe/Madrid').Hour } catch {}
-$completo = ($horaMadrid -lt 14) -and (-not $Inicializar)
-$nuevos = @($items | Where-Object { ($completo -or $publicado -notcontains $_.clave) -and $_.seccion -in @('gratis', 'pc', 'ps5', 'switch') })
-if ($completo) { foreach ($it in $nuevos) { if ($publicado -notcontains $it.clave -and $it.linea.StartsWith('• ')) { $it.linea = '🆕 ' + $it.linea.Substring(2) } } }
+$todos = @($items | Where-Object { $_.seccion -in @('gratis', 'pc', 'ps5', 'switch') })
+$hayNuevo = @($todos | Where-Object { $publicado -notcontains $_.clave }).Count -gt 0
+$nuevos = @()
+if (-not $Inicializar -and ($horaMadrid -lt 14 -or $hayNuevo)) {
+  $nuevos = $todos
+  foreach ($it in $nuevos) { if ($publicado -notcontains $it.clave -and $it.linea.StartsWith('• ')) { $it.linea = '🆕 ' + $it.linea.Substring(2) } }
+}
+if ($Inicializar) { $nuevos = $todos }
 
 # 3) Un solo mensaje resumen (partido entre secciones si pasa de $MaxLargo caracteres)
 $MaxLargo = 3900
@@ -157,7 +163,7 @@ $Secciones = @(
   @{ id = 'solucion'; titulo = '🛠️ <b>Soluciones a errores</b>'; enlace = "$Web/soluciones/" },
   @{ id = 'ficha';  titulo = '🖥️ <b>¿Lo mueve tu PC? Fichas nuevas</b>'; enlace = "$Web/requisitos/" }
 )
-$Cabecera = "🔥 <b>Chollos de hoy en ChollosGamer</b>"
+$Cabecera = "🔥 <b>Chollos de hoy en ChollosGamer</b>`n$Web"
 
 # Trozos: cada sección es un trozo; si una sola no cabe, se parte por líneas (repitiendo su título)
 $trozos = New-Object System.Collections.ArrayList
