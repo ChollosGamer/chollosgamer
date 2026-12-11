@@ -287,5 +287,6 @@ window.LO_MUEVE = {
     {id: "dave-the-diver", ficha: "/requisitos/dave-the-diver/", nombre: "Dave the Diver", steam: 1868140, disco: 10, min: {g: 10, c: 50, ram: 8, txt: ["Core i3 de 2 núcleos", "GTS 450 o HD 5570"]}, rec: {g: 92, c: 75, ram: 16, txt: ["Core i5 de 6 núcleos o i7 de 4", "GTX 1060 3 GB o RX 480"]}},
     {id: "sea-of-thieves", ficha: "/requisitos/sea-of-thieves/", nombre: "Sea of Thieves", steam: 1172620, disco: 100, min: {g: 45, c: 45, ram: 8, txt: ["Core i3-4170 o FX-6300", "GTX 660 o R9 270"]}, rec: {g: 140, c: 80, ram: 16, txt: ["Core i7-4790 o Ryzen 5 1600", "GTX 1080 Ti, RX Vega 64 o Arc A750"]}},
     {id: "enshrouded", ficha: "/requisitos/enshrouded/", nombre: "Enshrouded", steam: 1203620, disco: 60, min: {g: 55, c: 75, ram: 16, txt: ["Core i5-6400 o Ryzen 5 1500X", "GTX 1060 6 GB, RX 580 o Arc A380"]}, rec: {g: 170, c: 110, ram: 16, txt: ["Core i7-8700 o Ryzen 7 2700X", "RTX 2070 Super, RX 6700 XT o Arc A770"]}},
-    {id: "content-warning", ficha: "/requisitos/content-warning/", nombre: "Content Warning", steam: 2881650, disco: 4, min: {g: 50, c: 75, ram: 8, txt: ["Core i5 a 2,5 GHz", "GTX 1050 Ti o R9 380"]}, rec: {g: 70, c: 95, ram: 16, txt: ["Core i5 a 3 GHz o Ryzen 5", "GTX 1060 o RX 470"]}}  ]
+    {id: "content-warning", ficha: "/requisitos/content-warning/", nombre: "Content Warning", steam: 2881650, disco: 4, min: {g: 50, c: 75, ram: 8, txt: ["Core i5 a 2,5 GHz", "GTX 1050 Ti o R9 380"]}, rec: {g: 70, c: 95, ram: 16, txt: ["Core i5 a 3 GHz o Ryzen 5", "GTX 1060 o RX 470"]}}
+  ]
 };
