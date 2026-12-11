@@ -144,6 +144,7 @@ foreach ($tipo in @(@{ id = 'solucion'; patron = '/soluciones/(?!index)[a-z0-9-]
 $horaMadrid = 12; try { $horaMadrid = [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'Europe/Madrid').Hour } catch {}
 $completo = ($horaMadrid -lt 14) -and (-not $Inicializar)
 $nuevos = @($items | Where-Object { ($completo -or $publicado -notcontains $_.clave) -and $_.seccion -in @('gratis', 'pc', 'ps5', 'switch') })
+if ($completo) { foreach ($it in $nuevos) { if ($publicado -notcontains $it.clave -and $it.linea.StartsWith('• ')) { $it.linea = '🆕 ' + $it.linea.Substring(2) } } }
 
 # 3) Un solo mensaje resumen (partido entre secciones si pasa de $MaxLargo caracteres)
 $MaxLargo = 3900
