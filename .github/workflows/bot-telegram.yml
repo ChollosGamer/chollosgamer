@@ -1,13 +1,9 @@
 # Bot de Telegram de ChollosGamer: publica en @chollosgamerweb lo nuevo de chollosgamer.es.
-# Horario en UTC: 9:07 y 16:37 UTC = 10:07 y 17:37 en Madrid en invierno (en verano sería una hora más tarde).
-# GitHub puede retrasar las ejecuciones programadas unos minutos.
-# Minutos «raros» a propósito: GitHub a veces se salta las ejecuciones en punto (9:00) cuando va cargado.
+# Se lanza UNA vez al día, sobre las 10:07 (Madrid), desde la rutina «Bot de Telegram 10:07» de Claude (workflow_dispatch).
+# Se quitó el horario propio de GitHub (schedule) porque salía con hasta una hora de retraso y duplicaba el mensaje (12 dic 2026).
 name: Bot de Telegram
 
 on:
-  schedule:
-    - cron: '7 9 * * *'
-    - cron: '37 16 * * *'
   workflow_dispatch:
     inputs:
       prueba:
