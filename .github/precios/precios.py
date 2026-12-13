@@ -392,7 +392,7 @@ def pagina_juego(j, g, hoy, desde):
 
     <section class="ficha-bloque" aria-labelledby="titulo-mas">
       <h2 class="titulo-seccion" id="titulo-mas">Más para ahorrar</h2>
-      <p class="pr-enlaces"><a class="lm-enlace" href="/precios/">Precios de todos los juegos</a> <a class="lm-enlace" href="/pc/#ofertas">Ofertas de PC de esta semana</a> <a class="lm-enlace" href="/minimos-historicos/">Mínimos históricos</a> <a class="lm-enlace" href="https://t.me/chollosgamerweb" target="_blank" rel="noopener noreferrer">Avisos en Telegram</a></p>
+      <p class="pr-enlaces"><a class="lm-enlace" href="/precios/">Precios de todos los juegos</a> <a class="lm-enlace" href="/pc/#ofertas">Ofertas de PC de esta semana</a> <a class="lm-enlace" href="/minimos-historicos/">Mínimos históricos</a></p>
     </section>
   </main>
 {pie}"""
@@ -488,7 +488,6 @@ def pagina_mi_lista():
     <p id="ml-vacia" hidden>Tu lista está vacía. Entra en <a href="/precios/">los precios de cualquier juego</a> y pulsa «Avísame cuando baje».</p>
     <section class="ficha-bloque lm-explica" aria-labelledby="titulo-avisos">
       <h2 class="titulo-seccion" id="titulo-avisos">¿Quieres el aviso en el móvil?</h2>
-      <p>En nuestro <a href="https://t.me/chollosgamerweb" target="_blank" rel="noopener noreferrer">canal de Telegram</a> avisamos de los chollazos nada más publicarlos. Si uno de tus juegos se pone a precio mínimo, saldrá ahí.</p>
     </section>
   </main>
 {pie}"""
