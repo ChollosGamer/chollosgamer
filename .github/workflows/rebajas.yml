@@ -1,0 +1,36 @@
+# Candidatos de las rebajas de Steam: mira el precio de hoy de los juegos de .github/rebajas/candidatos.json
+# y sube datos/rebajas-candidatos.json (solo un informe; no cambia ninguna página de la web).
+# Se lanza a mano (Actions > Candidatos de rebajas > Run workflow) el jueves 17 a las 19:05 y cuando haga falta.
+name: Candidatos de rebajas
+
+on:
+  workflow_dispatch:
+    inputs:
+      minimo:
+        description: 'Descuento mínimo (%)'
+        default: '50'
+
+permissions:
+  contents: write
+
+jobs:
+  rebajas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mirar precios en Steam
+        run: python3 .github/rebajas/rebajas.py --min "${{ inputs.minimo }}"
+      - name: Subir el informe
+        if: ${{ github.ref == 'refs/heads/main' }}
+        run: |
+          git config user.name "ChollosGamer bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add datos/rebajas-candidatos.json
+          if git diff --cached --quiet; then echo "Nada nuevo."; exit 0; fi
+          git commit -q -m "Candidatos de rebajas del $(TZ=Europe/Madrid date +%d/%m/%Y %H:%M)"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1

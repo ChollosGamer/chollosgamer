@@ -1,0 +1,13 @@
+{
+  "_nota": "Juegos que miramos en las rebajas de Steam. Clave = appid de Steam. Añadir o quitar a mano.",
+  "juegos": {
+    "2124490": "SILENT HILL 2", "2947440": "SILENT HILL f", "1401590": "Disney Dreamlight Valley", "252490": "Rust",
+    "227300": "Euro Truck Simulator 2", "1808500": "ARC Raiders", "553850": "HELLDIVERS 2", "2483190": "Forza Horizon 6",
+    "4084710": "Rayman Legends Retold", "413150": "Stardew Valley", "105600": "Terraria", "1426210": "It Takes Two",
+    "2001120": "Split Fiction", "990080": "Hogwarts Legacy", "1627720": "Lies of P", "2358720": "Black Myth: Wukong",
+    "814380": "Sekiro", "526870": "Satisfactory", "1623730": "Palworld", "2246340": "Monster Hunter Wilds",
+    "1771300": "Kingdom Come: Deliverance II", "1903340": "Clair Obscur: Expedition 33", "1030300": "Hollow Knight: Silksong",
+    "3764200": "Resident Evil Requiem", "108600": "Project Zomboid", "739630": "Phasmophobia", "1245620": "Elden Ring",
+    "1086940": "Baldur's Gate 3", "1174180": "Red Dead Redemption 2"
+  }
+}
