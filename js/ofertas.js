@@ -29,3 +29,26 @@
   });
   if (!quedan) seccion.hidden = true;
 })();
+// Filtro «Para jugar con amigos» en /pc/ (#amigos): enseña solo las ofertas con data-amigos.
+(function () {
+  var botones = document.querySelectorAll('[data-amigos-filtro]');
+  var seccion = document.getElementById('ofertas');
+  if (!botones.length || !seccion) return;
+  function aplicar(modo) {
+    seccion.querySelectorAll('.oferta').forEach(function (o) {
+      o.classList.toggle('fuera-amigos', modo === 'amigos' && !o.hasAttribute('data-amigos'));
+    });
+    botones.forEach(function (b) {
+      var on = b.dataset.amigosFiltro === modo;
+      b.classList.toggle('activo', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  botones.forEach(function (b) {
+    b.addEventListener('click', function () {
+      aplicar(b.dataset.amigosFiltro);
+      if (history.replaceState) history.replaceState(null, '', b.dataset.amigosFiltro === 'amigos' ? '#amigos' : '#ofertas');
+    });
+  });
+  if (location.hash === '#amigos') { aplicar('amigos'); seccion.scrollIntoView(); }
+})();
