@@ -1,9 +1,15 @@
 # Candidatos de las rebajas de Steam: mira el precio de hoy de los juegos de .github/rebajas/candidatos.json
 # y sube datos/rebajas-candidatos.json (solo un informe; no cambia ninguna página de la web).
-# Se lanza a mano (Actions > Candidatos de rebajas > Run workflow) el jueves 17 a las 19:05 y cuando haga falta.
+# Se lanza SOLO el jueves 17 de diciembre (hora UTC: 18:07, 18:37 y 19:37 = 19:07, 19:37 y 20:37 en Madrid; GitHub
+# puede tardar en arrancar, por eso hay tres intentos). También se puede lanzar a mano en Actions > Run workflow.
+# Los minutos «raros» son a propósito: GitHub se salta a veces las horas en punto.
 name: Candidatos de rebajas
 
 on:
+  schedule:
+    - cron: '7 18 17 12 *'
+    - cron: '37 18 17 12 *'
+    - cron: '37 19 17 12 *'
   workflow_dispatch:
     inputs:
       minimo:
@@ -20,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Mirar precios en Steam
-        run: python3 .github/rebajas/rebajas.py --min "${{ inputs.minimo }}"
+        run: python3 .github/rebajas/rebajas.py --min "${{ inputs.minimo || 50 }}"
       - name: Subir el informe
         if: ${{ github.ref == 'refs/heads/main' }}
         run: |
