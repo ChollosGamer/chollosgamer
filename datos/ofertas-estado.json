@@ -1,0 +1,504 @@
+{
+ "comprobado": "2026-12-16T14:16+01:00",
+ "ofertas": 34,
+ "con_avisos": 1,
+ "detalle": [
+  {
+   "juego": "Assassin's Creed Valhalla",
+   "steam": 2208920,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 599,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 599,
+   "avisos": []
+  },
+  {
+   "juego": "Spyro Reignited Trilogy",
+   "steam": 996580,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 399,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 399,
+   "avisos": []
+  },
+  {
+   "juego": "ASTRONEER",
+   "steam": 361420,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 299,
+   "web_ig": 599,
+   "ig_url": "https://www.instant-gaming.com/es/3298-comprar-steam-astroneer-pc-juego-steam/",
+   "hoy_steam": 299,
+   "hoy_ig": 599,
+   "avisos": []
+  },
+  {
+   "juego": "Dying Light 2 Stay Human: Reloaded Edition",
+   "steam": 534380,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 599,
+   "web_ig": 679,
+   "ig_url": "https://www.instant-gaming.com/es/15968-comprar-steam-dying-light-2-stay-human-reloaded-edition-reloaded-edition-pc-juego-steam/",
+   "hoy_steam": 599,
+   "hoy_ig": 679,
+   "avisos": []
+  },
+  {
+   "juego": "Resident Evil 4 (remake)",
+   "steam": 2050650,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html",
+    "minimos-historicos/index.html"
+   ],
+   "web_steam": 999,
+   "web_ig": 839,
+   "ig_url": "https://www.instant-gaming.com/es/6772-comprar-steam-resident-evil-4-2023-pc-steam/",
+   "hoy_steam": 999,
+   "hoy_ig": 839,
+   "avisos": []
+  },
+  {
+   "juego": "Monster Hunter: World",
+   "steam": 582010,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html",
+    "minimos-historicos/index.html"
+   ],
+   "web_steam": 779,
+   "web_ig": 589,
+   "ig_url": "https://www.instant-gaming.com/es/2155-comprar-steam-monster-hunter-world-pc-juego-steam-europe/",
+   "hoy_steam": 779,
+   "hoy_ig": 589,
+   "avisos": []
+  },
+  {
+   "juego": "Dead by Daylight",
+   "steam": 381210,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 799,
+   "web_ig": 829,
+   "ig_url": "https://www.instant-gaming.com/es/1904-comprar-steam-dead-by-daylight-pc-steam/",
+   "hoy_steam": 799,
+   "hoy_ig": 829,
+   "avisos": []
+  },
+  {
+   "juego": "Red Dead Redemption",
+   "steam": 2668510,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html",
+    "minimos-historicos/index.html"
+   ],
+   "web_steam": 1999,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 1999,
+   "avisos": []
+  },
+  {
+   "juego": "Deep Rock Galactic",
+   "steam": 548430,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html",
+    "minimos-historicos/index.html"
+   ],
+   "web_steam": 899,
+   "web_ig": 769,
+   "ig_url": "https://www.instant-gaming.com/es/6323-comprar-steam-deep-rock-galactic-pc-juego-steam/",
+   "hoy_steam": 899,
+   "hoy_ig": 769,
+   "avisos": []
+  },
+  {
+   "juego": "Resident Evil Village",
+   "steam": 1196590,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html",
+    "minimos-historicos/index.html"
+   ],
+   "web_steam": 999,
+   "web_ig": 709,
+   "ig_url": "https://www.instant-gaming.com/es/6329-comprar-steam-resident-evil-village-pc-steam/",
+   "hoy_steam": 999,
+   "hoy_ig": 709,
+   "avisos": []
+  },
+  {
+   "juego": "Grand Theft Auto V Enhanced",
+   "steam": 3240220,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html",
+    "minimos-historicos/index.html"
+   ],
+   "web_steam": 1499,
+   "web_ig": 979,
+   "ig_url": "https://www.instant-gaming.com/es/4211-comprar-rockstar-grand-theft-auto-v-enhanced-pc-rockstar/",
+   "hoy_steam": 1499,
+   "hoy_ig": 979,
+   "avisos": []
+  },
+  {
+   "juego": "Blasphemous",
+   "steam": 774361,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html",
+    "minimos-historicos/index.html"
+   ],
+   "web_steam": 249,
+   "web_ig": 559,
+   "ig_url": "https://www.instant-gaming.com/es/4703-comprar-steam-blasphemous-pc-juego-steam/",
+   "hoy_steam": 249,
+   "hoy_ig": 559,
+   "avisos": []
+  },
+  {
+   "juego": "Resident Evil 2",
+   "steam": 883710,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html",
+    "minimos-historicos/index.html"
+   ],
+   "web_steam": 799,
+   "web_ig": 589,
+   "ig_url": "https://www.instant-gaming.com/es/2709-comprar-steam-resident-evil-2-biohazard-re-2-pc-juego-steam-europe/",
+   "hoy_steam": 799,
+   "hoy_ig": 589,
+   "avisos": []
+  },
+  {
+   "juego": "Slime Rancher",
+   "steam": 433340,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 1899,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 1899,
+   "avisos": [
+    "Steam ya no lo tiene rebajado"
+   ]
+  },
+  {
+   "juego": "Monster Hunter Rise",
+   "steam": 1446780,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 799,
+   "web_ig": 369,
+   "ig_url": "https://www.instant-gaming.com/es/7893-comprar-steam-monster-hunter-rise-pc-juego-steam-europe/",
+   "hoy_steam": 799,
+   "hoy_ig": 369,
+   "avisos": []
+  },
+  {
+   "juego": "Wartales",
+   "steam": 1527950,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 979,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 979,
+   "avisos": []
+  },
+  {
+   "juego": "Slay the Spire",
+   "steam": 646570,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 574,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 574,
+   "avisos": []
+  },
+  {
+   "juego": "Mount & Blade: Warband",
+   "steam": 48700,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 499,
+   "web_ig": null,
+   "ig_url": "https://www.instant-gaming.com/es/187-comprar-steam-mount-y-blade-warband-pc-mac-juego-steam/",
+   "hoy_steam": 499,
+   "hoy_ig": 329,
+   "avisos": []
+  },
+  {
+   "juego": "Ghost Trick: Detective fantasma",
+   "steam": 1967430,
+   "caduca": "2026-12-17T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 989,
+   "web_ig": 619,
+   "ig_url": "https://www.instant-gaming.com/es/13580-comprar-steam-ghost-trick-detective-fantasma-pc-juego-steam-europe/",
+   "hoy_steam": 989,
+   "hoy_ig": 619,
+   "avisos": []
+  },
+  {
+   "juego": "Fallout 76",
+   "steam": 1151340,
+   "caduca": "2026-12-16T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html"
+   ],
+   "web_steam": 799,
+   "web_ig": 919,
+   "ig_url": "https://www.instant-gaming.com/es/2644-comprar-steam-fallout-76-pc-juego-steam/",
+   "hoy_steam": 799,
+   "hoy_ig": 919,
+   "avisos": []
+  },
+  {
+   "juego": "Resident Evil 3",
+   "steam": 952060,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html"
+   ],
+   "web_steam": 799,
+   "web_ig": 679,
+   "ig_url": "https://www.instant-gaming.com/es/5873-comprar-steam-resident-evil-3-pc-steam/",
+   "hoy_steam": 799,
+   "hoy_ig": 679,
+   "avisos": []
+  },
+  {
+   "juego": "The Long Dark",
+   "steam": 305620,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html"
+   ],
+   "web_steam": 424,
+   "web_ig": 889,
+   "ig_url": "https://www.instant-gaming.com/es/521-comprar-steam-the-long-dark-pc-mac-juego-steam/",
+   "hoy_steam": 424,
+   "hoy_ig": 889,
+   "avisos": []
+  },
+  {
+   "juego": "Warhammer 40,000: Rogue Trader",
+   "steam": 2186680,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html"
+   ],
+   "web_steam": 1249,
+   "web_ig": 689,
+   "ig_url": "https://www.instant-gaming.com/es/13193-comprar-steam-warhammer-40-000-rogue-trader-pc-steam/",
+   "hoy_steam": 1249,
+   "hoy_ig": 689,
+   "avisos": []
+  },
+  {
+   "juego": "Planet Zoo",
+   "steam": 703080,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html"
+   ],
+   "web_steam": 1124,
+   "web_ig": 769,
+   "ig_url": "https://www.instant-gaming.com/es/4479-comprar-steam-planet-zoo-pc-steam/",
+   "hoy_steam": 1124,
+   "hoy_ig": 769,
+   "avisos": []
+  },
+  {
+   "juego": "Planet Coaster 2",
+   "steam": 2688950,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html",
+    "minimos-historicos/index.html"
+   ],
+   "web_steam": 1499,
+   "web_ig": 1721,
+   "ig_url": "https://www.instant-gaming.com/es/17213-comprar-steam-planet-coaster-2-pc-juego-steam-europe-us-canada/",
+   "hoy_steam": 1499,
+   "hoy_ig": 1721,
+   "avisos": []
+  },
+  {
+   "juego": "Until Then",
+   "steam": 1574820,
+   "caduca": "2026-12-16T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html"
+   ],
+   "web_steam": 585,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 585,
+   "avisos": []
+  },
+  {
+   "juego": "Resident Evil 7 Biohazard",
+   "steam": 418370,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html",
+    "minimos-historicos/index.html"
+   ],
+   "web_steam": 799,
+   "web_ig": 569,
+   "ig_url": "https://www.instant-gaming.com/es/1568-comprar-steam-resident-evil-7-biohazard-pc-juego-steam-europe/",
+   "hoy_steam": 799,
+   "hoy_ig": 569,
+   "avisos": []
+  },
+  {
+   "juego": "DREDGE",
+   "steam": 1562430,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html",
+    "minimos-historicos/index.html"
+   ],
+   "web_steam": 999,
+   "web_ig": 529,
+   "ig_url": "https://www.instant-gaming.com/es/13688-comprar-steam-dredge-pc-juego-steam/",
+   "hoy_steam": 999,
+   "hoy_ig": 529,
+   "avisos": []
+  },
+  {
+   "juego": "Street Fighter 6",
+   "steam": 1364780,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html"
+   ],
+   "web_steam": 1999,
+   "web_ig": 1229,
+   "ig_url": "https://www.instant-gaming.com/es/6008-comprar-steam-street-fighter-6-pc-juego-steam-europe/",
+   "hoy_steam": 1999,
+   "hoy_ig": 1229,
+   "avisos": []
+  },
+  {
+   "juego": "Dead Cells",
+   "steam": 588650,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html"
+   ],
+   "web_steam": 1249,
+   "web_ig": 489,
+   "ig_url": "https://www.instant-gaming.com/es/2090-comprar-steam-dead-cells-pc-mac-juego-steam-europe-us-canada/",
+   "hoy_steam": 1249,
+   "hoy_ig": 489,
+   "avisos": []
+  },
+  {
+   "juego": "Elite Dangerous",
+   "steam": 359320,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html"
+   ],
+   "web_steam": 499,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 499,
+   "avisos": []
+  },
+  {
+   "juego": "Hunt: Showdown 1896",
+   "steam": 594650,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html"
+   ],
+   "web_steam": 1199,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 1199,
+   "avisos": []
+  },
+  {
+   "juego": "The Planet Crafter",
+   "steam": 1284190,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html"
+   ],
+   "web_steam": 1199,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 1199,
+   "avisos": []
+  },
+  {
+   "juego": "The Outlast Trials",
+   "steam": 1304930,
+   "caduca": "2026-12-17T18:00:00+01:00",
+   "paginas": [
+    "pc/index.html"
+   ],
+   "web_steam": 1169,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 1169,
+   "avisos": []
+  }
+ ]
+}

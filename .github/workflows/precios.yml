@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['.github/precios/**', '.github/workflows/precios.yml']
+    paths: ['.github/precios/**', '.github/comprobador/ofertas.py', '.github/workflows/precios.yml']
 
 permissions:
   contents: write
@@ -28,6 +28,12 @@ jobs:
 
       - name: Descargar precios y rehacer páginas
         run: python3 .github/precios/precios.py
+
+      # Compara las ofertas de portada, /pc/ y mínimos con Steam e Instant Gaming de hoy.
+      # Solo escribe datos/ofertas-estado.json; si falla, los precios se publican igual.
+      - name: Comprobar las ofertas publicadas
+        continue-on-error: true
+        run: python3 .github/comprobador/ofertas.py
 
       - name: Resumen de la prueba
         if: ${{ github.ref != 'refs/heads/main' }}
