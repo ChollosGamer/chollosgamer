@@ -1,7 +1,7 @@
 {
- "comprobado": "2026-12-16T14:16+01:00",
- "ofertas": 34,
- "con_avisos": 1,
+ "comprobado": "2026-12-17T08:47+01:00",
+ "ofertas": 32,
+ "con_avisos": 22,
  "detalle": [
   {
    "juego": "Assassin's Creed Valhalla",
@@ -43,8 +43,10 @@
    "web_ig": 599,
    "ig_url": "https://www.instant-gaming.com/es/3298-comprar-steam-astroneer-pc-juego-steam/",
    "hoy_steam": 299,
-   "hoy_ig": 599,
-   "avisos": []
+   "hoy_ig": 641,
+   "avisos": [
+    "Instant Gaming: la web dice 5,99 € y hoy está a 6,41 €"
+   ]
   },
   {
    "juego": "Dying Light 2 Stay Human: Reloaded Edition",
@@ -58,8 +60,10 @@
    "web_ig": 679,
    "ig_url": "https://www.instant-gaming.com/es/15968-comprar-steam-dying-light-2-stay-human-reloaded-edition-reloaded-edition-pc-juego-steam/",
    "hoy_steam": 599,
-   "hoy_ig": 679,
-   "avisos": []
+   "hoy_ig": 727,
+   "avisos": [
+    "Instant Gaming: la web dice 6,79 € y hoy está a 7,27 €"
+   ]
   },
   {
    "juego": "Resident Evil 4 (remake)",
@@ -74,8 +78,10 @@
    "web_ig": 839,
    "ig_url": "https://www.instant-gaming.com/es/6772-comprar-steam-resident-evil-4-2023-pc-steam/",
    "hoy_steam": 999,
-   "hoy_ig": 839,
-   "avisos": []
+   "hoy_ig": 898,
+   "avisos": [
+    "Instant Gaming: la web dice 8,39 € y hoy está a 8,98 €"
+   ]
   },
   {
    "juego": "Monster Hunter: World",
@@ -90,8 +96,10 @@
    "web_ig": 589,
    "ig_url": "https://www.instant-gaming.com/es/2155-comprar-steam-monster-hunter-world-pc-juego-steam-europe/",
    "hoy_steam": 779,
-   "hoy_ig": 589,
-   "avisos": []
+   "hoy_ig": 630,
+   "avisos": [
+    "Instant Gaming: la web dice 5,89 € y hoy está a 6,30 €"
+   ]
   },
   {
    "juego": "Dead by Daylight",
@@ -105,8 +113,10 @@
    "web_ig": 829,
    "ig_url": "https://www.instant-gaming.com/es/1904-comprar-steam-dead-by-daylight-pc-steam/",
    "hoy_steam": 799,
-   "hoy_ig": 829,
-   "avisos": []
+   "hoy_ig": 887,
+   "avisos": [
+    "Instant Gaming: la web dice 8,29 € y hoy está a 8,87 €"
+   ]
   },
   {
    "juego": "Red Dead Redemption",
@@ -136,8 +146,10 @@
    "web_ig": 769,
    "ig_url": "https://www.instant-gaming.com/es/6323-comprar-steam-deep-rock-galactic-pc-juego-steam/",
    "hoy_steam": 899,
-   "hoy_ig": 769,
-   "avisos": []
+   "hoy_ig": 823,
+   "avisos": [
+    "Instant Gaming: la web dice 7,69 € y hoy está a 8,23 €"
+   ]
   },
   {
    "juego": "Resident Evil Village",
@@ -152,8 +164,10 @@
    "web_ig": 709,
    "ig_url": "https://www.instant-gaming.com/es/6329-comprar-steam-resident-evil-village-pc-steam/",
    "hoy_steam": 999,
-   "hoy_ig": 709,
-   "avisos": []
+   "hoy_ig": 759,
+   "avisos": [
+    "Instant Gaming: la web dice 7,09 € y hoy está a 7,59 €"
+   ]
   },
   {
    "juego": "Grand Theft Auto V Enhanced",
@@ -168,8 +182,10 @@
    "web_ig": 979,
    "ig_url": "https://www.instant-gaming.com/es/4211-comprar-rockstar-grand-theft-auto-v-enhanced-pc-rockstar/",
    "hoy_steam": 1499,
-   "hoy_ig": 979,
-   "avisos": []
+   "hoy_ig": 1048,
+   "avisos": [
+    "Instant Gaming: la web dice 9,79 € y hoy está a 10,48 €"
+   ]
   },
   {
    "juego": "Blasphemous",
@@ -184,8 +200,10 @@
    "web_ig": 559,
    "ig_url": "https://www.instant-gaming.com/es/4703-comprar-steam-blasphemous-pc-juego-steam/",
    "hoy_steam": 249,
-   "hoy_ig": 559,
-   "avisos": []
+   "hoy_ig": 598,
+   "avisos": [
+    "Instant Gaming: la web dice 5,59 € y hoy está a 5,98 €"
+   ]
   },
   {
    "juego": "Resident Evil 2",
@@ -200,8 +218,10 @@
    "web_ig": 589,
    "ig_url": "https://www.instant-gaming.com/es/2709-comprar-steam-resident-evil-2-biohazard-re-2-pc-juego-steam-europe/",
    "hoy_steam": 799,
-   "hoy_ig": 589,
-   "avisos": []
+   "hoy_ig": 630,
+   "avisos": [
+    "Instant Gaming: la web dice 5,89 € y hoy está a 6,30 €"
+   ]
   },
   {
    "juego": "Slime Rancher",
@@ -231,8 +251,10 @@
    "web_ig": 369,
    "ig_url": "https://www.instant-gaming.com/es/7893-comprar-steam-monster-hunter-rise-pc-juego-steam-europe/",
    "hoy_steam": 799,
-   "hoy_ig": 369,
-   "avisos": []
+   "hoy_ig": 395,
+   "avisos": [
+    "Instant Gaming: la web dice 3,69 € y hoy está a 3,95 €"
+   ]
   },
   {
    "juego": "Wartales",
@@ -274,7 +296,7 @@
    "web_ig": null,
    "ig_url": "https://www.instant-gaming.com/es/187-comprar-steam-mount-y-blade-warband-pc-mac-juego-steam/",
    "hoy_steam": 499,
-   "hoy_ig": 329,
+   "hoy_ig": 352,
    "avisos": []
   },
   {
@@ -289,22 +311,10 @@
    "web_ig": 619,
    "ig_url": "https://www.instant-gaming.com/es/13580-comprar-steam-ghost-trick-detective-fantasma-pc-juego-steam-europe/",
    "hoy_steam": 989,
-   "hoy_ig": 619,
-   "avisos": []
-  },
-  {
-   "juego": "Fallout 76",
-   "steam": 1151340,
-   "caduca": "2026-12-16T18:00:00+01:00",
-   "paginas": [
-    "pc/index.html"
-   ],
-   "web_steam": 799,
-   "web_ig": 919,
-   "ig_url": "https://www.instant-gaming.com/es/2644-comprar-steam-fallout-76-pc-juego-steam/",
-   "hoy_steam": 799,
-   "hoy_ig": 919,
-   "avisos": []
+   "hoy_ig": 663,
+   "avisos": [
+    "Instant Gaming: la web dice 6,19 € y hoy está a 6,63 €"
+   ]
   },
   {
    "juego": "Resident Evil 3",
@@ -317,8 +327,10 @@
    "web_ig": 679,
    "ig_url": "https://www.instant-gaming.com/es/5873-comprar-steam-resident-evil-3-pc-steam/",
    "hoy_steam": 799,
-   "hoy_ig": 679,
-   "avisos": []
+   "hoy_ig": 727,
+   "avisos": [
+    "Instant Gaming: la web dice 6,79 € y hoy está a 7,27 €"
+   ]
   },
   {
    "juego": "The Long Dark",
@@ -331,8 +343,10 @@
    "web_ig": 889,
    "ig_url": "https://www.instant-gaming.com/es/521-comprar-steam-the-long-dark-pc-mac-juego-steam/",
    "hoy_steam": 424,
-   "hoy_ig": 889,
-   "avisos": []
+   "hoy_ig": 952,
+   "avisos": [
+    "Instant Gaming: la web dice 8,89 € y hoy está a 9,52 €"
+   ]
   },
   {
    "juego": "Warhammer 40,000: Rogue Trader",
@@ -345,8 +359,10 @@
    "web_ig": 689,
    "ig_url": "https://www.instant-gaming.com/es/13193-comprar-steam-warhammer-40-000-rogue-trader-pc-steam/",
    "hoy_steam": 1249,
-   "hoy_ig": 689,
-   "avisos": []
+   "hoy_ig": 738,
+   "avisos": [
+    "Instant Gaming: la web dice 6,89 € y hoy está a 7,38 €"
+   ]
   },
   {
    "juego": "Planet Zoo",
@@ -359,8 +375,10 @@
    "web_ig": 769,
    "ig_url": "https://www.instant-gaming.com/es/4479-comprar-steam-planet-zoo-pc-steam/",
    "hoy_steam": 1124,
-   "hoy_ig": 769,
-   "avisos": []
+   "hoy_ig": 823,
+   "avisos": [
+    "Instant Gaming: agotado"
+   ]
   },
   {
    "juego": "Planet Coaster 2",
@@ -374,21 +392,10 @@
    "web_ig": 1721,
    "ig_url": "https://www.instant-gaming.com/es/17213-comprar-steam-planet-coaster-2-pc-juego-steam-europe-us-canada/",
    "hoy_steam": 1499,
-   "hoy_ig": 1721,
-   "avisos": []
-  },
-  {
-   "juego": "Until Then",
-   "steam": 1574820,
-   "caduca": "2026-12-16T18:00:00+01:00",
-   "paginas": [
-    "pc/index.html"
-   ],
-   "web_steam": 585,
-   "web_ig": null,
-   "ig_url": null,
-   "hoy_steam": 585,
-   "avisos": []
+   "hoy_ig": 1842,
+   "avisos": [
+    "Instant Gaming: la web dice 17,21 € y hoy está a 18,42 €"
+   ]
   },
   {
    "juego": "Resident Evil 7 Biohazard",
@@ -402,8 +409,10 @@
    "web_ig": 569,
    "ig_url": "https://www.instant-gaming.com/es/1568-comprar-steam-resident-evil-7-biohazard-pc-juego-steam-europe/",
    "hoy_steam": 799,
-   "hoy_ig": 569,
-   "avisos": []
+   "hoy_ig": 609,
+   "avisos": [
+    "Instant Gaming: la web dice 5,69 € y hoy está a 6,09 €"
+   ]
   },
   {
    "juego": "DREDGE",
@@ -417,8 +426,10 @@
    "web_ig": 529,
    "ig_url": "https://www.instant-gaming.com/es/13688-comprar-steam-dredge-pc-juego-steam/",
    "hoy_steam": 999,
-   "hoy_ig": 529,
-   "avisos": []
+   "hoy_ig": 566,
+   "avisos": [
+    "Instant Gaming: la web dice 5,29 € y hoy está a 5,66 €"
+   ]
   },
   {
    "juego": "Street Fighter 6",
@@ -431,8 +442,10 @@
    "web_ig": 1229,
    "ig_url": "https://www.instant-gaming.com/es/6008-comprar-steam-street-fighter-6-pc-juego-steam-europe/",
    "hoy_steam": 1999,
-   "hoy_ig": 1229,
-   "avisos": []
+   "hoy_ig": 1316,
+   "avisos": [
+    "Instant Gaming: la web dice 12,29 € y hoy está a 13,16 €"
+   ]
   },
   {
    "juego": "Dead Cells",
@@ -445,8 +458,10 @@
    "web_ig": 489,
    "ig_url": "https://www.instant-gaming.com/es/2090-comprar-steam-dead-cells-pc-mac-juego-steam-europe-us-canada/",
    "hoy_steam": 1249,
-   "hoy_ig": 489,
-   "avisos": []
+   "hoy_ig": 523,
+   "avisos": [
+    "Instant Gaming: la web dice 4,89 € y hoy está a 5,23 €"
+   ]
   },
   {
    "juego": "Elite Dangerous",
