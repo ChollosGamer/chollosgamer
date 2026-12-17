@@ -1126,5 +1126,631 @@
   "nombre": "Call of Duty",
   "steam": 1938090,
   "ficha": "/requisitos/call-of-duty/"
+ },
+ {
+  "id": "garrys-mod",
+  "nombre": "Garry's Mod",
+  "steam": 4000,
+  "ficha": "/requisitos/garrys-mod/",
+  "ig": "https://www.instant-gaming.com/es/6401-comprar-steam-garry-s-mod-pc-mac-juego-steam/"
+ },
+ {
+  "id": "wallpaper-engine",
+  "nombre": "Wallpaper Engine",
+  "steam": 431960,
+  "ficha": "/requisitos/wallpaper-engine/",
+  "ig": "https://www.instant-gaming.com/es/6839-comprar-steam-wallpaper-engine-pc-juego-steam/"
+ },
+ {
+  "id": "r-e-p-o",
+  "nombre": "R.E.P.O.",
+  "steam": 3241660,
+  "ficha": "/requisitos/r-e-p-o/",
+  "ig": "https://www.instant-gaming.com/es/18808-comprar-steam-r-e-p-o-pc-juego-steam/"
+ },
+ {
+  "id": "bloons-td-6",
+  "nombre": "Bloons TD 6",
+  "steam": 960090,
+  "ficha": "/requisitos/bloons-td-6/",
+  "ig": "https://www.instant-gaming.com/es/5888-comprar-steam-bloons-td-6-pc-mac-juego-steam/"
+ },
+ {
+  "id": "raft",
+  "nombre": "Raft",
+  "steam": 648800,
+  "ficha": "/requisitos/raft/",
+  "ig": "https://www.instant-gaming.com/es/2627-comprar-steam-juego-steam-raft/"
+ },
+ {
+  "id": "peak",
+  "nombre": "PEAK",
+  "steam": 3527290,
+  "ficha": "/requisitos/peak/",
+  "ig": "https://www.instant-gaming.com/es/19648-comprar-steam-peak-pc-steam/"
+ },
+ {
+  "id": "schedule-i",
+  "nombre": "Schedule I",
+  "steam": 3164500,
+  "ficha": "/requisitos/schedule-i/",
+  "ig": "https://www.instant-gaming.com/es/18918-comprar-steam-schedule-i-pc-juego-steam/"
+ },
+ {
+  "id": "fallout-4",
+  "nombre": "Fallout 4",
+  "steam": 377160,
+  "ficha": "/requisitos/fallout-4/",
+  "ig": "https://www.instant-gaming.com/es/755-comprar-steam-fallout-4-pc-juego-steam/"
+ },
+ {
+  "id": "ready-or-not",
+  "nombre": "Ready or Not",
+  "steam": 1144200,
+  "ficha": "/requisitos/ready-or-not/",
+  "ig": "https://www.instant-gaming.com/es/2075-comprar-steam-ready-or-not-pc-juego-steam-europe-us-canada/"
+ },
+ {
+  "id": "risk-of-rain-2",
+  "nombre": "Risk of Rain 2",
+  "steam": 632360,
+  "ficha": "/requisitos/risk-of-rain-2/",
+  "ig": "https://www.instant-gaming.com/es/4378-comprar-steam-risk-of-rain-2-pc-steam/"
+ },
+ {
+  "id": "wardogs",
+  "nombre": "WARDOGS",
+  "steam": 1867240,
+  "ficha": "/requisitos/wardogs/",
+  "ig": "https://www.instant-gaming.com/es/21740-comprar-steam-wardogs-pc-steam/"
+ },
+ {
+  "id": "grand-theft-auto-iv-the-complete-edition",
+  "nombre": "Grand Theft Auto IV: The Complete Edition",
+  "steam": 12210,
+  "ficha": "/requisitos/grand-theft-auto-iv-the-complete-edition/",
+  "ig": "https://www.instant-gaming.com/es/7717-comprar-steam-grand-theft-auto-iv-the-complete-edition-complete-edition-pc-juego-steam/"
+ },
+ {
+  "id": "warhammer-40-000-space-marine-2",
+  "nombre": "Warhammer 40,000: Space Marine 2",
+  "steam": 2183900,
+  "ficha": "/requisitos/warhammer-40-000-space-marine-2/",
+  "ig": "https://www.instant-gaming.com/es/10140-comprar-steam-warhammer-40-000-space-marine-2-pc-steam/"
+ },
+ {
+  "id": "dispatch",
+  "nombre": "Dispatch",
+  "steam": 2592160,
+  "ficha": "/requisitos/dispatch/",
+  "ig": "https://www.instant-gaming.com/es/18313-comprar-steam-dispatch-pc-steam/"
+ },
+ {
+  "id": "american-truck-simulator",
+  "nombre": "American Truck Simulator",
+  "steam": 270880,
+  "ficha": "/requisitos/american-truck-simulator/",
+  "ig": "https://www.instant-gaming.com/es/897-comprar-steam-american-truck-simulator-pc-mac-juego-steam-europe-us-canada/"
+ },
+ {
+  "id": "stellaris",
+  "nombre": "Stellaris",
+  "steam": 281990,
+  "ficha": "/requisitos/stellaris/",
+  "ig": "https://www.instant-gaming.com/es/991-comprar-steam-stellaris-pc-mac-steam/"
+ },
+ {
+  "id": "escape-the-backrooms",
+  "nombre": "Escape the Backrooms",
+  "steam": 1943950,
+  "ficha": "/requisitos/escape-the-backrooms/",
+  "ig": "https://www.instant-gaming.com/es/16670-comprar-steam-escape-the-backrooms-pc-steam/"
+ },
+ {
+  "id": "subnautica-2",
+  "nombre": "Subnautica 2",
+  "steam": 1962700,
+  "ficha": "/requisitos/subnautica-2/",
+  "ig": "https://www.instant-gaming.com/es/15299-comprar-steam-subnautica-2-pc-steam/"
+ },
+ {
+  "id": "teardown",
+  "nombre": "Teardown",
+  "steam": 1167630,
+  "ficha": "/requisitos/teardown/",
+  "ig": "https://www.instant-gaming.com/es/7659-comprar-steam-teardown-pc-steam/"
+ },
+ {
+  "id": "crimson-desert-enhanced",
+  "nombre": "Crimson Desert Enhanced",
+  "steam": 3321460,
+  "ficha": "/requisitos/crimson-desert-enhanced/",
+  "ig": "https://www.instant-gaming.com/es/8400-comprar-steam-crimson-desert-enhanced-pc-mac-steam/"
+ },
+ {
+  "id": "assassins-creed-origins",
+  "nombre": "Assassin's Creed Origins",
+  "steam": 582160,
+  "ficha": "/requisitos/assassins-creed-origins/",
+  "ig": "https://www.instant-gaming.com/es/1843-comprar-ubisoft-connect-assassin-s-creed-origins-pc-ubisoft-connect/"
+ },
+ {
+  "id": "the-isle",
+  "nombre": "The Isle",
+  "steam": 376210,
+  "ficha": "/requisitos/the-isle/",
+  "ig": "https://www.instant-gaming.com/es/6331-comprar-steam-the-isle-pc-juego-steam/"
+ },
+ {
+  "id": "buckshot-roulette",
+  "nombre": "Buckshot Roulette",
+  "steam": 2835570,
+  "ficha": "/requisitos/buckshot-roulette/",
+  "ig": "https://www.instant-gaming.com/es/16592-comprar-steam-buckshot-roulette-pc-juego-steam/"
+ },
+ {
+  "id": "for-honor",
+  "nombre": "FOR HONOR",
+  "steam": 304390,
+  "ficha": "/requisitos/for-honor/",
+  "ig": "https://www.instant-gaming.com/es/877-comprar-ubisoft-connect-for-honor-pc-ubisoft-connect/"
+ },
+ {
+  "id": "how-to-fish",
+  "nombre": "How to Fish",
+  "steam": 4001890,
+  "ficha": "/requisitos/how-to-fish/",
+  "ig": "https://www.instant-gaming.com/es/23683-comprar-steam-how-to-fish-pc-steam/"
+ },
+ {
+  "id": "scum",
+  "nombre": "SCUM",
+  "steam": 513710,
+  "ficha": "/requisitos/scum/",
+  "ig": "https://www.instant-gaming.com/es/2159-comprar-steam-scum-pc-steam/"
+ },
+ {
+  "id": "house-flipper",
+  "nombre": "House Flipper",
+  "steam": 613100,
+  "ficha": "/requisitos/house-flipper/"
+ },
+ {
+  "id": "gunfire-reborn",
+  "nombre": "Gunfire Reborn",
+  "steam": 1217060,
+  "ficha": "/requisitos/gunfire-reborn/",
+  "ig": "https://www.instant-gaming.com/es/7330-comprar-steam-gunfire-reborn-pc-juego-steam/"
+ },
+ {
+  "id": "conan-exiles-enhanced",
+  "nombre": "Conan Exiles Enhanced",
+  "steam": 440900,
+  "ficha": "/requisitos/conan-exiles-enhanced/",
+  "ig": "https://www.instant-gaming.com/es/1258-comprar-steam-conan-exiles-enhanced-pc-steam/"
+ },
+ {
+  "id": "assassins-creed-unity",
+  "nombre": "Assassin's Creed Unity",
+  "steam": 289650,
+  "ficha": "/requisitos/assassins-creed-unity/",
+  "ig": "https://www.instant-gaming.com/es/400-comprar-ubisoft-connect-assassin-s-creed-unity-pc-juego-ubisoft-connect/"
+ },
+ {
+  "id": "dragons-dogma-2",
+  "nombre": "Dragon's Dogma 2",
+  "steam": 2054970,
+  "ficha": "/requisitos/dragons-dogma-2/",
+  "ig": "https://www.instant-gaming.com/es/7911-comprar-steam-dragon-s-dogma-2-pc-juego-steam-europe/"
+ },
+ {
+  "id": "rv-there-yet",
+  "nombre": "RV There Yet?",
+  "steam": 3949040,
+  "ficha": "/requisitos/rv-there-yet/",
+  "ig": "https://www.instant-gaming.com/es/20702-comprar-steam-rv-there-yet-pc-steam/"
+ },
+ {
+  "id": "manor-lords",
+  "nombre": "Manor Lords",
+  "steam": 1363080,
+  "ficha": "/requisitos/manor-lords/",
+  "ig": "https://www.instant-gaming.com/es/8253-comprar-steam-manor-lords-pc-juego-steam-europe/"
+ },
+ {
+  "id": "bodycam",
+  "nombre": "Bodycam",
+  "steam": 2406770,
+  "ficha": "/requisitos/bodycam/",
+  "ig": "https://www.instant-gaming.com/es/15713-comprar-steam-bodycam-pc-juego-steam/"
+ },
+ {
+  "id": "age-of-empires-iv-anniversary-edition",
+  "nombre": "Age of Empires IV: Anniversary Edition",
+  "steam": 1466860,
+  "ficha": "/requisitos/age-of-empires-iv-anniversary-edition/",
+  "ig": "https://www.instant-gaming.com/es/9602-comprar-microsoft-store-age-of-empires-iv-anniversary-edition-pc-microsoft-store/"
+ },
+ {
+  "id": "naruto-shippuden-ultimate-ninja-storm-4",
+  "nombre": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4",
+  "steam": 349040,
+  "ficha": "/requisitos/naruto-shippuden-ultimate-ninja-storm-4/",
+  "ig": "https://www.instant-gaming.com/es/680-comprar-steam-naruto-shippuden-ultimate-ninja-storm-4-pc-juego-steam/"
+ },
+ {
+  "id": "tekken-7",
+  "nombre": "TEKKEN 7",
+  "steam": 389730,
+  "ficha": "/requisitos/tekken-7/",
+  "ig": "https://www.instant-gaming.com/es/1515-comprar-steam-tekken-7-pc-steam/"
+ },
+ {
+  "id": "no-rest-for-the-wicked",
+  "nombre": "No Rest for the Wicked",
+  "steam": 1371980,
+  "ficha": "/requisitos/no-rest-for-the-wicked/",
+  "ig": "https://www.instant-gaming.com/es/15527-comprar-steam-no-rest-for-the-wicked-pc-juego-steam-europe/"
+ },
+ {
+  "id": "mewgenics",
+  "nombre": "Mewgenics",
+  "steam": 686060,
+  "ficha": "/requisitos/mewgenics/",
+  "ig": "https://www.instant-gaming.com/es/21410-comprar-steam-mewgenics-pc-steam/"
+ },
+ {
+  "id": "barotrauma",
+  "nombre": "Barotrauma",
+  "steam": 602960,
+  "ficha": "/requisitos/barotrauma/",
+  "ig": "https://www.instant-gaming.com/es/4793-comprar-steam-barotrauma-pc-mac-juego-steam/"
+ },
+ {
+  "id": "oneshot",
+  "nombre": "OneShot",
+  "steam": 420530,
+  "ficha": "/requisitos/oneshot/"
+ },
+ {
+  "id": "icarus",
+  "nombre": "ICARUS",
+  "steam": 1149460,
+  "ficha": "/requisitos/icarus/",
+  "ig": "https://www.instant-gaming.com/es/9082-comprar-steam-icarus-pc-juego-steam/"
+ },
+ {
+  "id": "chained-together",
+  "nombre": "Chained Together",
+  "steam": 2567870,
+  "ficha": "/requisitos/chained-together/",
+  "ig": "https://www.instant-gaming.com/es/17065-comprar-steam-chained-together-pc-steam/"
+ },
+ {
+  "id": "needy-girl-overdose",
+  "nombre": "NEEDY GIRL OVERDOSE",
+  "steam": 1451940,
+  "ficha": "/requisitos/needy-girl-overdose/",
+  "ig": "https://www.instant-gaming.com/es/23029-comprar-steam-needy-girl-overdose-pc-mac-steam/"
+ },
+ {
+  "id": "arma-reforger",
+  "nombre": "Arma Reforger",
+  "steam": 1874880,
+  "ficha": "/requisitos/arma-reforger/",
+  "ig": "https://www.instant-gaming.com/es/11273-comprar-steam-arma-reforger-pc-juego-steam/"
+ },
+ {
+  "id": "control-ultimate-edition",
+  "nombre": "CONTROL Ultimate Edition",
+  "steam": 870780,
+  "ficha": "/requisitos/control-ultimate-edition/",
+  "ig": "https://www.instant-gaming.com/es/7467-comprar-steam-control-ultimate-edition-ultimate-edition-pc-juego-steam-europe/"
+ },
+ {
+  "id": "payday-3",
+  "nombre": "PAYDAY 3",
+  "steam": 1272080,
+  "ficha": "/requisitos/payday-3/",
+  "ig": "https://www.instant-gaming.com/es/6442-comprar-steam-payday-3-pc-juego-steam/"
+ },
+ {
+  "id": "dragon-ball-sparking-zero",
+  "nombre": "DRAGON BALL: Sparking! ZERO",
+  "steam": 1790600,
+  "ficha": "/requisitos/dragon-ball-sparking-zero/",
+  "ig": "https://www.instant-gaming.com/es/15531-comprar-steam-dragon-ball-sparking-zero-pc-steam/"
+ },
+ {
+  "id": "tekken-8",
+  "nombre": "TEKKEN 8",
+  "steam": 1778820,
+  "ficha": "/requisitos/tekken-8/",
+  "ig": "https://www.instant-gaming.com/es/9579-comprar-steam-tekken-8-pc-juego-steam/"
+ },
+ {
+  "id": "code-vein",
+  "nombre": "CODE VEIN",
+  "steam": 678960,
+  "ficha": "/requisitos/code-vein/",
+  "ig": "https://www.instant-gaming.com/es/2041-comprar-steam-code-vein-pc-juego-steam/"
+ },
+ {
+  "id": "gtfo",
+  "nombre": "GTFO",
+  "steam": 493520,
+  "ficha": "/requisitos/gtfo/",
+  "ig": "https://www.instant-gaming.com/es/4524-comprar-steam-gtfo-pc-steam/"
+ },
+ {
+  "id": "dragon-ball-xenoverse-2",
+  "nombre": "DRAGON BALL XENOVERSE 2",
+  "steam": 454650,
+  "ficha": "/requisitos/dragon-ball-xenoverse-2/",
+  "ig": "https://www.instant-gaming.com/es/1444-comprar-steam-dragon-ball-xenoverse-2-pc-juego-steam/"
+ },
+ {
+  "id": "slime-rancher-2",
+  "nombre": "Slime Rancher 2",
+  "steam": 1657630,
+  "ficha": "/requisitos/slime-rancher-2/",
+  "ig": "https://www.instant-gaming.com/es/9021-comprar-steam-slime-rancher-2-pc-steam/"
+ },
+ {
+  "id": "abiotic-factor",
+  "nombre": "Abiotic Factor",
+  "steam": 427410,
+  "ficha": "/requisitos/abiotic-factor/",
+  "ig": "https://www.instant-gaming.com/es/16082-comprar-steam-abiotic-factor-pc-juego-steam/"
+ },
+ {
+  "id": "lords-of-the-fallen",
+  "nombre": "Lords of the Fallen",
+  "steam": 1501750,
+  "ficha": "/requisitos/lords-of-the-fallen/",
+  "ig": "https://www.instant-gaming.com/es/12715-comprar-steam-lords-of-the-fallen-pc-juego-steam-europe/"
+ },
+ {
+  "id": "car-mechanic-simulator-2021",
+  "nombre": "Car Mechanic Simulator 2021",
+  "steam": 1190000,
+  "ficha": "/requisitos/car-mechanic-simulator-2021/",
+  "ig": "https://www.instant-gaming.com/es/9381-comprar-steam-car-mechanic-simulator-2021-pc-steam/"
+ },
+ {
+  "id": "pragmata",
+  "nombre": "PRAGMATA",
+  "steam": 3357650,
+  "ficha": "/requisitos/pragmata/",
+  "ig": "https://www.instant-gaming.com/es/7112-comprar-steam-pragmata-pc-steam/"
+ },
+ {
+  "id": "far-far-west",
+  "nombre": "Far Far West",
+  "steam": 3124540,
+  "ficha": "/requisitos/far-far-west/",
+  "ig": "https://www.instant-gaming.com/es/20985-comprar-steam-far-far-west-pc-steam/"
+ },
+ {
+  "id": "phoenix-wright-ace-attorney-trilogy",
+  "nombre": "Phoenix Wright: Ace Attorney Trilogy",
+  "steam": 787480,
+  "ficha": "/requisitos/phoenix-wright-ace-attorney-trilogy/",
+  "ig": "https://www.instant-gaming.com/es/4331-comprar-steam-phoenix-wright-ace-attorney-trilogy-pc-steam/"
+ },
+ {
+  "id": "tainted-grail-the-fall-of-avalon",
+  "nombre": "Tainted Grail: The Fall of Avalon",
+  "steam": 1466060,
+  "ficha": "/requisitos/tainted-grail-the-fall-of-avalon/",
+  "ig": "https://www.instant-gaming.com/es/13658-comprar-steam-tainted-grail-the-fall-of-avalon-pc-steam/"
+ },
+ {
+  "id": "tom-clancys-the-division-2",
+  "nombre": "Tom Clancy's The Division 2",
+  "steam": 2221490,
+  "ficha": "/requisitos/tom-clancys-the-division-2/",
+  "ig": "https://www.instant-gaming.com/es/2467-comprar-ubisoft-connect-the-division-2-pc-ubisoft-connect/"
+ },
+ {
+  "id": "slay-the-princess-the-pristine-cut",
+  "nombre": "Slay the Princess: The Pristine Cut",
+  "steam": 1989270,
+  "ficha": "/requisitos/slay-the-princess-the-pristine-cut/",
+  "ig": "https://www.instant-gaming.com/es/15275-comprar-steam-slay-the-princess-pc-mac-juego-steam/"
+ },
+ {
+  "id": "dressmaker",
+  "nombre": "Dressmaker",
+  "steam": 4019220,
+  "ficha": "/requisitos/dressmaker/",
+  "ig": "https://www.instant-gaming.com/es/23000-comprar-steam-dressmaker-pc-mac-steam/"
+ },
+ {
+  "id": "broken-arrow",
+  "nombre": "Broken Arrow",
+  "steam": 1604270,
+  "ficha": "/requisitos/broken-arrow/",
+  "ig": "https://www.instant-gaming.com/es/19603-comprar-steam-broken-arrow-pc-steam/"
+ },
+ {
+  "id": "djmax-respect-v",
+  "nombre": "DJMAX RESPECT V",
+  "steam": 960170,
+  "ficha": "/requisitos/djmax-respect-v/",
+  "ig": "https://www.instant-gaming.com/es/6659-comprar-steam-djmax-respect-v-pc-juego-steam/"
+ },
+ {
+  "id": "europa-universalis-v",
+  "nombre": "Europa Universalis V",
+  "steam": 3450310,
+  "ficha": "/requisitos/europa-universalis-v/",
+  "ig": "https://www.instant-gaming.com/es/19292-comprar-steam-europa-universalis-v-pc-steam/"
+ },
+ {
+  "id": "star-wars-zero-company",
+  "nombre": "STAR WARS Zero Company",
+  "steam": 2075800,
+  "ficha": "/requisitos/star-wars-zero-company/",
+  "ig": "https://www.instant-gaming.com/es/19161-comprar-ea-app-star-wars-zero-company-pc-ea-app/"
+ },
+ {
+  "id": "the-blood-of-dawnwalker",
+  "nombre": "The Blood of Dawnwalker",
+  "steam": 3751260,
+  "ficha": "/requisitos/the-blood-of-dawnwalker/",
+  "ig": "https://www.instant-gaming.com/es/15628-comprar-steam-the-blood-of-dawnwalker-pc-steam/"
+ },
+ {
+  "id": "grounded-2",
+  "nombre": "Grounded 2",
+  "steam": 2661300,
+  "ficha": "/requisitos/grounded-2/",
+  "ig": "https://www.instant-gaming.com/es/19520-comprar-steam-grounded-2-pc-steam/"
+ },
+ {
+  "id": "sun-haven",
+  "nombre": "Sun Haven",
+  "steam": 1432860,
+  "ficha": "/requisitos/sun-haven/",
+  "ig": "https://www.instant-gaming.com/es/13778-comprar-steam-sun-haven-pc-juego-steam/"
+ },
+ {
+  "id": "cairn",
+  "nombre": "Cairn",
+  "steam": 1588550,
+  "ficha": "/requisitos/cairn/",
+  "ig": "https://www.instant-gaming.com/es/17424-comprar-steam-cairn-pc-steam/"
+ },
+ {
+  "id": "frostpunk-2",
+  "nombre": "Frostpunk 2",
+  "steam": 1601580,
+  "ficha": "/requisitos/frostpunk-2/",
+  "ig": "https://www.instant-gaming.com/es/9361-comprar-steam-frostpunk-2-pc-steam/"
+ },
+ {
+  "id": "bellwright",
+  "nombre": "Bellwright",
+  "steam": 1812450,
+  "ficha": "/requisitos/bellwright/",
+  "ig": "https://www.instant-gaming.com/es/15014-comprar-steam-bellwright-pc-juego-steam/"
+ },
+ {
+  "id": "onimusha-way-of-the-sword",
+  "nombre": "Onimusha: Way of the Sword",
+  "steam": 2638890,
+  "ficha": "/requisitos/onimusha-way-of-the-sword/",
+  "ig": "https://www.instant-gaming.com/es/7913-comprar-steam-onimusha-way-of-the-sword-pc-steam/"
+ },
+ {
+  "id": "queens-domain",
+  "nombre": "Queen's Domain",
+  "steam": 1799840,
+  "ficha": "/requisitos/queens-domain/",
+  "ig": "https://www.instant-gaming.com/es/21339-comprar-steam-queen-s-domain-pc-steam/"
+ },
+ {
+  "id": "iron-nest-heavy-turret-simulator",
+  "nombre": "IRON NEST: Heavy Turret Simulator",
+  "steam": 2950790,
+  "ficha": "/requisitos/iron-nest-heavy-turret-simulator/",
+  "ig": "https://www.instant-gaming.com/es/21900-comprar-steam-iron-nest-heavy-turret-simulator-pc-steam/"
+ },
+ {
+  "id": "one-piece-pirate-warriors-4",
+  "nombre": "ONE PIECE: PIRATE WARRIORS 4",
+  "steam": 1089090,
+  "ficha": "/requisitos/one-piece-pirate-warriors-4/",
+  "ig": "https://www.instant-gaming.com/es/5850-comprar-steam-one-piece-pirate-warriors-4-pc-juego-steam/"
+ },
+ {
+  "id": "house-flipper-2",
+  "nombre": "House Flipper 2",
+  "steam": 1190970,
+  "ficha": "/requisitos/house-flipper-2/",
+  "ig": "https://www.instant-gaming.com/es/10599-comprar-steam-house-flipper-2-pc-steam/"
+ },
+ {
+  "id": "escape-simulator",
+  "nombre": "Escape Simulator",
+  "steam": 1435790,
+  "ficha": "/requisitos/escape-simulator/",
+  "ig": "https://www.instant-gaming.com/es/9706-comprar-steam-escape-simulator-pc-mac-steam/"
+ },
+ {
+  "id": "digimon-story-time-stranger",
+  "nombre": "Digimon Story Time Stranger",
+  "steam": 1984270,
+  "ficha": "/requisitos/digimon-story-time-stranger/",
+  "ig": "https://www.instant-gaming.com/es/18750-comprar-steam-digimon-story-time-stranger-pc-steam/"
+ },
+ {
+  "id": "reanimal",
+  "nombre": "REANIMAL",
+  "steam": 2129530,
+  "ficha": "/requisitos/reanimal/",
+  "ig": "https://www.instant-gaming.com/es/17433-comprar-steam-reanimal-pc-steam/"
+ },
+ {
+  "id": "jojos-bizarre-adventure-all-star-battle-r",
+  "nombre": "JoJo's Bizarre Adventure: All-Star Battle R",
+  "steam": 1372110,
+  "ficha": "/requisitos/jojos-bizarre-adventure-all-star-battle-r/",
+  "ig": "https://www.instant-gaming.com/es/10579-comprar-steam-jojo-s-bizarre-adventure-all-star-battle-r-pc-juego-steam/"
+ },
+ {
+  "id": "borderlands-4",
+  "nombre": "Borderlands 4",
+  "steam": 1285190,
+  "ficha": "/requisitos/borderlands-4/"
+ },
+ {
+  "id": "dragon-ball-fighterz",
+  "nombre": "DRAGON BALL FighterZ",
+  "steam": 678950,
+  "ficha": "/requisitos/dragon-ball-fighterz/"
+ },
+ {
+  "id": "windrose",
+  "nombre": "Windrose",
+  "steam": 3041230,
+  "ficha": "/requisitos/windrose/"
+ },
+ {
+  "id": "remnant-from-the-ashes",
+  "nombre": "Remnant: From the Ashes",
+  "steam": 617290,
+  "ficha": "/requisitos/remnant-from-the-ashes/"
+ },
+ {
+  "id": "rematch",
+  "nombre": "REMATCH",
+  "steam": 2138720,
+  "ficha": "/requisitos/rematch/"
+ },
+ {
+  "id": "medieval-dynasty",
+  "nombre": "Medieval Dynasty",
+  "steam": 1129580,
+  "ficha": "/requisitos/medieval-dynasty/"
+ },
+ {
+  "id": "assassins-creed-syndicate",
+  "nombre": "Assassin's Creed Syndicate",
+  "steam": 368500,
+  "ficha": "/requisitos/assassins-creed-syndicate/"
+ },
+ {
+  "id": "inzoi",
+  "nombre": "inZOI",
+  "steam": 2456740,
+  "ficha": "/requisitos/inzoi/"
+ },
+ {
+  "id": "titan-quest-ii",
+  "nombre": "Titan Quest II",
+  "steam": 1154030,
+  "ficha": "/requisitos/titan-quest-ii/"
  }
 ]
