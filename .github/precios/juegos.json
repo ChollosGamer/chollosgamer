@@ -995,43 +995,50 @@
   "id": "ace-combat-8-wings-of-theve",
   "nombre": "Ace Combat 8: Wings of Theve",
   "steam": 2288340,
-  "ficha": "/requisitos/ace-combat-8-wings-of-theve/"
+  "ficha": "/requisitos/ace-combat-8-wings-of-theve/",
+  "ig": "https://www.instant-gaming.com/es/9408-comprar-steam-ace-combat-8-wings-of-theve-pc-steam/"
  },
  {
   "id": "armored-core-vi",
   "nombre": "Armored Core VI: Fires of Rubicon",
   "steam": 1888160,
-  "ficha": "/requisitos/armored-core-vi/"
+  "ficha": "/requisitos/armored-core-vi/",
+  "ig": "https://www.instant-gaming.com/es/13289-comprar-steam-armored-core-vi-fires-of-rubicon-pc-juego-steam-europe/"
  },
  {
   "id": "assassins-creed-black-flag-resynced",
   "nombre": "Assassin's Creed Black Flag Resynced",
   "steam": 3751950,
-  "ficha": "/requisitos/assassins-creed-black-flag-resynced/"
+  "ficha": "/requisitos/assassins-creed-black-flag-resynced/",
+  "ig": "https://www.instant-gaming.com/es/18993-comprar-ubisoft-connect-assassin-s-creed-black-flag-resynced-pc-ubisoft-connect/"
  },
  {
   "id": "assassins-creed-odyssey",
   "nombre": "Assassin's Creed Odyssey",
   "steam": 812140,
-  "ficha": "/requisitos/assassins-creed-odyssey/"
+  "ficha": "/requisitos/assassins-creed-odyssey/",
+  "ig": "https://www.instant-gaming.com/es/2648-comprar-ubisoft-connect-assassin-s-creed-odyssey-pc-juego-ubisoft-connect-europe/"
  },
  {
   "id": "assassins-creed-valhalla",
   "nombre": "Assassin's Creed Valhalla",
   "steam": 2208920,
-  "ficha": "/requisitos/assassins-creed-valhalla/"
+  "ficha": "/requisitos/assassins-creed-valhalla/",
+  "ig": "https://www.instant-gaming.com/es/6147-comprar-ubisoft-connect-assassin-s-creed-valhalla-pc-juego-ubisoft-connect-europe/"
  },
  {
   "id": "astroneer",
   "nombre": "Astroneer",
   "steam": 361420,
-  "ficha": "/requisitos/astroneer/"
+  "ficha": "/requisitos/astroneer/",
+  "ig": "https://www.instant-gaming.com/es/3298-comprar-steam-astroneer-pc-juego-steam/"
  },
  {
   "id": "bioshock",
   "nombre": "BioShock",
   "steam": 7670,
-  "ficha": "/requisitos/bioshock/"
+  "ficha": "/requisitos/bioshock/",
+  "ig": "https://www.instant-gaming.com/es/8279-comprar-steam-bioshock-remastered-pc-mac-steam/"
  },
  {
   "id": "bioshock-infinite",
@@ -1043,37 +1050,43 @@
   "id": "dave-the-diver",
   "nombre": "Dave the Diver",
   "steam": 1868140,
-  "ficha": "/requisitos/dave-the-diver/"
+  "ficha": "/requisitos/dave-the-diver/",
+  "ig": "https://www.instant-gaming.com/es/14242-comprar-steam-dave-the-diver-pc-mac-juego-steam-europe-us-canada/"
  },
  {
   "id": "enshrouded",
   "nombre": "Enshrouded",
   "steam": 1203620,
-  "ficha": "/requisitos/enshrouded/"
+  "ficha": "/requisitos/enshrouded/",
+  "ig": "https://www.instant-gaming.com/es/14129-comprar-steam-enshrouded-pc-steam/"
  },
  {
   "id": "gothic-1-remake",
   "nombre": "Gothic 1 Remake",
   "steam": 1297900,
-  "ficha": "/requisitos/gothic-1-remake/"
+  "ficha": "/requisitos/gothic-1-remake/",
+  "ig": "https://www.instant-gaming.com/es/6518-comprar-steam-gothic-1-remake-pc-steam/"
  },
  {
   "id": "guilty-gear-strive",
   "nombre": "Guilty Gear -Strive-",
   "steam": 1384160,
-  "ficha": "/requisitos/guilty-gear-strive/"
+  "ficha": "/requisitos/guilty-gear-strive/",
+  "ig": "https://www.instant-gaming.com/es/6948-comprar-steam-guilty-gear-strive-pc-steam/"
  },
  {
   "id": "remnant-ii",
   "nombre": "Remnant II",
   "steam": 1282100,
-  "ficha": "/requisitos/remnant-ii/"
+  "ficha": "/requisitos/remnant-ii/",
+  "ig": "https://www.instant-gaming.com/es/13288-comprar-steam-remnant-2-pc-juego-steam-europe-us-canada/"
  },
  {
   "id": "runescape-dragonwilds",
   "nombre": "RuneScape: Dragonwilds",
   "steam": 1374490,
-  "ficha": "/requisitos/runescape-dragonwilds/"
+  "ficha": "/requisitos/runescape-dragonwilds/",
+  "ig": "https://www.instant-gaming.com/es/19005-comprar-steam-runescape-dragonwilds-pc-steam/"
  },
  {
   "id": "russian-fishing-4",
@@ -1091,19 +1104,22 @@
   "id": "spyro-reignited-trilogy",
   "nombre": "Spyro Reignited Trilogy",
   "steam": 996580,
-  "ficha": "/requisitos/spyro-reignited-trilogy/"
+  "ficha": "/requisitos/spyro-reignited-trilogy/",
+  "ig": "https://www.instant-gaming.com/es/5278-comprar-steam-spyro-reignited-trilogy-reignited-trilogy-pc-juego-steam/"
  },
  {
   "id": "stalker-2-heart-of-chornobyl",
   "nombre": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
   "steam": 1643320,
-  "ficha": "/requisitos/stalker-2-heart-of-chornobyl/"
+  "ficha": "/requisitos/stalker-2-heart-of-chornobyl/",
+  "ig": "https://www.instant-gaming.com/es/5376-comprar-steam-s-t-a-l-k-e-r-2-heart-of-chornobyl-pc-juego-steam-europe/"
  },
  {
   "id": "witchfire",
   "nombre": "Witchfire",
   "steam": 3156770,
-  "ficha": "/requisitos/witchfire/"
+  "ficha": "/requisitos/witchfire/",
+  "ig": "https://www.instant-gaming.com/es/6344-comprar-witchfire-pc-juego/"
  },
  {
   "id": "call-of-duty",
