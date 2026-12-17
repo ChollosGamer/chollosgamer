@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T18:25:43+00:00",
+ "actualizado": "2026-12-17T18:57:20+00:00",
  "minimo_descuento": 50,
  "orden": "popularidad (número de reseñas en Steam)",
  "candidatos": [
@@ -57,7 +57,9 @@
    "positivas": 87,
    "minimo_apuntado_antes": 17.99,
    "iguala_o_baja_el_minimo_apuntado": true,
-   "ig_url": "https://www.instant-gaming.com/es/840-comprar-gog-com-cyberpunk-2077-pc-juego-gog-com/"
+   "ig_url": "https://www.instant-gaming.com/es/840-comprar-gog-com-cyberpunk-2077-pc-juego-gog-com/",
+   "ig_precio": 33.6,
+   "ig_en_stock": true
   },
   {
    "appid": "1174180",
@@ -183,7 +185,7 @@
    "precio_inicial": 47.99,
    "precio_final": 21.59,
    "steam": "https://store.steampowered.com/app/221100/",
-   "resenas": 392569,
+   "resenas": 392574,
    "positivas": 78,
    "minimo_apuntado_antes": 21.59,
    "iguala_o_baja_el_minimo_apuntado": true,
@@ -198,7 +200,7 @@
    "precio_inicial": 14.99,
    "precio_final": 4.94,
    "steam": "https://store.steampowered.com/app/322330/",
-   "resenas": 383679,
+   "resenas": 383681,
    "positivas": 94,
    "minimo_apuntado_antes": 14.99,
    "iguala_o_baja_el_minimo_apuntado": true,
@@ -300,7 +302,9 @@
    "positivas": 62,
    "minimo_apuntado_antes": 69.99,
    "iguala_o_baja_el_minimo_apuntado": true,
-   "ig_url": "https://www.instant-gaming.com/es/17306-comprar-ea-app-battlefield-6-pc-ea-app/"
+   "ig_url": "https://www.instant-gaming.com/es/17306-comprar-ea-app-battlefield-6-pc-ea-app/",
+   "ig_precio": 40.67,
+   "ig_en_stock": true
   },
   {
    "appid": "548430",
@@ -371,7 +375,9 @@
    "positivas": 89,
    "minimo_apuntado_antes": 59.99,
    "iguala_o_baja_el_minimo_apuntado": true,
-   "ig_url": "https://www.instant-gaming.com/es/7072-comprar-steam-hogwarts-legacy-pc-juego-steam-europe-us-canada/"
+   "ig_url": "https://www.instant-gaming.com/es/7072-comprar-steam-hogwarts-legacy-pc-juego-steam-europe-us-canada/",
+   "ig_precio": 5.45,
+   "ig_en_stock": true
   },
   {
    "appid": "289070",
@@ -380,7 +386,7 @@
    "precio_inicial": 59.99,
    "precio_final": 5.99,
    "steam": "https://store.steampowered.com/app/289070/",
-   "resenas": 278664,
+   "resenas": 278665,
    "positivas": 86,
    "minimo_apuntado_antes": 59.99,
    "iguala_o_baja_el_minimo_apuntado": true,
@@ -457,7 +463,9 @@
    "positivas": 85,
    "minimo_apuntado_antes": 14.99,
    "iguala_o_baja_el_minimo_apuntado": true,
-   "ig_url": "https://www.instant-gaming.com/es/4211-comprar-rockstar-grand-theft-auto-v-enhanced-pc-rockstar/"
+   "ig_url": "https://www.instant-gaming.com/es/4211-comprar-rockstar-grand-theft-auto-v-enhanced-pc-rockstar/",
+   "ig_precio": 10.48,
+   "ig_en_stock": true
   },
   {
    "appid": "632360",
@@ -608,7 +616,7 @@
    "precio_inicial": 19.5,
    "precio_final": 2.92,
    "steam": "https://store.steampowered.com/app/518790/",
-   "resenas": 173852,
+   "resenas": 173863,
    "positivas": 89,
    "minimo_apuntado_antes": 2.92,
    "iguala_o_baja_el_minimo_apuntado": true,
@@ -623,7 +631,7 @@
    "precio_inicial": 19.99,
    "precio_final": 4.99,
    "steam": "https://store.steampowered.com/app/270880/",
-   "resenas": 169266,
+   "resenas": 169271,
    "positivas": 96,
    "ig_url": "https://www.instant-gaming.com/es/897-comprar-steam-american-truck-simulator-pc-mac-juego-steam-europe-us-canada/",
    "ig_precio": 9.73,
@@ -1986,7 +1994,9 @@
    "positivas": 87,
    "minimo_apuntado_antes": 16.99,
    "iguala_o_baja_el_minimo_apuntado": true,
-   "ig_url": "https://www.instant-gaming.com/es/12451-comprar-steam-sea-of-stars-pc-juego-steam/"
+   "ig_url": "https://www.instant-gaming.com/es/12451-comprar-steam-sea-of-stars-pc-juego-steam/",
+   "ig_precio": 6.2,
+   "ig_en_stock": false
   },
   {
    "appid": "2753900",
