@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T19:27:34+00:00",
+ "actualizado": "2026-12-17T20:17:59+00:00",
  "minimo_descuento": 50,
  "orden": "popularidad (número de reseñas en Steam)",
  "candidatos": [
@@ -128,7 +128,7 @@
    "precio_inicial": 19.99,
    "precio_final": 7.99,
    "steam": "https://store.steampowered.com/app/381210/",
-   "resenas": 682584,
+   "resenas": 682519,
    "positivas": 78,
    "minimo_apuntado_antes": 7.99,
    "iguala_o_baja_el_minimo_apuntado": true,
@@ -1535,7 +1535,7 @@
    "precio_inicial": 69.99,
    "precio_final": 34.99,
    "steam": "https://store.steampowered.com/app/1295660/",
-   "resenas": 46198,
+   "resenas": 46199,
    "positivas": 48,
    "minimo_apuntado_antes": 69.99,
    "iguala_o_baja_el_minimo_apuntado": true,
@@ -1583,7 +1583,7 @@
    "precio_inicial": 59.99,
    "precio_final": 5.99,
    "steam": "https://store.steampowered.com/app/2208920/",
-   "resenas": 42912,
+   "resenas": 42936,
    "positivas": 70,
    "ig_url": "https://www.instant-gaming.com/es/6147-comprar-ubisoft-connect-assassin-s-creed-valhalla-pc-juego-ubisoft-connect-europe/",
    "ig_precio": 10.59,
@@ -1978,7 +1978,7 @@
    "precio_inicial": 59.99,
    "precio_final": 29.99,
    "steam": "https://store.steampowered.com/app/2958130/",
-   "resenas": 12543,
+   "resenas": 12545,
    "positivas": 93,
    "minimo_apuntado_antes": 29.99,
    "iguala_o_baja_el_minimo_apuntado": true
