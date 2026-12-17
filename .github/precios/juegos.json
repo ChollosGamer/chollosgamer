@@ -990,5 +990,125 @@
   "steam": 4435490,
   "ficha": "/requisitos/call-of-duty-modern-warfare-4/",
   "ig": "https://www.instant-gaming.com/es/16809-comprar-xbox-series-x-s-call-of-duty-modern-warfare-4-xbox-series-x-s-pc-microsoft-store/"
+ },
+ {
+  "id": "ace-combat-8-wings-of-theve",
+  "nombre": "Ace Combat 8: Wings of Theve",
+  "steam": 2288340,
+  "ficha": "/requisitos/ace-combat-8-wings-of-theve/"
+ },
+ {
+  "id": "armored-core-vi",
+  "nombre": "Armored Core VI: Fires of Rubicon",
+  "steam": 1888160,
+  "ficha": "/requisitos/armored-core-vi/"
+ },
+ {
+  "id": "assassins-creed-black-flag-resynced",
+  "nombre": "Assassin's Creed Black Flag Resynced",
+  "steam": 3751950,
+  "ficha": "/requisitos/assassins-creed-black-flag-resynced/"
+ },
+ {
+  "id": "assassins-creed-odyssey",
+  "nombre": "Assassin's Creed Odyssey",
+  "steam": 812140,
+  "ficha": "/requisitos/assassins-creed-odyssey/"
+ },
+ {
+  "id": "assassins-creed-valhalla",
+  "nombre": "Assassin's Creed Valhalla",
+  "steam": 2208920,
+  "ficha": "/requisitos/assassins-creed-valhalla/"
+ },
+ {
+  "id": "astroneer",
+  "nombre": "Astroneer",
+  "steam": 361420,
+  "ficha": "/requisitos/astroneer/"
+ },
+ {
+  "id": "bioshock",
+  "nombre": "BioShock",
+  "steam": 7670,
+  "ficha": "/requisitos/bioshock/"
+ },
+ {
+  "id": "bioshock-infinite",
+  "nombre": "BioShock Infinite",
+  "steam": 8870,
+  "ficha": "/requisitos/bioshock-infinite/"
+ },
+ {
+  "id": "dave-the-diver",
+  "nombre": "Dave the Diver",
+  "steam": 1868140,
+  "ficha": "/requisitos/dave-the-diver/"
+ },
+ {
+  "id": "enshrouded",
+  "nombre": "Enshrouded",
+  "steam": 1203620,
+  "ficha": "/requisitos/enshrouded/"
+ },
+ {
+  "id": "gothic-1-remake",
+  "nombre": "Gothic 1 Remake",
+  "steam": 1297900,
+  "ficha": "/requisitos/gothic-1-remake/"
+ },
+ {
+  "id": "guilty-gear-strive",
+  "nombre": "Guilty Gear -Strive-",
+  "steam": 1384160,
+  "ficha": "/requisitos/guilty-gear-strive/"
+ },
+ {
+  "id": "remnant-ii",
+  "nombre": "Remnant II",
+  "steam": 1282100,
+  "ficha": "/requisitos/remnant-ii/"
+ },
+ {
+  "id": "runescape-dragonwilds",
+  "nombre": "RuneScape: Dragonwilds",
+  "steam": 1374490,
+  "ficha": "/requisitos/runescape-dragonwilds/"
+ },
+ {
+  "id": "russian-fishing-4",
+  "nombre": "Russian Fishing 4",
+  "steam": 766570,
+  "ficha": "/requisitos/russian-fishing-4/"
+ },
+ {
+  "id": "sea-of-thieves",
+  "nombre": "Sea of Thieves",
+  "steam": 1172620,
+  "ficha": "/requisitos/sea-of-thieves/"
+ },
+ {
+  "id": "spyro-reignited-trilogy",
+  "nombre": "Spyro Reignited Trilogy",
+  "steam": 996580,
+  "ficha": "/requisitos/spyro-reignited-trilogy/"
+ },
+ {
+  "id": "stalker-2-heart-of-chornobyl",
+  "nombre": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+  "steam": 1643320,
+  "ficha": "/requisitos/stalker-2-heart-of-chornobyl/"
+ },
+ {
+  "id": "witchfire",
+  "nombre": "Witchfire",
+  "steam": 3156770,
+  "ficha": "/requisitos/witchfire/"
+ },
+ {
+  "id": "call-of-duty",
+  "nombre": "Call of Duty",
+  "steam": 1938090,
+  "ficha": "/requisitos/call-of-duty/"
  }
 ]
