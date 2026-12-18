@@ -2,10 +2,10 @@
 """Comprobador de precios de las ofertas (portada, /pc/ y mínimos históricos).
 
 Lee cada tarjeta con data-caduca que siga viva, pide el precio de hoy a Steam (API
-pública appdetails) y a Instant Gaming (su ficha, sin el enlace de afiliado) y lo
+pública appdetails) y a Instant Gaming y Loaded (su ficha, sin el enlace de afiliado) y lo
 compara con lo que pone la web. No cambia ninguna página: escribe
 datos/ofertas-estado.json para que el repaso diario solo mire lo que ha cambiado.
-La reventa no se comprueba aquí (hay que mirarla con navegador).
+También lee Loaded (JSON-LD de su ficha). La reventa y Eneba/Kinguin no se comprueban aquí.
 
 Uso:
   python3 .github/comprobador/ofertas.py
@@ -21,7 +21,9 @@ import time
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "..", "precios"))
-from precios import MADRID, RAIZ, euros, precio_ig, precios_steam  # noqa: E402
+import urllib.error  # noqa: E402
+import urllib.parse  # noqa: E402
+from precios import MADRID, RAIZ, euros, pedir, precio_ig, precios_steam  # noqa: E402
 
 PAGINAS = ["index.html", "pc/index.html", "minimos-historicos/index.html"]
 SALIDA = os.path.join(RAIZ, "datos", "ofertas-estado.json")
@@ -33,6 +35,33 @@ RE_FILA = re.compile(r'<div class="precio-fila ([^"]*)">(.*?)</div>', re.S)
 def centimos(fila):
     m = re.search(r"<strong>\s*([0-9.]+),(\d\d)\s*€", fila)
     return int(m.group(1).replace(".", "")) * 100 + int(m.group(2)) if m else None
+
+
+def precio_loaded(url):
+    """(céntimos, hay_stock) o None, leído del JSON-LD de la ficha de Loaded.
+    Lanza PermissionError si nos bloquean."""
+    try:
+        _, txt = pedir(url)
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429, 503):
+            raise PermissionError(e.code)
+        return None
+    for bloque in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', txt, re.S):
+        try:
+            datos = json.loads(bloque)
+        except ValueError:
+            continue
+        for d in (datos if isinstance(datos, list) else [datos]):
+            if not isinstance(d, dict) or d.get("@type") != "Product":
+                continue
+            of = d.get("offers")
+            of = of[0] if isinstance(of, list) and of else of
+            if isinstance(of, dict) and of.get("price") is not None:
+                stock = str(of.get("availability", "InStock")).endswith("InStock")
+                return int(round(float(of["price"]) * 100)), stock
+    if "challenge-platform" in txt or "cf-chl" in txt or "Just a moment" in txt:
+        raise PermissionError("control")
+    return None
 
 
 def tarjetas(ahora):
@@ -55,7 +84,8 @@ def tarjetas(ahora):
             t = out.setdefault(app.group(1), {
                 "juego": html.unescape(re.sub("<[^>]+>", "", titulo.group(1))).strip(),
                 "steam": int(app.group(1)), "caduca": m.group(1), "paginas": [],
-                "web_steam": None, "web_ig": None, "ig_url": None})
+                "web_steam": None, "web_ig": None, "ig_url": None,
+                "web_lo": None, "lo_url": None})
             t["paginas"].append(pagina)
             for clases, fila in RE_FILA.findall(bloque):
                 if "precio-oficial" in clases:
@@ -64,6 +94,10 @@ def tarjetas(ahora):
                     url = re.search(r'href="(https://www\.instant-gaming\.com/[^"?]+)', fila)
                     if url:
                         t["ig_url"], t["web_ig"] = url.group(1), centimos(fila)
+                    lo = re.search(r'href="https://go\.loaded\.com/[^"]*?u=([^"&]+)', fila)
+                    if lo:
+                        t["lo_url"] = urllib.parse.unquote(html.unescape(lo.group(1)))
+                        t["web_lo"] = centimos(fila)
     return list(out.values())
 
 
@@ -71,6 +105,7 @@ def comprobar(lista):
     """Añade a cada tarjeta los precios de hoy y la lista de avisos."""
     steam = precios_steam(lista)
     bloqueado = False
+    bloqueado_lo = False
     for t in lista:
         avisos = []
         s = steam.get(str(t["steam"]))
@@ -101,6 +136,25 @@ def comprobar(lista):
             time.sleep(3)
         if t["ig_url"] and bloqueado and "hoy_ig" not in t:
             avisos.append("Instant Gaming: sin comprobar (bloqueo)")
+        if t["lo_url"] and not bloqueado_lo:
+            try:
+                r = precio_loaded(t["lo_url"])
+                if not r:
+                    avisos.append("Loaded: no se ha podido leer el precio")
+                else:
+                    t["hoy_lo"], stock = r
+                    if not stock:
+                        avisos.append("Loaded: agotado")
+                    elif t["web_lo"] and r[0] != t["web_lo"]:
+                        avisos.append(f"Loaded: la web dice {euros(t['web_lo'])} y hoy está a {euros(r[0])}")
+            except PermissionError as e:
+                bloqueado_lo = True
+                print(f"Loaded nos ha parado ({e}): no pido más hoy.")
+            except Exception as e:
+                avisos.append(f"Loaded: fallo al pedir la ficha ({type(e).__name__})")
+            time.sleep(3)
+        if t["lo_url"] and bloqueado_lo and "hoy_lo" not in t:
+            avisos.append("Loaded: sin comprobar (bloqueo)")
         t["avisos"] = avisos
     return lista
 
