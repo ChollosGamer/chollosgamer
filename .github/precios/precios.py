@@ -252,6 +252,24 @@ def minimo(g, col):
     return min(pts) if pts else None
 
 
+OFFSETS_REL = (1, 13, 41, 97)
+TODOS = []   # lista de juegos (se rellena en main) para el bloque «Juegos parecidos»
+
+
+def relacionados(j):
+    """6 enlaces distintos por ficha (reparto circular: cada ficha recibe enlaces de otras)."""
+    ids = [x["id"] for x in TODOS]
+    if j["id"] not in ids:
+        return ""
+    i, n, res = ids.index(j["id"]), len(ids), []
+    for o in OFFSETS_REL:
+        for k in ((i + o) % n, (i - o) % n):
+            if k != i and k not in res and len(res) < 6:
+                res.append(k)
+    lis = "".join(f'<li><a href="/precios/{TODOS[k]["id"]}/">Precio de {esc(TODOS[k]["nombre"])}</a></li>' for k in res)
+    return f'<section class="ficha-bloque"><h2 class="titulo-seccion">Otros juegos que vigilamos</h2><ul>{lis}</ul></section>'
+
+
 def pagina_juego(j, g, hoy, desde):
     sp, ip = vigente(g, hoy)
     nombre = j["nombre"]
@@ -394,6 +412,7 @@ def pagina_juego(j, g, hoy, desde):
       <h2 class="titulo-seccion" id="titulo-mas">Más para ahorrar</h2>
       <p class="pr-enlaces"><a class="lm-enlace" href="/precios/">Precios de todos los juegos</a> <a class="lm-enlace" href="/pc/#ofertas">Ofertas de PC de esta semana</a> <a class="lm-enlace" href="/minimos-historicos/">Mínimos históricos</a></p>
     </section>
+    {relacionados(j)}
   </main>
 {pie}"""
 
@@ -543,6 +562,10 @@ def main():
         json.dump(datos, fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     hoy_datos = datos["actualizado"][:10]
     con_pagina = []
+    def tiene_pagina(x):
+        sp0 = datos["juegos"].get(x["id"], {}).get("steam")
+        return bool(sp0) and not sp0.get("gratis")
+    TODOS[:] = [x for x in juegos if tiene_pagina(x)]
     for j in juegos:
         g = datos["juegos"].get(j["id"], {})
         sp = g.get("steam")
