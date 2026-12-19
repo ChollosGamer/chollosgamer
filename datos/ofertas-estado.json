@@ -1,8 +1,157 @@
 {
- "comprobado": "2026-12-18T08:57+01:00",
- "ofertas": 24,
- "con_avisos": 18,
+ "comprobado": "2026-12-19T07:56+01:00",
+ "ofertas": 34,
+ "con_avisos": 16,
  "detalle": [
+  {
+   "juego": "Slime Rancher",
+   "steam": 433340,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 189,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 189,
+   "avisos": []
+  },
+  {
+   "juego": "Outlast",
+   "steam": 238320,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 147,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 147,
+   "avisos": []
+  },
+  {
+   "juego": "Detroit: Become Human",
+   "steam": 1222140,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 399,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 399,
+   "avisos": []
+  },
+  {
+   "juego": "INSIDE",
+   "steam": 304430,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 229,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 229,
+   "avisos": []
+  },
+  {
+   "juego": "People Playground",
+   "steam": 1118200,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 81,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 81,
+   "avisos": []
+  },
+  {
+   "juego": "POSTAL 2",
+   "steam": 223470,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 97,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 97,
+   "avisos": []
+  },
+  {
+   "juego": "Warhammer 40,000: Rogue Trader",
+   "steam": 2186680,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 1249,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 1249,
+   "avisos": []
+  },
+  {
+   "juego": "DREDGE",
+   "steam": 1562430,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 999,
+   "web_ig": 529,
+   "ig_url": "https://www.instant-gaming.com/es/13688-comprar-steam-dredge-pc-juego-steam/",
+   "hoy_steam": 999,
+   "hoy_ig": 565,
+   "avisos": [
+    "Instant Gaming: la web dice 5,29 € y hoy está a 5,65 €"
+   ]
+  },
+  {
+   "juego": "Dead Cells",
+   "steam": 588650,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 1249,
+   "web_ig": 489,
+   "ig_url": "https://www.instant-gaming.com/es/2090-comprar-steam-dead-cells-pc-mac-juego-steam-europe-us-canada/",
+   "hoy_steam": 1249,
+   "hoy_ig": 523,
+   "avisos": [
+    "Instant Gaming: la web dice 4,89 € y hoy está a 5,23 €"
+   ]
+  },
+  {
+   "juego": "Victoria 3",
+   "steam": 529340,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 1499,
+   "web_ig": 1129,
+   "ig_url": "https://www.instant-gaming.com/es/8877-comprar-steam-victoria-3-pc-mac-steam/",
+   "hoy_steam": 1499,
+   "hoy_ig": 1207,
+   "avisos": [
+    "Instant Gaming: la web dice 11,29 € y hoy está a 12,07 €"
+   ]
+  },
   {
    "juego": "Barotrauma",
    "steam": 602960,
@@ -43,13 +192,10 @@
     "pc/index.html"
    ],
    "web_steam": 2699,
-   "web_ig": 1849,
-   "ig_url": "https://www.instant-gaming.com/es/17430-comprar-steam-dying-light-the-beast-pc-steam/",
+   "web_ig": null,
+   "ig_url": null,
    "hoy_steam": 2699,
-   "hoy_ig": 1978,
-   "avisos": [
-    "Instant Gaming: la web dice 18,49 € y hoy está a 19,78 €"
-   ]
+   "avisos": []
   },
   {
    "juego": "Monster Hunter Rise",
@@ -63,9 +209,9 @@
    "web_ig": 369,
    "ig_url": "https://www.instant-gaming.com/es/7893-comprar-steam-monster-hunter-rise-pc-juego-steam-europe/",
    "hoy_steam": 799,
-   "hoy_ig": 395,
+   "hoy_ig": 394,
    "avisos": [
-    "Instant Gaming: la web dice 3,69 € y hoy está a 3,95 €"
+    "Instant Gaming: la web dice 3,69 € y hoy está a 3,94 €"
    ]
   },
   {
@@ -108,13 +254,10 @@
     "pc/index.html"
    ],
    "web_steam": 2024,
-   "web_ig": 659,
-   "ig_url": "https://www.instant-gaming.com/es/9361-comprar-steam-frostpunk-2-pc-steam/",
+   "web_ig": null,
+   "ig_url": null,
    "hoy_steam": 2024,
-   "hoy_ig": 705,
-   "avisos": [
-    "Instant Gaming: la web dice 6,59 € y hoy está a 7,05 €"
-   ]
+   "avisos": []
   },
   {
    "juego": "Marvel's Spider-Man Remastered",
@@ -122,16 +265,14 @@
    "caduca": "2027-01-04T19:00:00+01:00",
    "paginas": [
     "index.html",
-    "pc/index.html"
+    "pc/index.html",
+    "minimos-historicos/index.html"
    ],
    "web_steam": 2399,
-   "web_ig": 1689,
-   "ig_url": "https://www.instant-gaming.com/es/11907-comprar-steam-marvel-s-spider-man-remastered-pc-juego-steam/",
+   "web_ig": null,
+   "ig_url": null,
    "hoy_steam": 2399,
-   "hoy_ig": 1806,
-   "avisos": [
-    "Instant Gaming: la web dice 16,89 € y hoy está a 18,06 €"
-   ]
+   "avisos": []
   },
   {
    "juego": "The Last of Us Parte I",
@@ -139,15 +280,16 @@
    "caduca": "2027-01-04T19:00:00+01:00",
    "paginas": [
     "index.html",
-    "pc/index.html"
+    "pc/index.html",
+    "minimos-historicos/index.html"
    ],
    "web_steam": 2999,
    "web_ig": 2149,
    "ig_url": "https://www.instant-gaming.com/es/13298-comprar-steam-the-last-of-us-part-i-pc-juego-steam-europe/",
    "hoy_steam": 2999,
-   "hoy_ig": 2298,
+   "hoy_ig": 2297,
    "avisos": [
-    "Instant Gaming: la web dice 21,49 € y hoy está a 22,98 €"
+    "Instant Gaming: la web dice 21,49 € y hoy está a 22,97 €"
    ]
   },
   {
@@ -156,16 +298,14 @@
    "caduca": "2027-01-04T19:00:00+01:00",
    "paginas": [
     "index.html",
-    "pc/index.html"
+    "pc/index.html",
+    "minimos-historicos/index.html"
    ],
    "web_steam": 2999,
-   "web_ig": 2269,
-   "ig_url": "https://www.instant-gaming.com/es/9093-comprar-steam-ghost-of-tsushima-director-s-cut-pc-steam/",
+   "web_ig": null,
+   "ig_url": null,
    "hoy_steam": 2999,
-   "hoy_ig": 2427,
-   "avisos": [
-    "Instant Gaming: la web dice 22,69 € y hoy está a 24,27 €"
-   ]
+   "avisos": []
   },
   {
    "juego": "Street Fighter 6",
@@ -190,7 +330,8 @@
    "caduca": "2027-01-04T19:00:00+01:00",
    "paginas": [
     "index.html",
-    "pc/index.html"
+    "pc/index.html",
+    "minimos-historicos/index.html"
    ],
    "web_steam": 999,
    "web_ig": 709,
@@ -207,16 +348,14 @@
    "caduca": "2027-01-04T19:00:00+01:00",
    "paginas": [
     "index.html",
-    "pc/index.html"
+    "pc/index.html",
+    "minimos-historicos/index.html"
    ],
    "web_steam": 1999,
-   "web_ig": 1569,
-   "ig_url": "https://www.instant-gaming.com/es/7325-comprar-steam-god-of-war-pc-juego-steam-europe/",
+   "web_ig": null,
+   "ig_url": null,
    "hoy_steam": 1999,
-   "hoy_ig": 1678,
-   "avisos": [
-    "Instant Gaming: la web dice 15,69 € y hoy está a 16,78 €"
-   ]
+   "avisos": []
   },
   {
    "juego": "Dave the Diver",
@@ -247,9 +386,9 @@
    "web_ig": 1019,
    "ig_url": "https://www.instant-gaming.com/es/991-comprar-steam-stellaris-pc-mac-steam/",
    "hoy_steam": 499,
-   "hoy_ig": 1090,
+   "hoy_ig": 1089,
    "avisos": [
-    "Instant Gaming: agotado"
+    "Instant Gaming: la web dice 10,19 € y hoy está a 10,89 €"
    ]
   },
   {
@@ -295,9 +434,9 @@
    "web_ig": 309,
    "ig_url": "https://www.instant-gaming.com/es/8003-comprar-steam-celeste-pc-mac-juego-steam/",
    "hoy_steam": 474,
-   "hoy_ig": 330,
+   "hoy_ig": 320,
    "avisos": [
-    "Instant Gaming: la web dice 3,09 € y hoy está a 3,30 €"
+    "Instant Gaming: la web dice 3,09 € y hoy está a 3,20 €"
    ]
   },
   {
@@ -360,9 +499,9 @@
    "web_ig": 1299,
    "ig_url": "https://www.instant-gaming.com/es/5679-comprar-rockstar-red-dead-redemption-2-pc-juego-rockstar/",
    "hoy_steam": 1499,
-   "hoy_ig": 1389,
+   "hoy_ig": 1388,
    "avisos": [
-    "Instant Gaming: la web dice 12,99 € y hoy está a 13,89 €"
+    "Instant Gaming: la web dice 12,99 € y hoy está a 13,88 €"
    ]
   },
   {
@@ -377,9 +516,9 @@
    "web_ig": 1449,
    "ig_url": "https://www.instant-gaming.com/es/1497-comprar-gog-com-the-witcher-3-wild-hunt-remastered-pc-gog-com/",
    "hoy_steam": 1999,
-   "hoy_ig": 1550,
+   "hoy_ig": 1549,
    "avisos": [
-    "Instant Gaming: la web dice 14,49 € y hoy está a 15,50 €"
+    "Instant Gaming: la web dice 14,49 € y hoy está a 15,49 €"
    ]
   },
   {
