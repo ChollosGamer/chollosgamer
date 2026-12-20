@@ -1,7 +1,7 @@
 {
- "comprobado": "2026-12-19T08:42+01:00",
+ "comprobado": "2026-12-20T07:56+01:00",
  "ofertas": 34,
- "con_avisos": 16,
+ "con_avisos": 14,
  "detalle": [
   {
    "juego": "Slime Rancher",
@@ -115,7 +115,7 @@
    "hoy_steam": 999,
    "hoy_ig": 565,
    "avisos": [
-    "Instant Gaming: la web dice 5,29 € y hoy está a 5,65 €"
+    "Instant Gaming: agotado"
    ]
   },
   {
@@ -237,13 +237,10 @@
     "pc/index.html"
    ],
    "web_steam": 1699,
-   "web_ig": 579,
-   "ig_url": "https://www.instant-gaming.com/es/12451-comprar-steam-sea-of-stars-pc-juego-steam/",
+   "web_ig": null,
+   "ig_url": null,
    "hoy_steam": 1699,
-   "hoy_ig": 619,
-   "avisos": [
-    "Instant Gaming: agotado"
-   ]
+   "avisos": []
   },
   {
    "juego": "Frostpunk 2",
@@ -434,10 +431,8 @@
    "web_ig": 309,
    "ig_url": "https://www.instant-gaming.com/es/8003-comprar-steam-celeste-pc-mac-juego-steam/",
    "hoy_steam": 474,
-   "hoy_ig": 320,
-   "avisos": [
-    "Instant Gaming: la web dice 3,09 € y hoy está a 3,20 €"
-   ]
+   "hoy_ig": 309,
+   "avisos": []
   },
   {
    "juego": "It Takes Two",
