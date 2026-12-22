@@ -5,6 +5,7 @@ tienda oficial, tienda de claves afiliada y reventa.
 """
 import datetime as dt
 import html
+import json
 import re
 import urllib.parse
 
@@ -271,6 +272,22 @@ def nueva(j, s, o, fin, imagen):
           {_sin_comprobar()}
           <a class="boton boton-principal boton-oferta-steam" href="{url}" target="_blank" rel="noopener noreferrer">Ver en Steam ↗</a>
         </div>'''
+
+
+def poner_lista(s):
+    """La lista de ofertas de los datos estructurados (ItemList), con los juegos que hay de verdad en la página."""
+    def cambio(m):
+        d = json.loads(m.group(2))
+        lista = d.get("mainEntity") or {}
+        if lista.get("@type") != "ItemList" or not lista.get("itemListElement"):
+            return m.group(0)
+        url = lista["itemListElement"][0]["url"]
+        nombres = [nombre(s[a:b]) for a, b in tarjetas(s)]
+        lista["numberOfItems"] = len(nombres)
+        lista["itemListElement"] = [{"@type": "ListItem", "position": i, "name": n, "url": url}
+                                    for i, n in enumerate(nombres, 1)]
+        return m.group(1) + json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + m.group(3)
+    return re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', cambio, s, flags=re.S)
 
 
 def fecha_pagina(s):

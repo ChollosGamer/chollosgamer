@@ -294,6 +294,8 @@ def ejecutar(paginas, juegos, steam, detalles, tiendas, eneba, ahora):
             inf.apuntar("revisar", "Pocas ofertas", f"faltan {faltan - len(nuevas)} para llegar a {MINIMO} y no hay más juegos que cumplan las reglas.")
 
     for ruta, s in salida.items():
+        if T.tarjetas(s):
+            s = salida[ruta] = T.poner_lista(s)
         if s != paginas[ruta] and ruta not in sin_steam:
             antes = T.fecha_pagina(s)
             if antes and (hoy - dt.date.fromisoformat(antes)).days > DIAS_FECHA:
