@@ -124,3 +124,11 @@
 .ml-desde { font-size: .85rem; color: var(--texto-suave); }
 .ml-quitar { padding: 4px 10px; font: inherit; font-size: .85rem; color: var(--texto-suave); background: transparent; border: 1px solid var(--borde); border-radius: 6px; cursor: pointer; }
 .ml-resumen { font-size: 1.1rem; font-weight: 700; }
+/* Avisos por correo y boletín (formularios que van a Buttondown) */
+.av-form { display: grid; gap: 10px; max-width: 460px; margin-top: 12px; }
+.av-form label { font-weight: 700; }
+.av-form input[type="email"] { padding: 10px 12px; font: inherit; color: var(--texto); background: var(--panel); border: 1px solid var(--borde); border-radius: 8px; }
+.av-form input[type="email"]:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.av-form .av-ok { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; font-size: .9rem; color: var(--texto-suave); }
+.av-form .av-ok input { margin-top: 4px; }
+.av-form .ml-boton { margin-top: 0; justify-self: start; }

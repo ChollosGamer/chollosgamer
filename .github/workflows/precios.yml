@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['.github/precios/**', '.github/intenciones/**', '.github/comprobador/ofertas.py', '.github/workflows/precios.yml']
+    paths: ['.github/precios/**', '.github/intenciones/**', '.github/boletin/**', '.github/comprobador/ofertas.py', '.github/workflows/precios.yml']
 
 permissions:
   contents: write
@@ -56,7 +56,7 @@ jobs:
         run: |
           git config user.name "ChollosGamer bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A datos precios mi-lista juegos sitemap.xml requisitos
+          git add -A datos precios mi-lista juegos avisos legal sitemap.xml requisitos
           if git diff --cached --quiet; then echo "Nada nuevo."; exit 0; fi
           git commit -q -m "Precios del $(TZ=Europe/Madrid date +%d/%m/%Y)"
           for i in 1 2 3; do
@@ -64,3 +64,14 @@ jobs:
             sleep 15
           done
           exit 1
+
+      # Avisos de bajada de precio por correo (Buttondown). Solo hace algo si .github/boletin/config.json
+      # tiene «usuario» y existe el secreto BUTTONDOWN_API_KEY. Crea BORRADORES hasta que Alex ponga
+      # BOLETIN_ESTADO=programado (variable del repositorio) para que se envíen solos.
+      - name: Avisos de bajada de precio
+        if: ${{ github.ref == 'refs/heads/main' }}
+        continue-on-error: true
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          BOLETIN_ESTADO: ${{ vars.BOLETIN_ESTADO }}
+        run: python3 .github/boletin/avisos.py alertas --enviar
