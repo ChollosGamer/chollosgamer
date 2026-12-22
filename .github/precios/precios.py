@@ -631,6 +631,10 @@ def main():
         sp0 = datos["juegos"].get(x["id"], {}).get("steam")
         return bool(sp0) and not sp0.get("gratis")
     TODOS[:] = [x for x in juegos if tiene_pagina(x)]
+    # Lista de nombres para el buscador de /buscar/ (los precios los lee del navegador en datos/precios.json)
+    os.makedirs(os.path.join(RAIZ, "buscar"), exist_ok=True)
+    with open(os.path.join(RAIZ, "buscar", "juegos.json"), "w", encoding="utf-8") as fh:
+        json.dump([[x["id"], x["nombre"]] for x in sorted(TODOS, key=lambda y: y["nombre"].lower())], fh, ensure_ascii=False, separators=(",", ":"))
     for j in juegos:
         g = datos["juegos"].get(j["id"], {})
         sp = g.get("steam")
