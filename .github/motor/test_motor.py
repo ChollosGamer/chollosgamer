@@ -220,6 +220,16 @@ class Pruebas(unittest.TestCase):
         self.assertIn("Sin comprobar", t)
         self.assertEqual(len(T.RE_FILA.findall(t)), 3)
 
+    def test_lista_de_datos_estructurados(self):
+        ld = ('<script type="application/ld+json">{"mainEntity":{"@type":"ItemList","numberOfItems":1,"itemListElement":'
+              '[{"@type":"ListItem","position":1,"name":"Viejo","url":"https://x/#ofertas"}]}}</script>')
+        otro = '<script type="application/ld+json">{"@type": "WebSite"}</script>'
+        s = T.poner_lista(ld + otro + pagina(tarjeta(), tarjeta(app=20)))
+        self.assertIn('"numberOfItems":2', s)
+        self.assertIn('"name":"Juego & Cía","url":"https://x/#ofertas"', s)
+        self.assertNotIn("Viejo", s)
+        self.assertIn(otro, s)
+
     def test_steam_fecha_y_resenas(self):
         x = F.leer_articulo({"appid": 1, "best_purchase_option": {"final_price_in_cents": "499", "discount_pct": 75,
                              "active_discounts": [{"discount_end_date": 1799085600}]},
