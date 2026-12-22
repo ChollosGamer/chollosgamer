@@ -1,0 +1,4 @@
+{
+  "usuario": "",
+  "nota": "Nombre de usuario de Buttondown (el de buttondown.com/NOMBRE). Mientras esté vacío, la web no enseña ningún formulario de avisos ni boletín. Al rellenarlo, el siguiente precios.yml activa formularios, la página /avisos/ y los textos de privacidad."
+}
