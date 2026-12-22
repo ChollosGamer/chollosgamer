@@ -23,7 +23,7 @@ concurrency:
 jobs:
   precios:
     runs-on: ubuntu-latest
-    timeout-minutes: 75   # ~600 fichas de Instant Gaming a 3 s cada una = media hora larga
+    timeout-minutes: 120   # ~850 fichas de Instant Gaming a 3 s cada una = unos 50 minutos
     steps:
       - uses: actions/checkout@v4
 
