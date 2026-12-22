@@ -1,7 +1,7 @@
 {
- "comprobado": "2026-12-22T11:25+01:00",
+ "comprobado": "2026-12-22T15:24+01:00",
  "ofertas": 34,
- "con_avisos": 15,
+ "con_avisos": 14,
  "detalle": [
   {
    "juego": "Slime Rancher",
@@ -331,12 +331,12 @@
     "minimos-historicos/index.html"
    ],
    "web_steam": 999,
-   "web_ig": 709,
+   "web_ig": 819,
    "ig_url": "https://www.instant-gaming.com/es/6329-comprar-steam-resident-evil-village-pc-steam/",
    "hoy_steam": 999,
-   "hoy_ig": 760,
+   "hoy_ig": 877,
    "avisos": [
-    "Instant Gaming: la web dice 7,09 € y hoy está a 7,60 €"
+    "Instant Gaming: la web dice 8,19 € y hoy está a 8,77 €"
    ]
   },
   {
@@ -363,13 +363,10 @@
     "pc/index.html"
    ],
    "web_steam": 999,
-   "web_ig": 709,
-   "ig_url": "https://www.instant-gaming.com/es/14242-comprar-steam-dave-the-diver-pc-mac-juego-steam-europe-us-canada/",
+   "web_ig": null,
+   "ig_url": null,
    "hoy_steam": 999,
-   "hoy_ig": 760,
-   "avisos": [
-    "Instant Gaming: agotado"
-   ]
+   "avisos": []
   },
   {
    "juego": "Stellaris",
@@ -380,13 +377,10 @@
     "pc/index.html"
    ],
    "web_steam": 499,
-   "web_ig": 1019,
-   "ig_url": "https://www.instant-gaming.com/es/991-comprar-steam-stellaris-pc-mac-steam/",
+   "web_ig": null,
+   "ig_url": null,
    "hoy_steam": 499,
-   "hoy_ig": 1092,
-   "avisos": [
-    "Instant Gaming: la web dice 10,19 € y hoy está a 10,92 €"
-   ]
+   "avisos": []
   },
   {
    "juego": "Resident Evil 2",
@@ -428,12 +422,12 @@
     "pc/index.html"
    ],
    "web_steam": 474,
-   "web_ig": 309,
+   "web_ig": 289,
    "ig_url": "https://www.instant-gaming.com/es/8003-comprar-steam-celeste-pc-mac-juego-steam/",
    "hoy_steam": 474,
    "hoy_ig": 310,
    "avisos": [
-    "Instant Gaming: la web dice 3,09 € y hoy está a 3,10 €"
+    "Instant Gaming: la web dice 2,89 € y hoy está a 3,10 €"
    ]
   },
   {
@@ -478,10 +472,13 @@
     "minimos-historicos/index.html"
    ],
    "web_steam": 1799,
-   "web_ig": null,
-   "ig_url": null,
+   "web_ig": 1669,
+   "ig_url": "https://www.instant-gaming.com/es/8988-comprar-steam-kingdom-come-deliverance-ii-pc-steam/",
    "hoy_steam": 1799,
-   "avisos": []
+   "hoy_ig": 1788,
+   "avisos": [
+    "Instant Gaming: la web dice 16,69 € y hoy está a 17,88 €"
+   ]
   },
   {
    "juego": "Red Dead Redemption 2",
