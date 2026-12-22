@@ -7,7 +7,8 @@ Cada día (GitHub Actions, precios.yml):
   3. Lee el precio de cada juego en su ficha de Instant Gaming (meta itemprop="price"),
      despacio y sin saltarse ningún control: si nos bloquean, se deja de pedir y la
      web enseña solo el enlace.
-  4. Guarda el histórico en datos/precios.json y rehace /precios/ y /precios/<juego>/.
+  4. Guarda los precios de hoy en datos/precios.json y el histórico en datos/historial.json (solo los cambios;
+     ver historial.py), y rehace /precios/ y /precios/<juego>/ con su gráfica.
 
 Uso:
   python3 .github/precios/precios.py            # descarga precios y rehace páginas
@@ -23,12 +24,15 @@ import time
 import urllib.request
 import urllib.error
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # también cuando lo carga intenciones/generar.py
+import historial
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "boletin"))
 import avisos  # formularios de avisos por correo (apagados mientras boletin/config.json no tenga «usuario»)
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 JUEGOS = os.path.join(RAIZ, ".github", "precios", "juegos.json")
 DATOS = os.path.join(RAIZ, "datos", "precios.json")
+HISTORIAL = os.path.join(RAIZ, "datos", "historial.json")
 WEB = "https://chollosgamer.es"
 IGR = "?igr=gamer-deb35d"
 UA = "Mozilla/5.0 (compatible; ChollosGamerPrecios/1.0; +https://chollosgamer.es/como-comprobamos-los-precios.html)"
@@ -100,7 +104,10 @@ def precios_steam(juegos):
     return out
 
 
+# Desde un servidor de EE. UU. (GitHub Actions) Instant Gaming da «content» en DÓLARES; el precio en euros está en data-price-eur.
+RE_PRECIO_EUR = re.compile(r'<meta itemprop="price"[^>]*data-price-eur="([0-9.]+)"')
 RE_PRECIO = re.compile(r'<meta itemprop="price" content="([0-9.]+)"')
+RE_MONEDA = re.compile(r'<meta itemprop="priceCurrency" content="(\w+)"')
 RE_STOCK = re.compile(r'<meta itemprop="availability" content="[^"]*/(\w+)"')
 
 
@@ -112,16 +119,32 @@ def precio_ig(url):
         if e.code in (403, 429, 503):
             raise PermissionError(e.code)
         return None
-    m = RE_PRECIO.search(txt)
+    m = RE_PRECIO_EUR.search(txt)
+    if not m:
+        moneda = RE_MONEDA.search(txt)
+        m = RE_PRECIO.search(txt) if moneda and moneda.group(1) == "EUR" else None  # nunca otra moneda como si fueran euros
     if not m:
         if "challenge-platform" in txt or "cf-chl" in txt or "Just a moment" in txt:
             raise PermissionError("control")
         return None
+    if float(m.group(1)) <= 0:
+        return None  # fichas sin precio (agotadas o por salir)
     s = RE_STOCK.search(txt)
     return int(round(float(m.group(1)) * 100)), (not s or s.group(1) == "InStock")
 
 
-def actualizar(juegos, datos, hoy):
+def migrar(datos, h):
+    """Pasa el histórico antiguo de Steam (un punto por día dentro de precios.json) a historial.json. Solo actúa la primera vez.
+    El de Instant Gaming no se pasa: hasta el 22 dic 2026 se guardó en dólares por error."""
+    for juego, g in datos["juegos"].items():
+        if "hist" not in g:
+            continue
+        for fecha, steam, _ in g.pop("hist"):
+            historial.anotar(h, juego, "steam", fecha, steam)
+        g.pop("ig", None)
+
+
+def actualizar(juegos, datos, h, hoy):
     st = precios_steam(juegos)
     print(f"Steam: {len(st)} de {len(juegos)} juegos")
     if len(st) < len(juegos) * 0.8:
@@ -130,7 +153,7 @@ def actualizar(juegos, datos, hoy):
     bloqueado = False
     ig_ok = 0
     for j in juegos:
-        g = datos["juegos"].setdefault(j["id"], {"hist": []})
+        g = datos["juegos"].setdefault(j["id"], {})
         s = st.get(str(j["steam"]))
         if isinstance(s, dict):
             g["steam"] = dict(s, fecha=hoy)
@@ -148,14 +171,13 @@ def actualizar(juegos, datos, hoy):
             except Exception as e:
                 print(f"IG {j['id']}: {e}")
             time.sleep(3)
-        # histórico: un punto por día
+        # histórico: se apunta solo si cambia. Sin lectura de hoy o sin stock = None (la gráfica se corta)
         sp = g.get("steam", {})
         ip = g.get("ig", {})
-        punto = [hoy,
-                 sp.get("final") if sp.get("fecha") == hoy else None,
-                 ip.get("precio") if ip.get("fecha") == hoy and ip.get("stock") else None]
-        g["hist"] = [p for p in g["hist"] if p[0] != hoy] + [punto]
-        g["hist"] = g["hist"][-730:]
+        if not sp.get("gratis"):
+            historial.anotar(h, j["id"], "steam", hoy, sp.get("final") if sp.get("fecha") == hoy else None)
+        if j.get("ig"):
+            historial.anotar(h, j["id"], "ig", hoy, ip.get("precio") if ip.get("fecha") == hoy and ip.get("stock") else None)
     print(f"Instant Gaming: {ig_ok} precios")
     datos["actualizado"] = dt.datetime.now(MADRID).strftime("%Y-%m-%dT%H:%M")
 
@@ -204,7 +226,7 @@ def cabeza(titulo, desc, url, imagen, ldjson, extra=""):
 
 def tienda_ig(url):
     for clave, nombre in (("-steam", "Steam"), ("gog-com", "GOG"), ("rockstar", "Rockstar Games Launcher"),
-                          ("ubisoft", "Ubisoft Connect"), ("ea-app", "EA app"), ("battle-net", "Battle.net"),
+                          ("ubisoft", "Ubisoft Connect"), ("ea-app", "EA app"), ("origin", "EA app"), ("battle-net", "Battle.net"),
                           ("epic", "Epic Games"), ("microsoft-store", "Microsoft Store")):
         if clave in url:
             return nombre
@@ -251,9 +273,37 @@ def vigente(g, hoy):
     return sp, ip
 
 
-def minimo(g, col):
-    pts = [(p[col], p[0]) for p in g.get("hist", []) if p[col]]
-    return min(pts) if pts else None
+def proximas_rebajas(hoy):
+    """(nombre, inicio, ¿ya han empezado?, fin) de las grandes rebajas de Steam más cercanas, o None."""
+    for e in eventos_steam():
+        if hoy <= e["f"]:
+            return e["n"], e["i"], e["i"] <= hoy, e["f"]
+    return None
+
+
+def momento(sp, ip, ms, hoy, con_historial):
+    """(titular, explicación) de «¿Es buen momento para comprar?». Solo usa datos guardados y el calendario de Steam."""
+    if not sp or sp.get("gratis"):
+        return None
+    reb = proximas_rebajas(hoy)
+    clave = round(100 - ip["precio"] * 100 / sp["inicial"]) if ip and sp["inicial"] else 0
+    if sp["desc"]:
+        if ms and ms[0] < sp["final"]:
+            return ("Puedes esperar un poco más",
+                    f"Está rebajado, pero desde que lo seguimos ha llegado a costar {euros(ms[0])} en Steam.")
+        visto = " y no lo hemos visto más barato desde que lo seguimos" if con_historial else ""
+        if sp["desc"] >= 50:
+            return ("Buen momento para comprar", f"Está a mitad de precio o menos en Steam (-{sp['desc']} %){visto}.")
+        if sp["desc"] >= 25:
+            return ("Buen momento si lo quieres ya", f"Tiene una rebaja decente en Steam (-{sp['desc']} %){visto}.")
+        return ("Rebaja pequeña: sin prisa", f"Solo baja un {sp['desc']} % en Steam. En las grandes rebajas muchos juegos bajan más.")
+    if clave >= 30:
+        return ("En Steam, mejor esperar; la clave ya compensa",
+                f"En Steam está a precio normal, pero la clave cuesta hoy un {clave} % menos que ese precio.")
+    if reb and not reb[2]:
+        return ("Mejor esperar si no tienes prisa",
+                f"Hoy está a precio normal. Las próximas grandes rebajas empiezan el {fecha_corta(reb[1])}.")
+    return ("Mejor esperar si no tienes prisa", "Hoy está a precio normal, sin rebaja en Steam.")
 
 
 OFFSETS_REL = (1, 13, 41, 97)
@@ -274,7 +324,7 @@ def relacionados(j):
     return f'<section class="ficha-bloque"><h2 class="titulo-seccion">Otros juegos que vigilamos</h2><ul>{lis}</ul></section>'
 
 
-def pagina_juego(j, g, hoy, desde):
+def pagina_juego(j, g, h, hoy):
     sp, ip = vigente(g, hoy)
     nombre = j["nombre"]
     url = f"{WEB}/precios/{j['id']}/"
@@ -323,20 +373,26 @@ def pagina_juego(j, g, hoy, desde):
 
     # ¿es buen precio?
     juicio = []
-    ms, mi = minimo(g, 1), minimo(g, 2)
+    ms, mi = historial.minimo(h, j["id"], "steam"), historial.minimo(h, j["id"], "ig")
+    desde_st, desde_ig = historial.desde(h, j["id"], "steam"), historial.desde(h, j["id"], "ig")
+    mom = momento(sp, ip, ms, hoy, bool(desde_st and desde_st < hoy))
+    momento_html = f'<p class="pr-momento"><strong>{mom[0]}.</strong> {mom[1]}</p>\n      ' if mom else ""
+    minimos = [m for m in (ms and (ms[0], ms[1], "Steam"), mi and (mi[0], mi[1], "Instant Gaming")) if m]
+    m0 = min(minimos) if minimos else None
+    nota_min = f"Lo más barato que lo hemos visto: <strong>{euros(m0[0])}</strong> en {m0[2]}, el {fecha_corta(m0[1])}. " if m0 else ""
     if sp and not sp.get("gratis"):
         if ms and ms[0] < sp["final"]:
             juicio.append(f"En Steam lo hemos visto más barato: <strong>{euros(ms[0])}</strong> el {fecha_corta(ms[1])}.")
-        elif sp["desc"]:
-            juicio.append(f"En Steam está al precio más bajo que hemos visto desde que lo seguimos ({fecha_corta(desde)}).")
-        else:
+        elif sp["desc"] and desde_st and desde_st < hoy:
+            juicio.append(f"En Steam está al precio más bajo que hemos visto desde que lo seguimos ({fecha_corta(desde_st)}).")
+        elif not sp["desc"]:
             juicio.append("En Steam está a su precio normal, sin rebaja.")
     if ip:
         if mi and mi[0] < ip["precio"]:
             juicio.append(f"En Instant Gaming lo hemos visto a <strong>{euros(mi[0])}</strong> el {fecha_corta(mi[1])}.")
-        else:
-            juicio.append(f"En Instant Gaming está al precio más bajo que hemos visto desde el {fecha_corta(desde)}.")
-    juicio_html = " ".join(juicio) or "Aún no tenemos suficientes precios guardados para compararlo."
+        elif desde_ig and desde_ig < hoy:
+            juicio.append(f"En Instant Gaming está al precio más bajo que hemos visto desde el {fecha_corta(desde_ig)}.")
+    juicio_html = " ".join(juicio) or "Acabamos de empezar a seguir este juego: aún no tenemos precios guardados con los que compararlo."
 
     titulo = f"Precio de {nombre} en PC hoy: dónde es más barato"
     if len(titulo) > 65:
@@ -369,7 +425,7 @@ def pagina_juego(j, g, hoy, desde):
                                         "offerCount": len(ofertas)}})
 
     cab, pie, *_ = COMUN
-    return f"""{cabeza(titulo, desc, url, og, ld, '  <script src="/js/mi-lista.js" defer></script>' + chr(10))}{cab}<main class="contenedor pagina-categoria ficha-requisitos ficha-precios">
+    return f"""{cabeza(titulo, desc, url, og, ld, '  <script src="/js/mi-lista.js" defer></script>' + chr(10) + '  <script src="/js/historial.js" defer></script>' + chr(10))}{cab}<main class="contenedor pagina-categoria ficha-requisitos ficha-precios">
     <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <a href="/precios/">Precios</a> › <span>{esc(nombre)}</span></nav>
     <div class="ficha-cabecera">
       <img class="ficha-portada" src="{img}" alt="{esc(nombre)}" width="460" height="215">
@@ -397,9 +453,11 @@ def pagina_juego(j, g, hoy, desde):
       <p class="lm-nota">Precios en euros con IVA para España. La clave se activa en la plataforma que pone entre paréntesis.</p>
     </section>
 
+    {historial.seccion(h, j["id"], nombre, hoy, nota_min)}
+
     <section class="ficha-bloque lm-explica" aria-labelledby="titulo-bueno">
-      <h2 class="titulo-seccion" id="titulo-bueno">¿Es buen precio?</h2>
-      <p>{juicio_html}</p>
+      <h2 class="titulo-seccion" id="titulo-bueno">¿Es buen momento para comprar {esc(nombre)}?</h2>
+      {momento_html}<p>{juicio_html}</p>
       <p>{texto_rebajas(hoy, bool(sp and sp.get("desc")))} <a href="/articulos/calendario-rebajas-steam.html">Ver el calendario de rebajas</a>.</p>
     </section>
 
@@ -555,15 +613,18 @@ def main():
     sin_red = "--sin-red" in sys.argv
     juegos = json.load(open(JUEGOS, encoding="utf-8"))
     datos = json.load(open(DATOS, encoding="utf-8")) if os.path.exists(DATOS) else {"desde": None, "juegos": {}}
+    h = historial.leer(HISTORIAL)
+    migrar(datos, h)
     hoy = dt.datetime.now(MADRID).date().isoformat()
     if not sin_red:
-        actualizar(juegos, datos, hoy)
+        actualizar(juegos, datos, h, hoy)
     datos["desde"] = datos.get("desde") or hoy
     datos_globales = datos
     COMUN = trozos_comunes()
     os.makedirs(os.path.dirname(DATOS), exist_ok=True)
     with open(DATOS, "w", encoding="utf-8") as fh:
         json.dump(datos, fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    historial.guardar(HISTORIAL, h)
     hoy_datos = datos["actualizado"][:10]
     con_pagina = []
     def tiene_pagina(x):
@@ -577,7 +638,7 @@ def main():
             continue  # los gratis no necesitan página de precios
         d = os.path.join(RAIZ, "precios", j["id"])
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(pagina_juego(j, g, hoy_datos, datos["desde"]))
+        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(pagina_juego(j, g, h, hoy_datos))
         enlazar_ficha(j)
         con_pagina.append(j)
     open(os.path.join(RAIZ, "precios", "index.html"), "w", encoding="utf-8").write(pagina_indice(juegos, datos, hoy_datos))

@@ -4,7 +4,7 @@
 Junta los juegos de .github/rebajas/candidatos.json y de .github/precios/juegos.json y, para los
 que tienen al menos un -50 % en Steam, añade: número de reseñas y % de positivas (popularidad y
 calidad), precio de Instant Gaming y si baja de lo más barato que hemos apuntado nosotros
-(datos/precios.json; solo cubre desde que empezamos a guardarlo, no es el mínimo histórico real).
+(datos/historial.json; solo cubre desde que empezamos a guardarlo, no es el mínimo histórico real).
 
 Uso: python3 .github/rebajas/rebajas.py [--min 50]
 No publica nada: solo deja datos/rebajas-candidatos.json para elegir los chollos.
@@ -18,6 +18,7 @@ import urllib.parse
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "..", "precios"))
+import historial  # noqa: E402
 from precios import MADRID, RAIZ, euros, pedir, precio_ig, precios_steam  # noqa: E402
 
 
@@ -55,9 +56,9 @@ def resenas(ids):
     return out
 
 
-def minimo_apuntado(hist, columna, hoy):
-    """Precio más bajo (céntimos) guardado antes de hoy. columna: 1 Steam, 2 Instant Gaming."""
-    precios = [p[columna] for p in hist if p[0] < hoy and len(p) > columna and p[columna]]
+def minimo_apuntado(hist, tienda, hoy):
+    """Precio más bajo (céntimos) guardado antes de hoy. tienda: «steam» o «ig»."""
+    precios = [p for f, p in hist.get(tienda, []) if f < hoy and p]
     return min(precios) if precios else None
 
 
@@ -67,7 +68,7 @@ def main():
         minimo = int(sys.argv[sys.argv.index("--min") + 1])
     hoy = dt.datetime.now(MADRID).date().isoformat()
     juegos = lista_juegos()
-    historico = leer("datos/precios.json")
+    historico = historial.leer(os.path.join(RAIZ, "datos/historial.json"))
     steam = precios_steam(juegos)
 
     candidatos, menor, sin_rebaja, sin_precio = [], [], [], []
@@ -91,8 +92,8 @@ def main():
     notas = resenas([x["appid"] for x, _, _ in candidatos])
     for x, j, final in candidatos:
         x["resenas"], x["positivas"] = notas.get(x["appid"], (0, None))
-        hist = historico["juegos"].get(j.get("id"), {}).get("hist", [])
-        antes = minimo_apuntado(hist, 1, hoy)
+        hist = historico["juegos"].get(j.get("id"), {})
+        antes = minimo_apuntado(hist, "steam", hoy)
         if antes:
             x["minimo_apuntado_antes"] = antes / 100
             x["iguala_o_baja_el_minimo_apuntado"] = final <= antes

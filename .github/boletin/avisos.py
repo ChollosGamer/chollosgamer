@@ -23,7 +23,11 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "precios"))
+import historial
+
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+HISTORIAL = os.path.join(RAIZ, "datos", "historial.json")
 CONFIG = os.path.join(RAIZ, ".github", "boletin", "config.json")
 WEB = "https://chollosgamer.es"
 MIN_BAJADA_PCT = 10   # un aviso de bajada solo sale si el precio baja al menos un 10 %...
@@ -194,6 +198,7 @@ def precio_hoy(g, hoy):
 
 def mejores(datos, juegos, n=5):
     hoy = datos["actualizado"][:10]
+    h = historial.leer(HISTORIAL)
     filas = []
     for id_, g in datos["juegos"].items():
         if id_ not in juegos:
@@ -203,10 +208,12 @@ def mejores(datos, juegos, n=5):
             continue
         mejor, donde, normal, desc = p
         pct = round(100 - mejor * 100 / normal)
-        hist = [h[1] for h in g.get("hist", []) if h[1]]
-        es_min = bool(hist) and mejor <= min(hist + [mejor])
+        minimos = [m[0] for m in (historial.minimo(h, id_, "steam"), historial.minimo(h, id_, "ig")) if m]
+        es_min = bool(minimos) and mejor <= min(minimos)
+        desde = historial.desde(h, id_)
+        seguido = bool(desde) and (dt.date.fromisoformat(hoy) - dt.date.fromisoformat(desde)).days > 3
         if pct >= 40:
-            filas.append((pct + (10 if es_min and len(hist) > 3 else 0), id_, juegos[id_]["nombre"], mejor, normal, pct, donde))
+            filas.append((pct + (10 if es_min and seguido else 0), id_, juegos[id_]["nombre"], mejor, normal, pct, donde))
     filas.sort(reverse=True)
     return filas[:n]
 
@@ -268,24 +275,28 @@ def boletin(datos, juegos):
 
 
 def bajadas(datos, juegos):
-    """Juegos cuyo precio más barato ha bajado desde el último dato anterior."""
+    """Juegos cuyo precio más barato ha bajado desde el último dato anterior.
+    Solo compara tiendas de las que ya teníamos precio: que una tienda aparezca por primera vez no es una bajada."""
     hoy = datos["actualizado"][:10]
+    h = historial.leer(HISTORIAL)
     res = []
     for id_, g in datos["juegos"].items():
         if id_ not in juegos:
             continue
         p = precio_hoy(g, hoy)
-        hist = [h for h in g.get("hist", []) if h[0] < hoy]
-        if not p or not hist:
+        if not p:
             continue
-        antes = hist[-1]
-        previos = [x for x in (antes[1], antes[2]) if x]
-        if not previos:
+        s, i = g.get("steam") or {}, g.get("ig") or {}
+        pares = [(historial.anterior(h, id_, "steam", hoy), s.get("final"), "Steam"),
+                 (historial.anterior(h, id_, "ig", hoy), i.get("precio") if i.get("fecha") == hoy and i.get("stock") else None, "Instant Gaming")]
+        pares = [x for x in pares if x[0]]
+        ahora = [(x[1], x[2]) for x in pares if x[1]]
+        if not ahora:
             continue
-        antes_p = min(previos)
-        baja = antes_p - p[0]
+        antes_p, (ahora_p, donde) = min(x[0] for x in pares), min(ahora)
+        baja = antes_p - ahora_p
         if baja > 0 and (baja * 100 / antes_p >= MIN_BAJADA_PCT or baja >= MIN_BAJADA_CENT):
-            res.append((id_, juegos[id_]["nombre"], p[0], antes_p, p[1]))
+            res.append((id_, juegos[id_]["nombre"], ahora_p, antes_p, donde))
     return res
 
 

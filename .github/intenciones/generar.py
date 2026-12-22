@@ -41,7 +41,7 @@ for linea in open(os.path.join(RAIZ, ".github", "intenciones", "etiquetas.txt"),
 # puntuación de gráfica mínima de cada juego (lo-mueve-datos.js): cuanto más baja, más flojo puede ser el PC
 MING = {}
 src = open(os.path.join(RAIZ, "js", "lo-mueve-datos.js"), encoding="utf-8").read()
-for m in re.finditer(r'\{ id: "([^"]+)".*?min: \{ g: (\d+)', src, re.S):
+for m in re.finditer(r'\{\s*id: "([^"]+)".*?min: \{\s*g: (\d+)', src, re.S):
     MING.setdefault(m.group(1), int(m.group(2)))
 
 LISTA = []
