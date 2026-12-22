@@ -231,46 +231,87 @@ def portada_correo(id_, juegos):
 FONDO, TARJETA, NARANJA, TEXTO, SUAVE = "#0b1533", "#14224a", "#f97316", "#ffffff", "#9fb0d8"
 
 
-def html_correo(titulo, intro, tarjetas, pie_extra=""):
-    """Correo en HTML con tablas y estilos en línea (lo que aguantan Gmail, Outlook y el móvil)."""
-    return f"""<div style="background:{FONDO};padding:0;margin:0;font-family:Arial,Helvetica,sans-serif">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{FONDO}"><tr><td align="center">
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%">
-<tr><td><a href="{WEB}/"><img src="{WEB}/img/boletin-banner.png" alt="ChollosGamer" width="600" style="display:block;width:100%;height:auto;border:0"></a></td></tr>
-<tr><td style="padding:22px 20px 6px;color:{TEXTO}"><h1 style="margin:0 0 8px;font-size:24px;line-height:1.25;color:{TEXTO}">{esc(titulo)}</h1>
-<p style="margin:0;font-size:15px;line-height:1.5;color:{SUAVE}">{intro}</p></td></tr>
-{tarjetas}
-<tr><td style="padding:18px 20px 8px" align="center"><a href="{WEB}/pc/" style="display:inline-block;background:{NARANJA};color:#fff;text-decoration:none;font-weight:bold;font-size:16px;padding:12px 22px;border-radius:8px">Ver todas las ofertas</a></td></tr>
-<tr><td style="padding:14px 20px 26px;font-size:12px;line-height:1.5;color:{SUAVE}">{pie_extra}Algunos enlaces de la web son de afiliado: si compras podemos recibir una pequeña comisión, sin coste extra para ti. Los precios pueden cambiar en cualquier momento.</td></tr>
-</table></td></tr></table></div>"""
+def html_correo(intro, secciones, pie_extra=""):
+    """Correo en HTML con tablas y estilos en línea (Gmail, Outlook, móvil). Buttondown ya pone el asunto como título
+    y lo mete en una caja blanca: no pintamos fondo propio, solo banner y tarjetas oscuras."""
+    return f"""<!-- buttondown-editor-mode: plaintext -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,Helvetica,sans-serif"><tbody>
+<tr><td><a href="{WEB}/"><img src="{WEB}/img/boletin-banner.png" alt="ChollosGamer" width="600" style="display:block;width:100%;height:auto;border:0;border-radius:10px"></a></td></tr>
+<tr><td style="padding:16px 2px 4px;font-size:15px;line-height:1.5;color:#333">{intro}</td></tr>
+{secciones}
+<tr><td style="padding:18px 0 8px" align="center"><a href="{WEB}/" style="display:inline-block;background:{NARANJA};color:#fff;text-decoration:none;font-weight:bold;font-size:16px;padding:12px 22px;border-radius:8px">Ver todas las ofertas en chollosgamer.es</a></td></tr>
+<tr><td style="padding:12px 2px 6px;font-size:12px;line-height:1.5;color:#666">{pie_extra}Algunos enlaces de la web son de afiliado: si compras podemos recibir una pequeña comisión, sin coste extra para ti. Los precios pueden cambiar en cualquier momento.</td></tr>
+</tbody></table>"""
 
 
-def tarjeta(nombre, imagen, enlace, precio, detalle, pct=None):
+def cabecera_seccion(texto):
+    return f'<tr><td style="padding:20px 2px 4px;font-size:20px;font-weight:bold;color:#0b1533;border-bottom:3px solid {NARANJA}">{esc(texto)}</td></tr>'
+
+
+def tarjeta(nombre, imagen, enlace, precio, detalle, pct=None, boton="Ver dónde es más barato"):
     sello = (f'<span style="display:inline-block;background:#16a34a;color:#fff;font-weight:bold;font-size:13px;padding:2px 8px;border-radius:999px;margin-left:8px">-{pct} %</span>'
              if pct else "")
-    return f"""<tr><td style="padding:10px 20px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{TARJETA};border-radius:10px;overflow:hidden">
+    return f"""<tr><td style="padding:10px 0 0"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{TARJETA};border-radius:10px;overflow:hidden">
 <tr><td><a href="{esc(enlace)}"><img src="{esc(imagen)}" alt="{esc(nombre)}" width="560" style="display:block;width:100%;height:auto;border:0"></a></td></tr>
-<tr><td style="padding:14px 16px;color:{TEXTO}"><div style="font-size:18px;font-weight:bold">{esc(nombre)}</div>
+<tr><td style="padding:14px 16px;color:{TEXTO}"><div style="font-size:18px;font-weight:bold;color:{TEXTO}">{esc(nombre)}</div>
 <div style="margin-top:6px"><span style="font-size:24px;font-weight:bold;color:{NARANJA}">{esc(precio)}</span>{sello}</div>
 <div style="margin-top:4px;font-size:13px;color:{SUAVE}">{esc(detalle)}</div>
-<div style="margin-top:12px"><a href="{esc(enlace)}" style="color:#fff;background:{NARANJA};text-decoration:none;font-weight:bold;font-size:14px;padding:8px 14px;border-radius:6px;display:inline-block">Ver dónde es más barato</a></div></td></tr>
+<div style="margin-top:12px"><a href="{esc(enlace)}" style="color:#fff;background:{NARANJA};text-decoration:none;font-weight:bold;font-size:14px;padding:8px 14px;border-radius:6px;display:inline-block">{esc(boton)}</a></div></td></tr>
 </table></td></tr>"""
+
+
+def ofertas_consola(carpeta, ahora, n):
+    """Ofertas vigentes de /ps5/ o /switch/ (se leen de la propia página, que ya tiene las reglas de Alex)."""
+    try:
+        t = open(os.path.join(RAIZ, carpeta, "index.html"), encoding="utf-8").read()
+    except Exception:
+        return []
+    res = []
+    for blq in re.split(r'<div class="oferta"', t)[1:]:
+        m = re.match(r' data-caduca="([^"]+)"', blq)
+        nombre = re.search(r"<h3>(.*?)</h3>", blq, re.S)
+        img = re.search(r'<img src="([^"]+)"', blq)
+        precios = [int(x.replace(".", "").replace(",", "")) for x in re.findall(r'<strong>([\d.]+,\d\d) €</strong>', blq)]
+        normal = re.search(r"<s>([\d.]+,\d\d) €</s>", blq)
+        if not (m and nombre and img and precios and normal):
+            continue
+        try:
+            if dt.datetime.fromisoformat(m.group(1)) < ahora:
+                continue
+        except ValueError:
+            continue
+        mejor, base = min(precios), int(normal.group(1).replace(".", "").replace(",", ""))
+        if base <= 0 or mejor >= base:
+            continue
+        pct = round(100 - mejor * 100 / base)
+        src = re.sub(r"\.webp$", ".jpg", img.group(1))
+        res.append((pct, html.unescape(re.sub(r"<[^>]+>", "", nombre.group(1))).strip(), WEB + src if src.startswith("/") else src, mejor, base))
+    res.sort(reverse=True)
+    return res[:n]
 
 
 def boletin(datos, juegos):
     hoy = datos["actualizado"][:10]
-    top = mejores(datos, juegos)
+    top = mejores(datos, juegos, 3)
     f = dt.date.fromisoformat(hoy)
-    asunto = f"Las 5 mejores ofertas de PC de la semana ({f.day}/{f.month})"
-    if not top:
+    asunto = f"Las mejores ofertas de videojuegos de la semana ({f.day}/{f.month})"
+    ahora = dt.datetime.now(dt.timezone.utc)
+    ps5, sw = ofertas_consola("ps5", ahora, 2), ofertas_consola("switch", ahora, 2)
+    if not (top or ps5 or sw):
         return None, None
-    tarjetas = "\n".join(
-        tarjeta(nombre, portada_correo(id_, juegos), f"{WEB}/precios/{id_}/", euros(mejor),
-                f"en {donde} · precio normal {euros(normal)}", pct)
-        for _, id_, nombre, mejor, normal, pct, donde in top)
-    cuerpo = html_correo("Las 5 mejores ofertas de PC de la semana",
-                         "Hemos comprobado los precios de hoy en Steam y en tiendas de claves. Estos son los cinco mejores chollos.",
-                         tarjetas, "Recibes este correo porque te apuntaste al boletín de ChollosGamer; puedes darte de baja con el enlace de abajo. ")
+    sec = ""
+    if top:
+        sec += cabecera_seccion("🖥️ PC") + "\n" + "\n".join(
+            tarjeta(nombre, portada_correo(id_, juegos), f"{WEB}/precios/{id_}/", euros(mejor),
+                    f"en {donde} · precio normal {euros(normal)}", pct)
+            for _, id_, nombre, mejor, normal, pct, donde in top)
+    for titulo, lista, ruta in (("🎮 PlayStation 5", ps5, "ps5"), ("🕹️ Nintendo Switch", sw, "switch")):
+        if lista:
+            sec += "\n" + cabecera_seccion(titulo) + "\n" + "\n".join(
+                tarjeta(n, img, f"{WEB}/{ruta}/#ofertas", euros(m), f"precio normal {euros(b)}", pct, "Ver la oferta")
+                for pct, n, img, m, b in lista)
+    cuerpo = html_correo("Los mejores chollos de la semana en PC, PlayStation y Switch, con los precios que hemos comprobado hoy.", sec,
+                         "Recibes este correo porque te apuntaste al boletín de ChollosGamer; puedes darte de baja con el enlace de abajo. ")
     return asunto, cuerpo
 
 
@@ -370,7 +411,7 @@ def main():
         print(f"Bajadas: {len(lista)}")
         for id_, nombre, ahora, antes, donde in lista:
             asunto = f"{nombre} ha bajado a {euros(ahora)}"
-            cuerpo = html_correo(f"{nombre} ha bajado de precio", "El juego que seguías ha bajado. Aquí tienes el precio de hoy.",
+            cuerpo = html_correo("El juego que seguías ha bajado de precio. Aquí tienes el precio de hoy.",
                                  tarjeta(nombre, portada_correo(id_, juegos), f"{WEB}/precios/{id_}/", euros(ahora),
                                          f"en {donde} · antes {euros(antes)}", round(100 - ahora * 100 / antes)),
                                  "Recibes este aviso porque lo pediste en chollosgamer.es; puedes darte de baja con el enlace de abajo. ")
