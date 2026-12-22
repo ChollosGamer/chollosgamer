@@ -1,7 +1,7 @@
 {
- "comprobado": "2026-12-22T15:24+01:00",
+ "comprobado": "2026-12-22T16:46+01:00",
  "ofertas": 34,
- "con_avisos": 14,
+ "con_avisos": 0,
  "detalle": [
   {
    "juego": "Slime Rancher",
@@ -113,10 +113,8 @@
    "web_ig": 529,
    "ig_url": "https://www.instant-gaming.com/es/13688-comprar-steam-dredge-pc-juego-steam/",
    "hoy_steam": 999,
-   "hoy_ig": 567,
-   "avisos": [
-    "Instant Gaming: la web dice 5,29 € y hoy está a 5,67 €"
-   ]
+   "hoy_ig": 529,
+   "avisos": []
   },
   {
    "juego": "Dead Cells",
@@ -130,10 +128,8 @@
    "web_ig": 489,
    "ig_url": "https://www.instant-gaming.com/es/2090-comprar-steam-dead-cells-pc-mac-juego-steam-europe-us-canada/",
    "hoy_steam": 1249,
-   "hoy_ig": 524,
-   "avisos": [
-    "Instant Gaming: la web dice 4,89 € y hoy está a 5,24 €"
-   ]
+   "hoy_ig": 489,
+   "avisos": []
   },
   {
    "juego": "Victoria 3",
@@ -147,10 +143,8 @@
    "web_ig": 1129,
    "ig_url": "https://www.instant-gaming.com/es/8877-comprar-steam-victoria-3-pc-mac-steam/",
    "hoy_steam": 1499,
-   "hoy_ig": 1209,
-   "avisos": [
-    "Instant Gaming: la web dice 11,29 € y hoy está a 12,09 €"
-   ]
+   "hoy_ig": 1129,
+   "avisos": []
   },
   {
    "juego": "Barotrauma",
@@ -164,10 +158,8 @@
    "web_ig": 999,
    "ig_url": "https://www.instant-gaming.com/es/4793-comprar-steam-barotrauma-pc-mac-juego-steam/",
    "hoy_steam": 1749,
-   "hoy_ig": 1070,
-   "avisos": [
-    "Instant Gaming: la web dice 9,99 € y hoy está a 10,70 €"
-   ]
+   "hoy_ig": 999,
+   "avisos": []
   },
   {
    "juego": "Borderlands 4",
@@ -209,10 +201,8 @@
    "web_ig": 369,
    "ig_url": "https://www.instant-gaming.com/es/7893-comprar-steam-monster-hunter-rise-pc-juego-steam-europe/",
    "hoy_steam": 799,
-   "hoy_ig": 395,
-   "avisos": [
-    "Instant Gaming: la web dice 3,69 € y hoy está a 3,95 €"
-   ]
+   "hoy_ig": 369,
+   "avisos": []
   },
   {
    "juego": "Lies of P",
@@ -284,10 +274,8 @@
    "web_ig": 2149,
    "ig_url": "https://www.instant-gaming.com/es/13298-comprar-steam-the-last-of-us-part-i-pc-juego-steam-europe/",
    "hoy_steam": 2999,
-   "hoy_ig": 2302,
-   "avisos": [
-    "Instant Gaming: la web dice 21,49 € y hoy está a 23,02 €"
-   ]
+   "hoy_ig": 2149,
+   "avisos": []
   },
   {
    "juego": "Ghost of Tsushima: Versión del Director",
@@ -316,10 +304,8 @@
    "web_ig": 1229,
    "ig_url": "https://www.instant-gaming.com/es/6008-comprar-steam-street-fighter-6-pc-juego-steam-europe/",
    "hoy_steam": 1999,
-   "hoy_ig": 1317,
-   "avisos": [
-    "Instant Gaming: la web dice 12,29 € y hoy está a 13,17 €"
-   ]
+   "hoy_ig": 1229,
+   "avisos": []
   },
   {
    "juego": "Resident Evil Village",
@@ -334,10 +320,8 @@
    "web_ig": 819,
    "ig_url": "https://www.instant-gaming.com/es/6329-comprar-steam-resident-evil-village-pc-steam/",
    "hoy_steam": 999,
-   "hoy_ig": 877,
-   "avisos": [
-    "Instant Gaming: la web dice 8,19 € y hoy está a 8,77 €"
-   ]
+   "hoy_ig": 819,
+   "avisos": []
   },
   {
    "juego": "God of War",
@@ -394,10 +378,8 @@
    "web_ig": 589,
    "ig_url": "https://www.instant-gaming.com/es/2709-comprar-steam-resident-evil-2-biohazard-re-2-pc-juego-steam-europe/",
    "hoy_steam": 799,
-   "hoy_ig": 631,
-   "avisos": [
-    "Instant Gaming: la web dice 5,89 € y hoy está a 6,31 €"
-   ]
+   "hoy_ig": 589,
+   "avisos": []
   },
   {
    "juego": "Disco Elysium",
@@ -425,10 +407,8 @@
    "web_ig": 289,
    "ig_url": "https://www.instant-gaming.com/es/8003-comprar-steam-celeste-pc-mac-juego-steam/",
    "hoy_steam": 474,
-   "hoy_ig": 310,
-   "avisos": [
-    "Instant Gaming: la web dice 2,89 € y hoy está a 3,10 €"
-   ]
+   "hoy_ig": 289,
+   "avisos": []
   },
   {
    "juego": "It Takes Two",
@@ -457,10 +437,8 @@
    "web_ig": 509,
    "ig_url": "https://www.instant-gaming.com/es/7072-comprar-steam-hogwarts-legacy-pc-juego-steam-europe-us-canada/",
    "hoy_steam": 599,
-   "hoy_ig": 545,
-   "avisos": [
-    "Instant Gaming: la web dice 5,09 € y hoy está a 5,45 €"
-   ]
+   "hoy_ig": 509,
+   "avisos": []
   },
   {
    "juego": "Kingdom Come: Deliverance II",
@@ -475,10 +453,8 @@
    "web_ig": 1669,
    "ig_url": "https://www.instant-gaming.com/es/8988-comprar-steam-kingdom-come-deliverance-ii-pc-steam/",
    "hoy_steam": 1799,
-   "hoy_ig": 1788,
-   "avisos": [
-    "Instant Gaming: la web dice 16,69 € y hoy está a 17,88 €"
-   ]
+   "hoy_ig": 1669,
+   "avisos": []
   },
   {
    "juego": "Red Dead Redemption 2",
@@ -493,10 +469,8 @@
    "web_ig": 1299,
    "ig_url": "https://www.instant-gaming.com/es/5679-comprar-rockstar-red-dead-redemption-2-pc-juego-rockstar/",
    "hoy_steam": 1499,
-   "hoy_ig": 1392,
-   "avisos": [
-    "Instant Gaming: la web dice 12,99 € y hoy está a 13,92 €"
-   ]
+   "hoy_ig": 1299,
+   "avisos": []
   },
   {
    "juego": "The Witcher 3: Wild Hunt",
@@ -510,10 +484,8 @@
    "web_ig": 1449,
    "ig_url": "https://www.instant-gaming.com/es/1497-comprar-gog-com-the-witcher-3-wild-hunt-remastered-pc-gog-com/",
    "hoy_steam": 1999,
-   "hoy_ig": 1552,
-   "avisos": [
-    "Instant Gaming: la web dice 14,49 € y hoy está a 15,52 €"
-   ]
+   "hoy_ig": 1449,
+   "avisos": []
   },
   {
    "juego": "Resident Evil 4",

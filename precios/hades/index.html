@@ -27,6 +27,7 @@
   <script src="/js/navidad.js"></script>
   <!-- /meta-comun -->
   <script src="/js/mi-lista.js" defer></script>
+  <script src="/js/historial.js" defer></script>
   <link rel="stylesheet" href="/css/estilo.css">
   <link rel="stylesheet" href="/css/lo-mueve.css">
 </head>
@@ -55,7 +56,7 @@
       <div>
         <h1 class="titulo-categoria">Precio de Hades en PC: ¿dónde es más barato hoy?</h1>
         <p class="intro-categoria">Comparamos <strong>cada mañana</strong> el precio de Hades en Steam y en Instant Gaming, y guardamos el histórico para decirte si es buen momento para comprarlo.</p>
-        <p class="pr-fecha">Precios comprobados el 22 de diciembre de 2026 a las 15:24. Pueden cambiar en cualquier momento.</p>
+        <p class="pr-fecha">Precios comprobados el 22 de diciembre de 2026 a las 16:46. Pueden cambiar en cualquier momento.</p>
       </div>
     </div>
 
@@ -92,8 +93,23 @@
       <p class="lm-nota">Precios en euros con IVA para España. La clave se activa en la plataforma que pone entre paréntesis.</p>
     </section>
 
+    <section class="ficha-bloque hp" aria-labelledby="titulo-historial">
+      <h2 class="titulo-seccion" id="titulo-historial">Historial de precios</h2>
+      <ul class="hp-leyenda"><li><span class="hp-clave hp-b1"></span>Steam</li></ul>
+      <div class="hp-caja" data-hist="{&quot;ini&quot;:&quot;2026-12-10&quot;,&quot;fin&quot;:&quot;2026-12-22&quot;,&quot;s&quot;:[{&quot;n&quot;:&quot;Steam&quot;,&quot;c&quot;:1,&quot;p&quot;:[[&quot;2026-12-10&quot;,2450],[&quot;2026-12-18&quot;,612]]}]}">
+        <svg class="hp-svg hp-ancha" viewBox="0 0 720 270" role="img" aria-label="Gráfica del precio de Hades desde el 10 dic 2026. Steam: mínimo 6,12 €, máximo 24,50 €." data-izq="52" data-der="706" data-arr="12" data-aba="242" data-min="0" data-max="3000"><path class="hp-reja" d="M52 242.0H706"/><text class="hp-eje" x="44" y="246.0" text-anchor="end">0 €</text><path class="hp-reja" d="M52 165.3H706"/><text class="hp-eje" x="44" y="169.3" text-anchor="end">10 €</text><path class="hp-reja" d="M52 88.7H706"/><text class="hp-eje" x="44" y="92.7" text-anchor="end">20 €</text><path class="hp-reja" d="M52 12.0H706"/><text class="hp-eje" x="44" y="16.0" text-anchor="end">30 €</text><text class="hp-eje" x="52.0" y="262" text-anchor="start">10 dic</text><text class="hp-eje" x="161.0" y="262" text-anchor="middle">12 dic</text><text class="hp-eje" x="324.5" y="262" text-anchor="middle">15 dic</text><text class="hp-eje" x="433.5" y="262" text-anchor="middle">17 dic</text><text class="hp-eje" x="597.0" y="262" text-anchor="middle">20 dic</text><text class="hp-eje" x="706.0" y="262" text-anchor="end">22 dic</text><path class="hp-linea hp-s1" d="M52.0 54.2H488.0V195.1H706.0"/><circle class="hp-punto hp-f1" cx="706.0" cy="195.1" r="5"/><path class="hp-cruz" d=""/></svg>
+        <svg class="hp-svg hp-estrecha" viewBox="0 0 350 240" role="img" aria-label="Gráfica del precio de Hades desde el 10 dic 2026. Steam: mínimo 6,12 €, máximo 24,50 €." data-izq="52" data-der="336" data-arr="12" data-aba="212" data-min="0" data-max="3000"><path class="hp-reja" d="M52 212.0H336"/><text class="hp-eje" x="44" y="216.0" text-anchor="end">0 €</text><path class="hp-reja" d="M52 145.3H336"/><text class="hp-eje" x="44" y="149.3" text-anchor="end">10 €</text><path class="hp-reja" d="M52 78.7H336"/><text class="hp-eje" x="44" y="82.7" text-anchor="end">20 €</text><path class="hp-reja" d="M52 12.0H336"/><text class="hp-eje" x="44" y="16.0" text-anchor="end">30 €</text><text class="hp-eje" x="52.0" y="232" text-anchor="start">10 dic</text><text class="hp-eje" x="146.7" y="232" text-anchor="middle">14 dic</text><text class="hp-eje" x="241.3" y="232" text-anchor="middle">18 dic</text><text class="hp-eje" x="336.0" y="232" text-anchor="end">22 dic</text><path class="hp-linea hp-s1" d="M52.0 48.7H241.3V171.2H336.0"/><circle class="hp-punto hp-f1" cx="336.0" cy="171.2" r="5"/><path class="hp-cruz" d=""/></svg>
+        <div class="hp-aviso" hidden></div>
+      </div>
+      <p class="lm-nota">Lo más barato que lo hemos visto: <strong>6,12 €</strong> en Steam, el 18 de diciembre. Guardamos el precio cada mañana desde el 10 dic 2026. Si la línea se corta, ese día no había stock o no pudimos comprobarlo.</p>
+      <details class="hp-tabla"><summary>Ver los cambios de precio en una tabla</summary>
+        <div class="tabla-scroll"><table class="pr-tabla"><thead><tr><th scope="col">Desde el</th><th scope="col">Steam</th></tr></thead><tbody><tr><th scope="row">18 dic 2026</th><td>6,12 €</td></tr><tr><th scope="row">10 dic 2026</th><td>24,50 €</td></tr></tbody></table></div>
+      </details>
+    </section>
+
     <section class="ficha-bloque lm-explica" aria-labelledby="titulo-bueno">
-      <h2 class="titulo-seccion" id="titulo-bueno">¿Es buen precio?</h2>
+      <h2 class="titulo-seccion" id="titulo-bueno">¿Es buen momento para comprar Hades?</h2>
+      <p class="pr-momento"><strong>Buen momento para comprar.</strong> Está a mitad de precio o menos en Steam (-75 %) y no lo hemos visto más barato desde que lo seguimos.</p>
       <p>En Steam está al precio más bajo que hemos visto desde que lo seguimos (10 de diciembre).</p>
       <p>Ahora mismo están las <strong>Rebajas de Invierno de Steam</strong>, hasta el 4 de enero. Es cuando más juegos bajan a la vez. <a href="/articulos/calendario-rebajas-steam.html">Ver el calendario de rebajas</a>.</p>
     </section>
@@ -111,8 +127,8 @@
       <h2 class="titulo-seccion" id="titulo-mas">Más para ahorrar</h2>
       <p class="pr-enlaces"><a class="lm-enlace" href="/precios/">Precios de todos los juegos</a> <a class="lm-enlace" href="/pc/#ofertas">Ofertas de PC de esta semana</a> <a class="lm-enlace" href="/minimos-historicos/">Mínimos históricos</a></p>
     </section>
-    <section class="ficha-bloque"><h2 class="titulo-seccion">Otros juegos que vigilamos</h2><ul><li><a href="/precios/fallout-76/">Precio de Fallout 76</a></li><li><a href="/precios/terraria/">Precio de Terraria</a></li><li><a href="/precios/until-then/">Precio de Until Then</a></li><li><a href="/precios/black-myth-wukong/">Precio de Black Myth: Wukong</a></li><li><a href="/precios/slime-rancher/">Precio de Slime Rancher</a></li><li><a href="/precios/the-blood-of-dawnwalker/">Precio de The Blood of Dawnwalker</a></li></ul></section>
-  <!-- intenciones --><section class="ficha-bloque"><h2 class="titulo-seccion">Listas donde sale este juego</h2><ul><li><a href="/juegos/roguelike/">Juegos roguelike para PC: precios de hoy</a></li><li><a href="/juegos/indie-baratos/">Juegos indie baratos: por menos de 10 €</a></li><li><a href="/juegos/accion/">Juegos de acción para PC: precios de hoy</a></li><li><a href="/juegos/indie/">Juegos indie para PC: precios de hoy</a></li></ul></section><!-- /intenciones -->
+    <section class="ficha-bloque"><h2 class="titulo-seccion">Otros juegos que vigilamos</h2><ul><li><a href="/precios/fallout-76/">Precio de Fallout 76</a></li><li><a href="/precios/terraria/">Precio de Terraria</a></li><li><a href="/precios/until-then/">Precio de Until Then</a></li><li><a href="/precios/black-myth-wukong/">Precio de Black Myth: Wukong</a></li><li><a href="/precios/slime-rancher/">Precio de Slime Rancher</a></li><li><a href="/precios/bonelab/">Precio de BONELAB</a></li></ul></section>
+  <!-- intenciones --><section class="ficha-bloque"><h2 class="titulo-seccion">Listas donde sale este juego</h2><ul><li><a href="/juegos/roguelike/">Juegos roguelike para PC: precios de hoy</a></li><li><a href="/juegos/indie-baratos/">Juegos indie baratos: por menos de 10 €</a></li><li><a href="/juegos/indie/">Juegos indie para PC: precios de hoy</a></li><li><a href="/juegos/accion/">Juegos de acción para PC: precios de hoy</a></li></ul></section><!-- /intenciones -->
   </main>
 
 
