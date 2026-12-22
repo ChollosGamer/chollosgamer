@@ -833,7 +833,8 @@
   "id": "the-binding-of-isaac-rebirth",
   "nombre": "The Binding of Isaac: Rebirth",
   "steam": 250900,
-  "ficha": "/requisitos/the-binding-of-isaac-rebirth/"
+  "ficha": "/requisitos/the-binding-of-isaac-rebirth/",
+  "ig": "https://www.instant-gaming.com/es/1027-comprar-juego-steam-the-binding-of-isaac-rebirth/"
  },
  {
   "id": "geometry-dash",
@@ -860,7 +861,8 @@
   "id": "factorio",
   "nombre": "Factorio",
   "steam": 427520,
-  "ficha": "/requisitos/factorio/"
+  "ficha": "/requisitos/factorio/",
+  "ig": "https://www.instant-gaming.com/es/2157-comprar-juego-steam-factorio/"
  },
  {
   "id": "victoria-3",
@@ -2370,7 +2372,8 @@
   "id": "half-life-alyx",
   "nombre": "Half-Life: Alyx",
   "steam": 546560,
-  "ficha": "/requisitos/half-life-alyx/"
+  "ficha": "/requisitos/half-life-alyx/",
+  "ig": "https://www.instant-gaming.com/es/5816-comprar-half-life-alyx-vr-pc-steam/"
  },
  {
   "id": "wandering-sword",
@@ -2467,7 +2470,8 @@
   "id": "left-4-dead",
   "nombre": "Left 4 Dead",
   "steam": 500,
-  "ficha": "/requisitos/left-4-dead/"
+  "ficha": "/requisitos/left-4-dead/",
+  "ig": "https://www.instant-gaming.com/es/1589-comprar-juego-steam-left-4-dead/"
  },
  {
   "id": "chivalry-2",
@@ -2521,7 +2525,8 @@
   "id": "star-wars-jedi-la-orden-ca-da",
   "nombre": "STAR WARS Jedi: La Orden caída",
   "steam": 1172380,
-  "ficha": "/requisitos/star-wars-jedi-la-orden-ca-da/"
+  "ficha": "/requisitos/star-wars-jedi-la-orden-ca-da/",
+  "ig": "https://www.instant-gaming.com/es/13428-comprar-star-wars-jedi-fallen-order-pc-juego-steam/"
  },
  {
   "id": "powerwash-simulator",
@@ -2700,7 +2705,8 @@
   "id": "mafia-edici-n-definitiva",
   "nombre": "Mafia: Edición Definitiva",
   "steam": 1030840,
-  "ficha": "/requisitos/mafia-edici-n-definitiva/"
+  "ficha": "/requisitos/mafia-edici-n-definitiva/",
+  "ig": "https://www.instant-gaming.com/es/6970-comprar-mafia-definitive-edition-definitive-edition-pc-juego-steam-europe/"
  },
  {
   "id": "metaphor-refantazio",
@@ -2755,7 +2761,8 @@
   "id": "spiritfarer-edici-n-farewell",
   "nombre": "Spiritfarer: Edición Farewell",
   "steam": 972660,
-  "ficha": "/requisitos/spiritfarer-edici-n-farewell/"
+  "ficha": "/requisitos/spiritfarer-edici-n-farewell/",
+  "ig": "https://www.instant-gaming.com/es/6270-comprar-spiritfarer-farewell-edition-farewell-edition-pc-mac-juego-steam/"
  },
  {
   "id": "half-life-2",
@@ -3073,7 +3080,8 @@
   "id": "mafia-ii-edici-n-definitiva",
   "nombre": "Mafia II: Edición Definitiva",
   "steam": 1030830,
-  "ficha": "/requisitos/mafia-ii-edici-n-definitiva/"
+  "ficha": "/requisitos/mafia-ii-edici-n-definitiva/",
+  "ig": "https://www.instant-gaming.com/es/6971-comprar-mafia-ii-definitive-edition-pc-steam/"
  },
  {
   "id": "beyond-two-souls",
@@ -3422,7 +3430,8 @@
   "id": "dirt-rally-2-0",
   "nombre": "DiRT Rally 2.0",
   "steam": 690790,
-  "ficha": "/requisitos/dirt-rally-2-0/"
+  "ficha": "/requisitos/dirt-rally-2-0/",
+  "ig": "https://www.instant-gaming.com/es/3188-comprar-dirt-rally-2-0-pc-juego-steam/"
  },
  {
   "id": "metro-last-light-redux",
@@ -3435,7 +3444,8 @@
   "id": "nier-replicant-ver-1-22474487139",
   "nombre": "NieR Replicant ver.1.22474487139...",
   "steam": 1113560,
-  "ficha": "/requisitos/nier-replicant-ver-1-22474487139/"
+  "ficha": "/requisitos/nier-replicant-ver-1-22474487139/",
+  "ig": "https://www.instant-gaming.com/es/6716-comprar-nier-replicant-ver-1-22474487139-pc-juego-steam/"
  },
  {
   "id": "final-fantasy-resonance",
@@ -3545,7 +3555,8 @@
   "id": "call-of-duty-modern-warfare-2-2009",
   "nombre": "Call of Duty: Modern Warfare 2 (2009)",
   "steam": 10180,
-  "ficha": "/requisitos/call-of-duty-modern-warfare-2-2009/"
+  "ficha": "/requisitos/call-of-duty-modern-warfare-2-2009/",
+  "ig": "https://www.instant-gaming.com/es/360-comprar-call-of-duty-modern-warfare-2-2009-pc-mac-juego-steam/"
  },
  {
   "id": "tunic",
@@ -3600,7 +3611,8 @@
   "id": "fallout-3-game-of-the-year-edition",
   "nombre": "Fallout 3: Game of the Year Edition",
   "steam": 22370,
-  "ficha": "/requisitos/fallout-3-game-of-the-year-edition/"
+  "ficha": "/requisitos/fallout-3-game-of-the-year-edition/",
+  "ig": "https://www.instant-gaming.com/es/771-comprar-fallout-3-goty-edition-goty-edition-pc-juego-steam/"
  },
  {
   "id": "diablo-ii-resurrected-infernal-edition",
@@ -4146,7 +4158,8 @@
   "id": "call-of-duty-modern-warfare-3-2011",
   "nombre": "Call of Duty: Modern Warfare 3 (2011)",
   "steam": 42680,
-  "ficha": "/requisitos/call-of-duty-modern-warfare-3-2011/"
+  "ficha": "/requisitos/call-of-duty-modern-warfare-3-2011/",
+  "ig": "https://www.instant-gaming.com/es/61-comprar-call-of-duty-modern-warfare-3-pc-juego-steam/"
  },
  {
   "id": "x4-foundations",
@@ -4248,7 +4261,8 @@
   "id": "wrc-7-fia-world-rally-championship",
   "nombre": "WRC 7 FIA World Rally Championship",
   "steam": 621830,
-  "ficha": "/requisitos/wrc-7-fia-world-rally-championship/"
+  "ficha": "/requisitos/wrc-7-fia-world-rally-championship/",
+  "ig": "https://www.instant-gaming.com/es/2096-comprar-wrc-7-world-rally-championship-pc-juego-steam/"
  },
  {
   "id": "planet-coaster",
@@ -4261,7 +4275,8 @@
   "id": "kingdom-hearts-hd-1-5-2-5-remix",
   "nombre": "KINGDOM HEARTS HD 1.5+2.5 ReMIX",
   "steam": 2552430,
-  "ficha": "/requisitos/kingdom-hearts-hd-1-5-2-5-remix/"
+  "ficha": "/requisitos/kingdom-hearts-hd-1-5-2-5-remix/",
+  "ig": "https://www.instant-gaming.com/es/16872-comprar-kingdom-hearts-hd-1-5-2-5-remix-pc-juego-steam/"
  },
  {
   "id": "minecraft-dungeons-ii",
@@ -4433,7 +4448,8 @@
   "id": "the-walking-dead",
   "nombre": "The Walking Dead",
   "steam": 207610,
-  "ficha": "/requisitos/the-walking-dead/"
+  "ficha": "/requisitos/the-walking-dead/",
+  "ig": "https://www.instant-gaming.com/es/435-comprar-juego-steam-the-walking-dead/"
  },
  {
   "id": "hitman-absolution",
@@ -4548,7 +4564,8 @@
   "id": "the-binding-of-isaac",
   "nombre": "The Binding of Isaac",
   "steam": 113200,
-  "ficha": "/requisitos/the-binding-of-isaac/"
+  "ficha": "/requisitos/the-binding-of-isaac/",
+  "ig": "https://www.instant-gaming.com/es/1720-comprar-juego-steam-the-binding-of-isaac/"
  },
  {
   "id": "saints-row-the-third",
@@ -4650,13 +4667,15 @@
   "id": "squad",
   "nombre": "Squad",
   "steam": 393380,
-  "ficha": "/requisitos/squad/"
+  "ficha": "/requisitos/squad/",
+  "ig": "https://www.instant-gaming.com/es/1309-comprar-juego-steam-squad/"
  },
  {
   "id": "the-elder-scrolls-iv-oblivion-game-of-the-year-edition-2009",
   "nombre": "The Elder Scrolls IV: Oblivion Game of the Year Edition (2009)",
   "steam": 22330,
-  "ficha": "/requisitos/the-elder-scrolls-iv-oblivion-game-of-the-year-edition-2009/"
+  "ficha": "/requisitos/the-elder-scrolls-iv-oblivion-game-of-the-year-edition-2009/",
+  "ig": "https://www.instant-gaming.com/es/792-comprar-the-elder-scrolls-iv-oblivion-goty-edition-goty-edition-pc-juego-steam/"
  },
  {
   "id": "star-wars-battlefront-ii-classic-2005",
@@ -4889,7 +4908,8 @@
   "id": "game-dev-tycoon",
   "nombre": "Game Dev Tycoon",
   "steam": 239820,
-  "ficha": "/requisitos/game-dev-tycoon/"
+  "ficha": "/requisitos/game-dev-tycoon/",
+  "ig": "https://www.instant-gaming.com/es/4232-comprar-juego-steam-game-dev-tycoon/"
  },
  {
   "id": "thronefall",
@@ -5013,7 +5033,8 @@
   "id": "hero-siege",
   "nombre": "Hero Siege",
   "steam": 269210,
-  "ficha": "/requisitos/hero-siege/"
+  "ficha": "/requisitos/hero-siege/",
+  "ig": "https://www.instant-gaming.com/es/2085-comprar-juego-steam-hero-siege/"
  },
  {
   "id": "machine-party",
@@ -5219,7 +5240,8 @@
   "id": "va-11-hall-a-cyberpunk-bartender-action",
   "nombre": "VA-11 Hall-A: Cyberpunk Bartender Action",
   "steam": 447530,
-  "ficha": "/requisitos/va-11-hall-a-cyberpunk-bartender-action/"
+  "ficha": "/requisitos/va-11-hall-a-cyberpunk-bartender-action/",
+  "ig": "https://www.instant-gaming.com/es/1929-comprar-juego-steam-va-11-hall-a-cyberpunk-bartender-action/"
  },
  {
   "id": "far-cry-new-dawn",
@@ -5680,7 +5702,8 @@
   "id": "bastion",
   "nombre": "Bastion",
   "steam": 107100,
-  "ficha": "/requisitos/bastion/"
+  "ficha": "/requisitos/bastion/",
+  "ig": "https://www.instant-gaming.com/es/1676-comprar-juego-steam-bastion/"
  },
  {
   "id": "hand-simulator",
@@ -5822,7 +5845,8 @@
   "id": "whos-your-daddy",
   "nombre": "Who's Your Daddy?!",
   "steam": 427730,
-  "ficha": "/requisitos/whos-your-daddy/"
+  "ficha": "/requisitos/whos-your-daddy/",
+  "ig": "https://www.instant-gaming.com/es/1492-comprar-juego-steam-whos-your-daddy/"
  },
  {
   "id": "pro-soccer-online",
@@ -5834,7 +5858,8 @@
   "id": "deus-ex-human-revolution-directors-cut",
   "nombre": "Deus Ex: Human Revolution - Director's Cut",
   "steam": 238010,
-  "ficha": "/requisitos/deus-ex-human-revolution-directors-cut/"
+  "ficha": "/requisitos/deus-ex-human-revolution-directors-cut/",
+  "ig": "https://www.instant-gaming.com/es/64-comprar-deus-ex-human-revolution-director-s-cut-director-s-cut-pc-mac-juego-steam-europe/"
  },
  {
   "id": "magical-girl-witch-trials",
@@ -5860,7 +5885,8 @@
   "id": "s-t-a-l-k-e-r-call-of-pripyat",
   "nombre": "S.T.A.L.K.E.R.: Call of Pripyat",
   "steam": 41700,
-  "ficha": "/requisitos/s-t-a-l-k-e-r-call-of-pripyat/"
+  "ficha": "/requisitos/s-t-a-l-k-e-r-call-of-pripyat/",
+  "ig": "https://www.instant-gaming.com/es/1464-comprar-s-t-a-l-k-e-r-call-of-pripyat-pc-juego-steam/"
  },
  {
   "id": "endacopia",
@@ -6113,7 +6139,8 @@
   "id": "zero-parades-directors-cut",
   "nombre": "ZERO PARADES: Director's Cut",
   "steam": 2863680,
-  "ficha": "/requisitos/zero-parades-directors-cut/"
+  "ficha": "/requisitos/zero-parades-directors-cut/",
+  "ig": "https://www.instant-gaming.com/es/20162-comprar-zero-parades-for-dead-spies-pc-steam/"
  },
  {
   "id": "the-elder-scrolls-iii-morrowind-game-of-the-year-edition",
@@ -6133,7 +6160,8 @@
   "id": "skullgirls-2nd-encore",
   "nombre": "Skullgirls 2nd Encore",
   "steam": 245170,
-  "ficha": "/requisitos/skullgirls-2nd-encore/"
+  "ficha": "/requisitos/skullgirls-2nd-encore/",
+  "ig": "https://www.instant-gaming.com/es/513-comprar-skullgirls-pc-mac-juego-steam/"
  },
  {
   "id": "yunyun-syndrome-rhythm-psychosis",
@@ -6716,7 +6744,8 @@
   "id": "x-plane-11",
   "nombre": "X-Plane 11",
   "steam": 269950,
-  "ficha": "/requisitos/x-plane-11/"
+  "ficha": "/requisitos/x-plane-11/",
+  "ig": "https://www.instant-gaming.com/es/2566-comprar-juego-steam-x-plane-11/"
  },
  {
   "id": "gorogoa",
@@ -6784,7 +6813,8 @@
   "id": "il-2-sturmovik-battle-of-stalingrad",
   "nombre": "IL-2 Sturmovik: Battle of Stalingrad",
   "steam": 307960,
-  "ficha": "/requisitos/il-2-sturmovik-battle-of-stalingrad/"
+  "ficha": "/requisitos/il-2-sturmovik-battle-of-stalingrad/",
+  "ig": "https://www.instant-gaming.com/es/1606-comprar-juego-steam-il-2-sturmovik-battle-of-stalingrad/"
  },
  {
   "id": "demonologist",
@@ -6860,7 +6890,8 @@
   "id": "warhammer-40-000-space-marine-anniversary-edition",
   "nombre": "Warhammer 40,000: Space Marine - Anniversary Edition",
   "steam": 55150,
-  "ficha": "/requisitos/warhammer-40-000-space-marine-anniversary-edition/"
+  "ficha": "/requisitos/warhammer-40-000-space-marine-anniversary-edition/",
+  "ig": "https://www.instant-gaming.com/es/54-comprar-warhammer-40-000-space-marine-anniversary-edition-anniversary-edition-pc-juego-steam/"
  },
  {
   "id": "magicka",
