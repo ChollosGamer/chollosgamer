@@ -121,7 +121,7 @@ def limpio(t):
 
 
 def url_loaded(u):
-    """La URL real de loaded.com, venga directa o dentro de un enlace de Impact. Sin parámetros."""
+    """La URL real de loaded.com, venga directa o dentro de un enlace de Impact. Sin parámetros ni idioma (/es_es/)."""
     p = urllib.parse.urlparse(u or "")
     if not p.netloc.endswith("loaded.com") or p.netloc.startswith("go."):
         dentro = urllib.parse.parse_qs(p.query).get("u")
@@ -130,13 +130,19 @@ def url_loaded(u):
         p = urllib.parse.urlparse(dentro[0])
         if not p.netloc.endswith("loaded.com"):
             return None
-    return f"https://www.loaded.com{p.path.rstrip('/')}"
+    return "https://www.loaded.com" + re.sub(r"^/[a-z]{2}_[a-z]{2}(?=/)", "", p.path.rstrip("/"))
+
+
+# Cómo acaba la dirección de una clave de Steam que vale en España: sin región, Europa o todo el mundo.
+LOADED_REGIONES = {"-pc-steam": "Clave de Steam.", "-pc-steam-eu": "Clave de Steam, Europa.",
+                   "-pc-steam-ww": "Clave de Steam, válida en todo el mundo."}
 
 
 def leer_articulo_loaded(x):
-    """Un producto del catálogo, o None si no es una clave de Steam para PC en euros."""
+    """Un producto del catálogo, o None si no es una clave de Steam para PC, en euros y válida en España."""
     url = url_loaded(x.get("Url"))
-    if not url or x.get("Currency") != "EUR" or not re.search(r"-pc-steam$", url):
+    region = re.search(r"-pc-steam(?:-eu|-ww)?$", url or "")
+    if not region or x.get("Currency") != "EUR":
         return None
     try:
         precio = int(round(float(x["CurrentPrice"]) * 100))
@@ -145,7 +151,7 @@ def leer_articulo_loaded(x):
     if precio <= 0:
         return None
     return {"tienda": "Loaded", "precio": precio, "stock": x.get("StockAvailability") == "InStock", "url": url,
-            "afiliado": LOADED_ENLACE + urllib.parse.quote(url, safe=""), "detalle": "Clave de Steam."}
+            "afiliado": LOADED_ENLACE + urllib.parse.quote(url, safe=""), "detalle": LOADED_REGIONES[region.group()]}
 
 
 class Loaded:
@@ -161,7 +167,10 @@ class Loaded:
                 self.catalogo = {o["url"]: o for o in self._bajar(sid, token)}
             except Exception as e:
                 print("Loaded (Impact):", type(e).__name__, getattr(e, "code", ""), file=sys.stderr)
-            print(f"Loaded: {len(self.catalogo)} claves de Steam en el catálogo")
+            suyas = [f"{nombres[a]} {o['precio'] / 100:.2f} ({o['url'].rsplit('/', 1)[-1]})"
+                     for a in nombres if (o := self.oferta(a))]
+            print(f"Loaded: {len(self.catalogo)} claves de Steam en el catálogo, {len(suyas)} de {len(nombres)} juegos:")
+            print("; ".join(suyas))
 
     @staticmethod
     def _bajar(sid, token):
@@ -184,8 +193,11 @@ class Loaded:
         """Solo por URL ya comprobada o por nombre idéntico: si hay duda, no hay oferta."""
         if self.urls.get(appid) in self.catalogo:
             return self.catalogo[self.urls[appid]]
-        slug = limpio(self.nombres.get(appid, "")).replace(" ", "-")
-        return self.catalogo.get(f"https://www.loaded.com/{slug}-pc-steam") if slug else None
+        nombre = self.nombres.get(appid, "")
+        # «Marvel's» es marvel-s en sus direcciones casi siempre, y marvels en alguna.
+        slugs = {limpio(n).replace(" ", "-") for n in (nombre, re.sub("['’]", " ", nombre))} - {""}
+        ofertas = [self.catalogo.get(f"https://www.loaded.com/{s}{r}") for s in slugs for r in LOADED_REGIONES]
+        return min((o for o in ofertas if o and o["stock"]), key=lambda o: o["precio"], default=None)
 
 
 # ---------------------------------------------------------------- Eneba (catálogo CSV de afiliados)
