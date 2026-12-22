@@ -15,8 +15,9 @@ on:
 permissions:
   contents: write
 
+# Una cola por rama: con una sola, la prueba de una rama cancelaba la actualización de main que estaba esperando.
 concurrency:
-  group: precios
+  group: precios-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
