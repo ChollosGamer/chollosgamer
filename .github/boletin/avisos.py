@@ -211,6 +211,45 @@ def mejores(datos, juegos, n=5):
     return filas[:n]
 
 
+def portada_correo(id_, juegos):
+    """URL absoluta de la portada (JPG, que sí se ve en los correos) sacada de la ficha de requisitos."""
+    j = juegos[id_]
+    try:
+        t = open(os.path.join(RAIZ, j["ficha"].strip("/"), "index.html"), encoding="utf-8").read()
+        return re.search(r'<meta property="og:image" content="([^"]+)"', t).group(1)
+    except Exception:
+        return f"{WEB}/img/juegos/ofertas/{j['steam']}.jpg"
+
+
+FONDO, TARJETA, NARANJA, TEXTO, SUAVE = "#0b1533", "#14224a", "#f97316", "#ffffff", "#9fb0d8"
+
+
+def html_correo(titulo, intro, tarjetas, pie_extra=""):
+    """Correo en HTML con tablas y estilos en línea (lo que aguantan Gmail, Outlook y el móvil)."""
+    return f"""<div style="background:{FONDO};padding:0;margin:0;font-family:Arial,Helvetica,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{FONDO}"><tr><td align="center">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%">
+<tr><td><a href="{WEB}/"><img src="{WEB}/img/boletin-banner.png" alt="ChollosGamer" width="600" style="display:block;width:100%;height:auto;border:0"></a></td></tr>
+<tr><td style="padding:22px 20px 6px;color:{TEXTO}"><h1 style="margin:0 0 8px;font-size:24px;line-height:1.25;color:{TEXTO}">{esc(titulo)}</h1>
+<p style="margin:0;font-size:15px;line-height:1.5;color:{SUAVE}">{intro}</p></td></tr>
+{tarjetas}
+<tr><td style="padding:18px 20px 8px" align="center"><a href="{WEB}/pc/" style="display:inline-block;background:{NARANJA};color:#fff;text-decoration:none;font-weight:bold;font-size:16px;padding:12px 22px;border-radius:8px">Ver todas las ofertas</a></td></tr>
+<tr><td style="padding:14px 20px 26px;font-size:12px;line-height:1.5;color:{SUAVE}">{pie_extra}Algunos enlaces de la web son de afiliado: si compras podemos recibir una pequeña comisión, sin coste extra para ti. Los precios pueden cambiar en cualquier momento.</td></tr>
+</table></td></tr></table></div>"""
+
+
+def tarjeta(nombre, imagen, enlace, precio, detalle, pct=None):
+    sello = (f'<span style="display:inline-block;background:#16a34a;color:#fff;font-weight:bold;font-size:13px;padding:2px 8px;border-radius:999px;margin-left:8px">-{pct} %</span>'
+             if pct else "")
+    return f"""<tr><td style="padding:10px 20px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{TARJETA};border-radius:10px;overflow:hidden">
+<tr><td><a href="{esc(enlace)}"><img src="{esc(imagen)}" alt="{esc(nombre)}" width="560" style="display:block;width:100%;height:auto;border:0"></a></td></tr>
+<tr><td style="padding:14px 16px;color:{TEXTO}"><div style="font-size:18px;font-weight:bold">{esc(nombre)}</div>
+<div style="margin-top:6px"><span style="font-size:24px;font-weight:bold;color:{NARANJA}">{esc(precio)}</span>{sello}</div>
+<div style="margin-top:4px;font-size:13px;color:{SUAVE}">{esc(detalle)}</div>
+<div style="margin-top:12px"><a href="{esc(enlace)}" style="color:#fff;background:{NARANJA};text-decoration:none;font-weight:bold;font-size:14px;padding:8px 14px;border-radius:6px;display:inline-block">Ver dónde es más barato</a></div></td></tr>
+</table></td></tr>"""
+
+
 def boletin(datos, juegos):
     hoy = datos["actualizado"][:10]
     top = mejores(datos, juegos)
@@ -218,14 +257,14 @@ def boletin(datos, juegos):
     asunto = f"Las 5 mejores ofertas de PC de la semana ({f.day}/{f.month})"
     if not top:
         return None, None
-    lineas = ["Hola. Estas son las mejores ofertas de juegos de PC que hemos comprobado esta semana (precios de hoy, pueden cambiar):", ""]
-    for _, id_, nombre, mejor, normal, pct, donde in top:
-        lineas += [f"### {nombre}", f"**{euros(mejor)}** en {donde} (precio normal {euros(normal)}, -{pct} %).",
-                   f"[Ver dónde es más barato]({WEB}/precios/{id_}/)", ""]
-    lineas += [f"Todas las ofertas: [{WEB}/pc/]({WEB}/pc/)", "",
-               "Algunos enlaces de la web son de afiliado: si compras podemos recibir una pequeña comisión, sin coste extra para ti.", "",
-               "Recibes este correo porque te apuntaste al boletín de ChollosGamer. Puedes darte de baja con el enlace que Buttondown pone al pie."]
-    return asunto, "\n".join(lineas)
+    tarjetas = "\n".join(
+        tarjeta(nombre, portada_correo(id_, juegos), f"{WEB}/precios/{id_}/", euros(mejor),
+                f"en {donde} · precio normal {euros(normal)}", pct)
+        for _, id_, nombre, mejor, normal, pct, donde in top)
+    cuerpo = html_correo("Las 5 mejores ofertas de PC de la semana",
+                         "Hemos comprobado los precios de hoy en Steam y en tiendas de claves. Estos son los cinco mejores chollos.",
+                         tarjetas, "Recibes este correo porque te apuntaste al boletín de ChollosGamer; puedes darte de baja con el enlace de abajo. ")
+    return asunto, cuerpo
 
 
 def bajadas(datos, juegos):
@@ -320,8 +359,10 @@ def main():
         print(f"Bajadas: {len(lista)}")
         for id_, nombre, ahora, antes, donde in lista:
             asunto = f"{nombre} ha bajado a {euros(ahora)}"
-            cuerpo = (f"{nombre} ha bajado de {euros(antes)} a **{euros(ahora)}** en {donde}.\n\n[Ver el precio en todas las tiendas]({WEB}/precios/{id_}/)\n\n"
-                      "Recibes este aviso porque lo pediste en chollosgamer.es. Puedes darte de baja con el enlace al pie. Enlace de afiliado posible en la ficha.")
+            cuerpo = html_correo(f"{nombre} ha bajado de precio", "El juego que seguías ha bajado. Aquí tienes el precio de hoy.",
+                                 tarjeta(nombre, portada_correo(id_, juegos), f"{WEB}/precios/{id_}/", euros(ahora),
+                                         f"en {donde} · antes {euros(antes)}", round(100 - ahora * 100 / antes)),
+                                 "Recibes este aviso porque lo pediste en chollosgamer.es; puedes darte de baja con el enlace de abajo. ")
             print(" -", asunto)
             if enviar:
                 crear_correo(asunto, cuerpo, "precio-" + id_)
