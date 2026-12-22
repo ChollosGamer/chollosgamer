@@ -1,0 +1,30 @@
+# Boletín semanal de ChollosGamer: cada jueves prepara las 5 mejores ofertas y las crea en Buttondown.
+# Hasta que Alex ponga la variable BOLETIN_ESTADO=programado (Settings > Variables), solo crea un BORRADOR
+# para revisarlo y enviarlo a mano desde buttondown.com. Necesita el secreto BUTTONDOWN_API_KEY y «usuario»
+# en .github/boletin/config.json; si falta algo, solo imprime el texto (prueba en seco).
+# Se puede lanzar a mano desde Actions (workflow_dispatch).
+name: Boletín semanal
+
+on:
+  schedule:
+    - cron: '17 9 * * 4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: boletin
+  cancel-in-progress: false
+
+jobs:
+  boletin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar el boletín
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          BOLETIN_ESTADO: ${{ vars.BOLETIN_ESTADO }}
+        run: python3 .github/boletin/avisos.py semanal --enviar
