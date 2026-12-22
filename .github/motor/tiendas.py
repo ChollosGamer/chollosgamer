@@ -1,0 +1,174 @@
+"""De dónde saca precios el motor. Solo fuentes que lo permiten; si una falla o nos frena, se deja.
+
+- Steam: precios (appdetails) y fecha de fin de la oferta + reseñas (IStoreBrowseService/GetItems).
+- Instant Gaming: la ficha del juego, despacio (3 s entre peticiones).
+- Loaded: catálogo oficial de afiliados en Impact. Su web bloquea a los programas, así que solo se
+  usa si están los secretos IMPACT_SID e IMPACT_TOKEN.
+"""
+import base64
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+import unicodedata
+import urllib.error
+import urllib.parse
+import urllib.request
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(AQUI, "..", "precios"))
+from precios import IGR, MADRID, UA, pedir, precio_ig, precios_steam, tienda_ig  # noqa: E402,F401
+
+LOADED_CATALOGO = "12163"
+LOADED_ENLACE = "https://go.loaded.com/c/8430825/1566025/18216?partnerpropertyid=9300925&u="
+
+
+# ---------------------------------------------------------------- Steam
+def detalles_steam(ids):
+    """{appid: {"fin": datetime|None, "final", "desc", "resenas", "positivas"}}"""
+    out = {}
+    for i in range(0, len(ids), 50):
+        entrada = {"ids": [{"appid": int(a)} for a in ids[i:i + 50]],
+                   "context": {"country_code": "ES", "language": "spanish"},
+                   "data_request": {"include_reviews": True, "include_best_purchase_option": True}}
+        url = ("https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json="
+               + urllib.parse.quote(json.dumps(entrada)))
+        try:
+            _, txt = pedir(url)
+            articulos = json.loads(txt)["response"].get("store_items", [])
+        except Exception as e:  # sin fechas no se añaden juegos nuevos; lo demás sigue
+            print("Steam (fechas y reseñas):", e, file=sys.stderr)
+            continue
+        for x in articulos:
+            out[str(x.get("appid"))] = leer_articulo(x)
+        time.sleep(2)
+    return out
+
+
+def leer_articulo(x):
+    op = x.get("best_purchase_option") or {}
+    r = (x.get("reviews") or {}).get("summary_filtered") or {}
+    fechas = [d["discount_end_date"] for d in op.get("active_discounts") or [] if d.get("discount_end_date")]
+    return {"fin": dt.datetime.fromtimestamp(min(fechas), MADRID) if fechas else None,
+            "final": int(op["final_price_in_cents"]) if op.get("final_price_in_cents") else None,
+            "desc": op.get("discount_pct") or 0,
+            "resenas": r.get("review_count") or 0, "positivas": r.get("percent_positive") or 0}
+
+
+# ---------------------------------------------------------------- Instant Gaming
+def detalle_ig(url):
+    """La nota de la 2.ª fila, sacada de la propia URL de la ficha."""
+    plataforma = tienda_ig(url)
+    texto = "Clave de Steam" if plataforma == "Steam" else f"Clave de <strong>{plataforma}</strong> (no de Steam)"
+    if "europe-us-canada" in url:
+        texto += ", Europa, EE. UU. y Canadá"
+    elif re.search(r"-europe/?$", url):
+        texto += ", Europa"
+    return texto + "."
+
+
+class InstantGaming:
+    nombre = "Instant Gaming"
+
+    def __init__(self, urls):
+        self.urls, self.parado, self.memoria = urls, False, {}
+
+    def oferta(self, appid):
+        """Oferta de hoy o None si no se ha podido leer."""
+        url = self.urls.get(appid)
+        if not url or self.parado:
+            return None
+        if appid not in self.memoria:
+            r = None
+            try:
+                r = precio_ig(url)
+                if len(self.memoria) < 3:  # diagnóstico temporal: en qué moneda contesta
+                    _, h = pedir(url)
+                    print("DIAG", appid, r, re.findall(r'<meta itemprop="price[^>]*>', h)[:4],
+                          sorted(set(re.findall(r'[^"\'\s]{0,60}currency[^"\'\s]{0,60}', h)))[:25],
+                          re.findall(r'<div class="total">[^<]*</div>', h)[:3], re.findall(r'<html[^>]*>', h)[:1])
+            except PermissionError as e:
+                self.parado = True
+                print(f"Instant Gaming nos ha frenado ({e}): no pido más hoy.", file=sys.stderr)
+            except Exception as e:
+                print(f"Instant Gaming {appid}: {e}", file=sys.stderr)
+            time.sleep(3)
+            self.memoria[appid] = r and {"tienda": self.nombre, "precio": r[0], "stock": r[1], "url": url,
+                                         "afiliado": url + IGR, "detalle": detalle_ig(url)}
+        return self.memoria[appid]
+
+
+# ---------------------------------------------------------------- Loaded (catálogo de Impact)
+def limpio(t):
+    t = unicodedata.normalize("NFKD", t.replace("™", "").replace("®", "")).encode("ascii", "ignore").decode().lower()
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", t.replace("'", "")).split())
+
+
+def url_loaded(u):
+    """La URL real de loaded.com, venga directa o dentro de un enlace de Impact. Sin parámetros."""
+    p = urllib.parse.urlparse(u or "")
+    if not p.netloc.endswith("loaded.com") or p.netloc.startswith("go."):
+        dentro = urllib.parse.parse_qs(p.query).get("u")
+        if not dentro:
+            return None
+        p = urllib.parse.urlparse(dentro[0])
+        if not p.netloc.endswith("loaded.com"):
+            return None
+    return f"https://www.loaded.com{p.path.rstrip('/')}"
+
+
+def leer_articulo_loaded(x):
+    """Un producto del catálogo, o None si no es una clave de Steam para PC en euros."""
+    url = url_loaded(x.get("Url"))
+    if not url or x.get("Currency") != "EUR" or not re.search(r"-pc-steam$", url):
+        return None
+    try:
+        precio = int(round(float(x["CurrentPrice"]) * 100))
+    except (KeyError, TypeError, ValueError):
+        return None
+    if precio <= 0:
+        return None
+    return {"tienda": "Loaded", "precio": precio, "stock": x.get("StockAvailability") == "InStock", "url": url,
+            "afiliado": LOADED_ENLACE + urllib.parse.quote(url, safe=""), "detalle": "Clave de Steam."}
+
+
+class Loaded:
+    nombre = "Loaded"
+
+    def __init__(self, urls, nombres):
+        """urls: {appid: URL ya comprobada a mano}; nombres: {appid: nombre} para el resto."""
+        self.urls, self.nombres, self.catalogo = urls, nombres, {}
+        sid, token = os.environ.get("IMPACT_SID"), os.environ.get("IMPACT_TOKEN")
+        self.activa = bool(sid and token)
+        if self.activa:
+            try:
+                self.catalogo = {o["url"]: o for o in self._bajar(sid, token)}
+            except Exception as e:
+                print("Loaded (Impact):", type(e).__name__, getattr(e, "code", ""), file=sys.stderr)
+            print(f"Loaded: {len(self.catalogo)} claves de Steam en el catálogo")
+
+    @staticmethod
+    def _bajar(sid, token):
+        cab = {"Authorization": "Basic " + base64.b64encode(f"{sid}:{token}".encode()).decode(),
+               "Accept": "application/json", "User-Agent": UA}
+        ruta = f"/Mediapartners/{sid}/Catalogs/{LOADED_CATALOGO}/Items?PageSize=1000"
+        for _ in range(60):
+            with urllib.request.urlopen(urllib.request.Request("https://api.impact.com" + ruta, headers=cab), timeout=60) as r:
+                d = json.load(r)
+            for x in d.get("Items") or []:
+                o = leer_articulo_loaded(x)
+                if o:
+                    yield o
+            ruta = d.get("@nextpageuri")
+            if not ruta or not ruta.startswith("/"):
+                return
+            time.sleep(1)
+
+    def oferta(self, appid):
+        """Solo por URL ya comprobada o por nombre idéntico: si hay duda, no hay oferta."""
+        if self.urls.get(appid) in self.catalogo:
+            return self.catalogo[self.urls[appid]]
+        slug = limpio(self.nombres.get(appid, "")).replace(" ", "-")
+        return self.catalogo.get(f"https://www.loaded.com/{slug}-pc-steam") if slug else None
