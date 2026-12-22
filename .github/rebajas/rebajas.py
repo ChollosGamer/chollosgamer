@@ -18,6 +18,7 @@ import urllib.parse
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "..", "precios"))
+import historial  # noqa: E402
 from precios import MADRID, RAIZ, euros, pedir, precio_ig, precios_steam  # noqa: E402
 
 
@@ -67,7 +68,7 @@ def main():
         minimo = int(sys.argv[sys.argv.index("--min") + 1])
     hoy = dt.datetime.now(MADRID).date().isoformat()
     juegos = lista_juegos()
-    historico = leer("datos/historial.json")
+    historico = historial.leer(os.path.join(RAIZ, "datos/historial.json"))
     steam = precios_steam(juegos)
 
     candidatos, menor, sin_rebaja, sin_precio = [], [], [], []
