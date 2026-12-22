@@ -1,0 +1,86 @@
+# Motor de ofertas de ChollosGamer: después de los precios de cada mañana, compara las ofertas publicadas con
+# Steam y las tiendas afiliadas, prepara los cambios y los deja en UN PR (rama motor/ofertas) que Alex aprueba.
+# No publica nada solo. Si el PR sigue abierto al día siguiente, se rehace con los precios nuevos.
+#
+# Secretos opcionales (Settings > Secrets and variables > Actions): IMPACT_SID e IMPACT_TOKEN, para leer Loaded.
+# Para que pueda abrir el PR: Settings > Actions > General > «Allow GitHub Actions to create and approve pull requests».
+name: Motor de ofertas
+
+on:
+  workflow_run:
+    workflows: ['Precios por juego']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']   # en las ramas solo se prueba: no abre ningún PR
+    paths: ['.github/motor/**', '.github/workflows/motor.yml']
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: motor-ofertas
+  cancel-in-progress: false
+
+jobs:
+  motor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RAMA: motor/ofertas
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
+
+      - name: Pruebas del motor
+        run: python3 .github/motor/test_motor.py
+
+      - name: Preparar los cambios
+        id: motor
+        env:
+          IMPACT_SID: ${{ secrets.IMPACT_SID }}
+          IMPACT_TOKEN: ${{ secrets.IMPACT_TOKEN }}
+        run: |
+          python3 .github/motor/motor.py --informe "$RUNNER_TEMP/informe.md"
+          cat "$RUNNER_TEMP/informe.md" >> "$GITHUB_STEP_SUMMARY"
+          git diff --stat
+
+      - name: Comprobar enlaces y páginas
+        run: python3 .github/comprobador/comprobar.py
+
+      - name: Subir la rama y abrir o actualizar el PR
+        if: ${{ github.event_name != 'push' && steps.motor.outputs.hay_cambios == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DIA=$(TZ=Europe/Madrid date +%d/%m/%Y)
+          TITULO="Ofertas del $DIA (motor automático)"
+          git config user.name "ChollosGamer bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Si alguien ha añadido cambios a mano en el PR (por ejemplo, la reventa), no se pisan.
+          if git fetch -q --depth=1 origin "$RAMA" 2>/dev/null; then
+            AUTOR=$(git log -1 --format=%an FETCH_HEAD)
+            ABIERTO=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:$RAMA" --jq length)
+            if [ "$AUTOR" != "ChollosGamer bot" ] && [ "$ABIERTO" != "0" ]; then
+              echo "::warning title=PR sin tocar::El PR abierto tiene cambios a mano de $AUTOR: hoy no lo rehago."
+              exit 0
+            fi
+          fi
+          git checkout -q -B "$RAMA"
+          git add index.html pc minimos-historicos juegos-multijugador sitemap.xml
+          git commit -q -m "$TITULO"
+          git push -q -f origin "$RAMA"
+          {
+            echo "Cambios preparados por el motor de ofertas. **No se publica nada hasta que se fusione este PR.**"
+            echo
+            cat "$RUNNER_TEMP/informe.md"
+          } > "$RUNNER_TEMP/pr.md"
+          NUM=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=open&head=$GITHUB_REPOSITORY_OWNER:$RAMA" --jq '.[0].number // empty')
+          if [ -n "$NUM" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$NUM" -f title="$TITULO" -F body=@"$RUNNER_TEMP/pr.md" --jq .html_url
+          elif ! gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="$TITULO" -f head="$RAMA" -f base=main -F body=@"$RUNNER_TEMP/pr.md" --jq .html_url; then
+            echo "::warning title=PR sin abrir::La rama $RAMA está lista, pero GitHub no deja que Actions abra el PR. Se abre en https://github.com/$GITHUB_REPOSITORY/compare/main...$RAMA?expand=1"
+          fi

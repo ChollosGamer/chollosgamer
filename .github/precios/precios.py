@@ -24,7 +24,10 @@ import time
 import urllib.request
 import urllib.error
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # también cuando lo carga intenciones/generar.py
 import historial
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "boletin"))
+import avisos  # formularios de avisos por correo (apagados mientras boletin/config.json no tenga «usuario»)
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 JUEGOS = os.path.join(RAIZ, ".github", "precios", "juegos.json")
@@ -195,6 +198,7 @@ def trozos_comunes():
 
 def cabeza(titulo, desc, url, imagen, ldjson, extra=""):
     _, _, csp, fijos, scripts = COMUN
+    csp = avisos.csp(csp)
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -437,7 +441,7 @@ def pagina_juego(j, g, h, hoy):
       {gana}
       <div><button type="button" class="ml-boton" id="ml-boton" data-juego="{j["id"]}" data-nombre="{esc(nombre)}" data-precio="{min(ofertas) if ofertas else 0}" aria-pressed="false" hidden>☆ Avísame cuando baje</button><a class="ml-ver lm-enlace" id="ml-ver" href="/mi-lista/" hidden>Ver mi lista</a></div>
     </section>
-
+{avisos.bloque_juego(j)}
     <section class="ficha-bloque" aria-labelledby="titulo-tabla">
       <h2 class="titulo-seccion" id="titulo-tabla">Precios de hoy</h2>
       <div class="tabla-scroll"><table class="pr-tabla">
@@ -564,7 +568,7 @@ def pagina_mi_lista():
     <div class="ml-lista" id="ml-lista"></div>
     <p id="ml-vacia" hidden>Tu lista está vacía. Entra en <a href="/precios/">los precios de cualquier juego</a> y pulsa «Avísame cuando baje».</p>
     <section class="ficha-bloque lm-explica" aria-labelledby="titulo-avisos">
-      <h2 class="titulo-seccion" id="titulo-avisos">¿Quieres el aviso en el móvil?</h2>
+      <h2 class="titulo-seccion" id="titulo-avisos">¿Quieres el aviso en el móvil?</h2>{avisos.bloque_mi_lista()}
     </section>
   </main>
 {pie}"""
@@ -640,7 +644,12 @@ def main():
     open(os.path.join(RAIZ, "precios", "index.html"), "w", encoding="utf-8").write(pagina_indice(juegos, datos, hoy_datos))
     os.makedirs(os.path.join(RAIZ, "mi-lista"), exist_ok=True)
     open(os.path.join(RAIZ, "mi-lista", "index.html"), "w", encoding="utf-8").write(pagina_mi_lista())
+    if avisos.activo():
+        os.makedirs(os.path.join(RAIZ, "avisos"), exist_ok=True)
+        open(os.path.join(RAIZ, "avisos", "index.html"), "w", encoding="utf-8").write(avisos.pagina_avisos(cabeza, COMUN))
+    avisos.aplicar_legal()
     sitemap(con_pagina, hoy_datos)
+    avisos.sitemap(hoy_datos)
     print(f"Páginas de precios: {len(con_pagina)}")
 
 

@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Avisos de bajada de precio y boletín semanal de ChollosGamer (Buttondown).
+
+Qué hace:
+  - formularios de suscripción (HTML puro, sin JavaScript ni cookies nuestras) que envían el correo
+    directamente a Buttondown; Buttondown manda el correo de confirmación (doble opt-in) y guarda al suscriptor.
+  - el aviso de un juego usa la etiqueta «precio-<id>»; el boletín, la etiqueta «boletin».
+  - páginas y textos legales solo si .github/boletin/config.json tiene «usuario». Si está vacío, no cambia nada.
+
+Uso (desde la raíz del repo):
+  python3 .github/boletin/avisos.py semanal            # imprime el boletín semanal (Markdown)
+  python3 .github/boletin/avisos.py semanal --enviar   # lo crea en Buttondown como BORRADOR (necesita BUTTONDOWN_API_KEY)
+  python3 .github/boletin/avisos.py alertas [--enviar] # avisos de bajada: un borrador por juego, solo a su etiqueta
+Con BOLETIN_ESTADO=programado el correo se pone en cola de envío (about_to_send) en vez de borrador.
+"""
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "precios"))
+import historial
+
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+HISTORIAL = os.path.join(RAIZ, "datos", "historial.json")
+CONFIG = os.path.join(RAIZ, ".github", "boletin", "config.json")
+WEB = "https://chollosgamer.es"
+MIN_BAJADA_PCT = 10   # un aviso de bajada solo sale si el precio baja al menos un 10 %...
+MIN_BAJADA_CENT = 300  # ...o 3 €
+
+
+def usuario():
+    try:
+        u = json.load(open(CONFIG, encoding="utf-8")).get("usuario", "").strip()
+    except Exception:
+        return ""
+    return u if re.fullmatch(r"[A-Za-z0-9_-]{1,60}", u) else ""
+
+
+def activo():
+    return bool(usuario())
+
+
+def esc(t):
+    return html.escape(str(t), quote=True)
+
+
+def euros(c):
+    return f"{c / 100:.2f}".replace(".", ",") + " €"
+
+
+# ------------------------------------------------------------ formularios
+def csp(texto):
+    """Permite enviar formularios solo a Buttondown (el resto de la web sigue sin formularios)."""
+    if not activo():
+        return texto
+    return texto.replace("form-action 'none'", "form-action https://buttondown.com")
+
+
+def formulario(tag, boton, id_=""):
+    """Formulario de suscripción. tag = etiqueta de Buttondown (precio-<juego> o boletin)."""
+    u = usuario()
+    if not u:
+        return ""
+    i = f"av-{id_ or tag}"
+    return f"""<form class="av-form" action="https://buttondown.com/api/emails/embed-subscribe/{u}" method="post" target="_blank" rel="noopener">
+        <label for="{i}-mail">Tu correo electrónico</label>
+        <input type="email" id="{i}-mail" name="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com">
+        <input type="hidden" name="tag" value="{esc(tag)}">
+        <label class="av-ok"><input type="checkbox" required> Acepto recibir estos correos y la <a href="/legal/privacidad.html#avisos-correo">política de privacidad</a>. Puedo darme de baja en cualquier momento.</label>
+        <button type="submit" class="ml-boton">{esc(boton)}</button>
+        <p class="lm-nota">Te enviaremos un correo para confirmar tu dirección. Sin confirmar, no te escribimos.</p>
+      </form>"""
+
+
+def bloque_juego(j):
+    """Bloque «Aviso por correo» para /precios/<id>/ (vacío si la función está apagada)."""
+    f = formulario("precio-" + j["id"], "Avísame por correo", j["id"])
+    if not f:
+        return ""
+    return f"""
+    <section class="ficha-bloque" aria-labelledby="titulo-aviso-correo">
+      <h2 class="titulo-seccion" id="titulo-aviso-correo">Avísame por correo cuando baje</h2>
+      <p>Si {esc(j["nombre"])} baja de precio en Steam o en Instant Gaming, te mandamos un correo. Sin cuenta ni contraseña; solo recibes avisos de este juego.</p>
+      {f}
+    </section>
+"""
+
+
+def bloque_mi_lista():
+    f = formulario("boletin", "Quiero el boletín", "lista")
+    if not f:
+        return ""
+    return f"""
+      <p>Tu lista vive solo en este navegador. Si quieres recibir en el correo las mejores ofertas de la semana, apúntate al boletín (uno por semana, nada más).</p>
+      {f}
+      <p class="lm-nota"><a href="/avisos/">Más información sobre los avisos y el boletín</a></p>"""
+
+
+def pagina_avisos(cabeza, comun):
+    """Página /avisos/ con el boletín semanal. cabeza = precios.cabeza; comun = (cab, pie, ...)."""
+    titulo = "Boletín semanal de ofertas de PC por correo"
+    desc = "Cada semana, las 5 mejores ofertas de juegos de PC en tu correo. Gratis, sin cuentas y con baja en un clic."
+    url = WEB + "/avisos/"
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "description": desc, "url": url, "inLanguage": "es-ES"}
+    cab, pie = comun[0], comun[1]
+    return f"""{cabeza(titulo, desc, url, WEB + "/img/juegos/ofertas/1091500.jpg", ld)}{cab}<main class="contenedor pagina-categoria">
+    <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <span>Avisos y boletín</span></nav>
+    <h1 class="titulo-categoria">Las mejores ofertas de PC, una vez por semana en tu correo</h1>
+    <p class="intro-categoria">Cada semana te mandamos <strong>las 5 mejores ofertas</strong> que hemos comprobado (precio de Steam frente a la clave más barata) y los chollos que caducan pronto. Un correo por semana, gratis y sin publicidad que te rastree.</p>
+    <section class="ficha-bloque" aria-labelledby="titulo-boletin">
+      <h2 class="titulo-seccion" id="titulo-boletin">Apúntate</h2>
+      {formulario("boletin", "Quiero el boletín", "boletin")}
+    </section>
+    <section class="ficha-bloque lm-explica" aria-labelledby="titulo-como">
+      <h2 class="titulo-seccion" id="titulo-como">Cómo funciona</h2>
+      <ul>
+        <li><strong>Boletín semanal:</strong> las 5 mejores ofertas de la semana, con el precio de la tienda oficial y el de la clave más barata.</li>
+        <li><strong>Aviso de un juego:</strong> en la página de precios de cada juego puedes pedir un correo cuando baje. <a href="/precios/">Elige un juego</a>.</li>
+        <li><strong>Tus datos:</strong> solo guardamos tu correo y qué avisos has pedido, en Buttondown (servicio de correo). Te puedes dar de baja con el enlace de cada mensaje. <a href="/legal/privacidad.html#avisos-correo">Política de privacidad</a>.</li>
+        <li>Algunos enlaces de los correos son de afiliado: si compras podemos recibir una pequeña comisión, sin coste extra para ti.</li>
+      </ul>
+    </section>
+  </main>
+{pie}"""
+
+
+# ------------------------------------------------------------ textos legales (idempotentes)
+BLOQUE_PRIV = """<!-- avisos-correo -->
+    <h2 id="avisos-correo">Avisos de precio y boletín por correo</h2>
+    <p>Si te apuntas a un aviso de bajada de precio o al boletín semanal, tratamos tu <strong>dirección de correo</strong> y la lista de avisos que has pedido (por ejemplo, «aviso de un juego» o «boletín»).</p>
+    <ul>
+      <li><strong>Finalidad:</strong> enviarte solo los correos que has pedido (avisos de precio y boletín de ofertas). No los usamos para nada más.</li>
+      <li><strong>Base legal:</strong> tu consentimiento, que das al marcar la casilla y confirmar tu correo (doble confirmación). Puedes retirarlo cuando quieras.</li>
+      <li><strong>Encargado del tratamiento:</strong> <a href="https://buttondown.com/legal/privacy" rel="noopener">Buttondown</a>, servicio de envío de correo que guarda tu dirección y envía los mensajes. Puede tratar los datos fuera de la Unión Europea con las garantías que indica en su política de privacidad. No vendemos ni cedemos tu correo a nadie más.</li>
+      <li><strong>Conservación:</strong> hasta que te des de baja (enlace al pie de cada correo) o nos lo pidas. Al darte de baja se borra tu dirección de la lista.</li>
+      <li><strong>Cookies:</strong> nuestra web no instala cookies por esto. El formulario se envía a Buttondown, que muestra su propia página de confirmación.</li>
+      <li>Los correos pueden llevar enlaces de afiliado, marcados como tales.</li>
+    </ul>
+    <!-- /avisos-correo -->
+    """
+FRASE_VIEJA = "Esta web no tiene formularios, ni registro de usuarios, ni publicidad que te rastree."
+FRASE_NUEVA = ("Esta web no tiene registro de usuarios ni publicidad que te rastree. El único formulario es el de los avisos de precio y el boletín por correo, "
+               "que es opcional (lo explicamos más abajo).")
+
+
+def aplicar_legal():
+    """Añade (o quita, si la función está apagada) el texto de privacidad. No toca nada más del archivo."""
+    f = os.path.join(RAIZ, "legal", "privacidad.html")
+    t = open(f, encoding="utf-8").read()
+    n = t
+    n = re.sub(r"<!-- avisos-correo -->.*?<!-- /avisos-correo -->\n    ", "", n, flags=re.S)
+    n = n.replace(FRASE_NUEVA, FRASE_VIEJA)
+    if activo():
+        n = n.replace(FRASE_VIEJA, FRASE_NUEVA)
+        n = n.replace("    <h2>Tus derechos</h2>", "    " + BLOQUE_PRIV + "<h2>Tus derechos</h2>", 1)
+    if n != t:
+        open(f, "w", encoding="utf-8").write(n)
+        print("legal/privacidad.html actualizado")
+
+
+def sitemap(hoy):
+    f = os.path.join(RAIZ, "sitemap.xml")
+    t = open(f, encoding="utf-8").read()
+    u = WEB + "/avisos/"
+    pat = re.compile(r"  <url><loc>" + re.escape(u) + r"</loc><lastmod>[^<]*</lastmod></url>\n?")
+    t2 = pat.sub("", t)
+    if activo():
+        t2 = t2.replace("</urlset>", f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod></url>\n</urlset>")
+    if t2 != t:
+        open(f, "w", encoding="utf-8").write(t2)
+
+
+# ------------------------------------------------------------ contenido de correos
+def cargar():
+    datos = json.load(open(os.path.join(RAIZ, "datos", "precios.json"), encoding="utf-8"))
+    juegos = {j["id"]: j for j in json.load(open(os.path.join(RAIZ, ".github", "precios", "juegos.json"), encoding="utf-8"))}
+    return datos, juegos
+
+
+def precio_hoy(g, hoy):
+    """(precio más barato, tienda, precio normal Steam) con datos de hoy, o None."""
+    s, i = g.get("steam"), g.get("ig")
+    s = s if s and s.get("fecha") == hoy and not s.get("gratis") else None
+    i = i if i and i.get("fecha") == hoy and i.get("stock") else None
+    if not s:
+        return None
+    mejor, donde = s["final"], "Steam"
+    if i and i["precio"] < mejor:
+        mejor, donde = i["precio"], "Instant Gaming"
+    return mejor, donde, s["inicial"], s.get("desc", 0)
+
+
+def mejores(datos, juegos, n=5):
+    hoy = datos["actualizado"][:10]
+    h = historial.leer(HISTORIAL)
+    filas = []
+    for id_, g in datos["juegos"].items():
+        if id_ not in juegos:
+            continue
+        p = precio_hoy(g, hoy)
+        if not p or p[2] <= 0:
+            continue
+        mejor, donde, normal, desc = p
+        pct = round(100 - mejor * 100 / normal)
+        minimos = [m[0] for m in (historial.minimo(h, id_, "steam"), historial.minimo(h, id_, "ig")) if m]
+        es_min = bool(minimos) and mejor <= min(minimos)
+        desde = historial.desde(h, id_)
+        seguido = bool(desde) and (dt.date.fromisoformat(hoy) - dt.date.fromisoformat(desde)).days > 3
+        if pct >= 40:
+            filas.append((pct + (10 if es_min and seguido else 0), id_, juegos[id_]["nombre"], mejor, normal, pct, donde))
+    filas.sort(reverse=True)
+    return filas[:n]
+
+
+def boletin(datos, juegos):
+    hoy = datos["actualizado"][:10]
+    top = mejores(datos, juegos)
+    f = dt.date.fromisoformat(hoy)
+    asunto = f"Las 5 mejores ofertas de PC de la semana ({f.day}/{f.month})"
+    if not top:
+        return None, None
+    lineas = ["Hola. Estas son las mejores ofertas de juegos de PC que hemos comprobado esta semana (precios de hoy, pueden cambiar):", ""]
+    for _, id_, nombre, mejor, normal, pct, donde in top:
+        lineas += [f"### {nombre}", f"**{euros(mejor)}** en {donde} (precio normal {euros(normal)}, -{pct} %).",
+                   f"[Ver dónde es más barato]({WEB}/precios/{id_}/)", ""]
+    lineas += [f"Todas las ofertas: [{WEB}/pc/]({WEB}/pc/)", "",
+               "Algunos enlaces de la web son de afiliado: si compras podemos recibir una pequeña comisión, sin coste extra para ti.", "",
+               "Recibes este correo porque te apuntaste al boletín de ChollosGamer. Puedes darte de baja con el enlace que Buttondown pone al pie."]
+    return asunto, "\n".join(lineas)
+
+
+def bajadas(datos, juegos):
+    """Juegos cuyo precio más barato ha bajado desde el último dato anterior.
+    Solo compara tiendas de las que ya teníamos precio: que una tienda aparezca por primera vez no es una bajada."""
+    hoy = datos["actualizado"][:10]
+    h = historial.leer(HISTORIAL)
+    res = []
+    for id_, g in datos["juegos"].items():
+        if id_ not in juegos:
+            continue
+        p = precio_hoy(g, hoy)
+        if not p:
+            continue
+        s, i = g.get("steam") or {}, g.get("ig") or {}
+        pares = [(historial.anterior(h, id_, "steam", hoy), s.get("final"), "Steam"),
+                 (historial.anterior(h, id_, "ig", hoy), i.get("precio") if i.get("fecha") == hoy and i.get("stock") else None, "Instant Gaming")]
+        pares = [x for x in pares if x[0]]
+        ahora = [(x[1], x[2]) for x in pares if x[1]]
+        if not ahora:
+            continue
+        antes_p, (ahora_p, donde) = min(x[0] for x in pares), min(ahora)
+        baja = antes_p - ahora_p
+        if baja > 0 and (baja * 100 / antes_p >= MIN_BAJADA_PCT or baja >= MIN_BAJADA_CENT):
+            res.append((id_, juegos[id_]["nombre"], ahora_p, antes_p, donde))
+    return res
+
+
+# ------------------------------------------------------------ Buttondown
+def crear_correo(asunto, cuerpo, tag=None):
+    clave = os.environ.get("BUTTONDOWN_API_KEY", "")
+    if not clave:
+        print("Sin BUTTONDOWN_API_KEY: no se crea nada en Buttondown (prueba en seco).")
+        return False
+    estado = "about_to_send" if os.environ.get("BOLETIN_ESTADO") == "programado" else "draft"
+    cuerpo_api = {"subject": asunto, "body": cuerpo, "status": estado}
+    if tag:
+        cuerpo_api["filters"] = {"predicate": "and", "groups": [], "filters": [{"operator": "contains", "field": "subscriber.tags", "value": tag}]}
+    req = urllib.request.Request("https://api.buttondown.com/v1/emails", data=json.dumps(cuerpo_api).encode(),
+                                 headers={"Authorization": "Token " + clave, "Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            print("Buttondown:", r.status, asunto, f"({estado})")
+        return True
+    except urllib.error.HTTPError as e:
+        print("Buttondown ERROR", e.code, e.read()[:300])
+        return False
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] not in ("semanal", "alertas"):
+        print(__doc__)
+        return 1
+    enviar = "--enviar" in sys.argv
+    if not activo():
+        print("config.json sin «usuario»: función apagada.")
+        return 0
+    datos, juegos = cargar()
+    if sys.argv[1] == "semanal":
+        asunto, cuerpo = boletin(datos, juegos)
+        if not asunto:
+            print("Sin ofertas suficientes esta semana: no se hace boletín.")
+            return 0
+        print(asunto, "\n", cuerpo)
+        if enviar:
+            crear_correo(asunto, cuerpo, "boletin")
+    else:
+        lista = bajadas(datos, juegos)
+        print(f"Bajadas: {len(lista)}")
+        for id_, nombre, ahora, antes, donde in lista:
+            asunto = f"{nombre} ha bajado a {euros(ahora)}"
+            cuerpo = (f"{nombre} ha bajado de {euros(antes)} a **{euros(ahora)}** en {donde}.\n\n[Ver el precio en todas las tiendas]({WEB}/precios/{id_}/)\n\n"
+                      "Recibes este aviso porque lo pediste en chollosgamer.es. Puedes darte de baja con el enlace al pie. Enlace de afiliado posible en la ficha.")
+            print(" -", asunto)
+            if enviar:
+                crear_correo(asunto, cuerpo, "precio-" + id_)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

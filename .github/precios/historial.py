@@ -61,6 +61,12 @@ def minimo(h, juego, tienda):
     return min(pts) if pts else None
 
 
+def anterior(h, juego, tienda, fecha):
+    """Precio que valía justo antes de ese día, o None si no lo sabíamos."""
+    antes = [p for f, p in h["juegos"].get(juego, {}).get(tienda, []) if f < fecha]
+    return antes[-1] if antes else None
+
+
 def desde(h, juego, tienda=None):
     """Primer día con algún precio guardado de este juego (en una tienda, o en cualquiera)."""
     fs = [f for t, pts in h["juegos"].get(juego, {}).items() if tienda in (None, t) for f, p in pts if p is not None]
