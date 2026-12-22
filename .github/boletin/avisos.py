@@ -20,6 +20,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -250,6 +251,27 @@ def bajadas(datos, juegos):
 
 
 # ------------------------------------------------------------ Buttondown
+def _api(metodo, ruta, clave, datos=None):
+    req = urllib.request.Request("https://api.buttondown.com/v1/" + ruta, method=metodo,
+                                 data=json.dumps(datos).encode() if datos is not None else None,
+                                 headers={"Authorization": "Token " + clave, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read() or b"{}")
+
+
+def id_etiqueta(clave, nombre):
+    """Buttondown pide el identificador de la etiqueta (no el nombre) en los filtros. Lo busca o la crea."""
+    try:
+        r = _api("GET", "tags?" + urllib.parse.urlencode({"name": nombre}), clave)
+        for x in r.get("results", []):
+            if x.get("name") == nombre:
+                return x["id"]
+        return _api("POST", "tags", clave, {"name": nombre, "color": "#f97316"})["id"]
+    except Exception as e:
+        print("No se pudo obtener la etiqueta", nombre, "->", e)
+        return None
+
+
 def crear_correo(asunto, cuerpo, tag=None):
     clave = os.environ.get("BUTTONDOWN_API_KEY", "")
     if not clave:
@@ -258,12 +280,18 @@ def crear_correo(asunto, cuerpo, tag=None):
     estado = "about_to_send" if os.environ.get("BOLETIN_ESTADO") == "programado" else "draft"
     cuerpo_api = {"subject": asunto, "body": cuerpo, "status": estado}
     if tag:
-        cuerpo_api["filters"] = {"predicate": "and", "groups": [], "filters": [{"operator": "contains", "field": "subscriber.tags", "value": tag}]}
-    req = urllib.request.Request("https://api.buttondown.com/v1/emails", data=json.dumps(cuerpo_api).encode(),
-                                 headers={"Authorization": "Token " + clave, "Content-Type": "application/json"}, method="POST")
+        tid = id_etiqueta(clave, tag)
+        if tid:
+            cuerpo_api["filters"] = {"predicate": "and", "groups": [], "filters": [{"operator": "contains", "field": "subscriber.tags", "value": tid}]}
+        elif estado == "draft":
+            # Sin filtro, solo como borrador y avisando en el asunto: Alex elige la audiencia a mano.
+            cuerpo_api["subject"] = f"[ELEGIR AUDIENCIA: etiqueta {tag}] " + asunto
+        else:
+            print("Sin etiqueta no se programa el envío (evita mandarlo a todos).")
+            return False
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            print("Buttondown:", r.status, asunto, f"({estado})")
+        r = _api("POST", "emails", clave, cuerpo_api)
+        print("Buttondown: creado", r.get("id", ""), cuerpo_api["subject"], f"({estado})")
         return True
     except urllib.error.HTTPError as e:
         print("Buttondown ERROR", e.code, e.read()[:300])
