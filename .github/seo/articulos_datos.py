@@ -84,7 +84,7 @@ def articulo(slug, titulo, desc, h1, intro, extra_antes, lista, extra_despues, f
 
 n = len(J)
 ram4 = sorted([g for g in J if g["min"]["ram"] <= 4], key=lambda g: g["nombre"].lower())
-disco10 = sorted([g for g in J if g["disco"] is not None and g["disco"] <= 10], key=lambda g: g["nombre"].lower())
+disco10 = sorted([g for g in J if 0 < (g["disco"] or 0) <= 10], key=lambda g: g["nombre"].lower())
 pesados = sorted([g for g in J if g["disco"] is not None and g["disco"] >= 100], key=lambda g: -g["disco"])
 res = []
 res.append(articulo("juegos-que-piden-poca-ram",

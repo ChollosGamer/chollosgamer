@@ -72,7 +72,7 @@ def formulario(tag, boton, id_=""):
         <label for="{i}-mail">Tu correo electrónico</label>
         <input type="email" id="{i}-mail" name="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com">
         <input type="hidden" name="tag" value="{esc(tag)}">
-        <label class="av-ok"><input type="checkbox" required> Acepto recibir estos correos y la <a href="/legal/privacidad.html#avisos-correo">política de privacidad</a>. Puedo darme de baja en cualquier momento.</label>
+        <label class="av-ok"><input type="checkbox" required> <span>Acepto recibir estos correos y la <a href="/legal/privacidad.html#avisos-correo">política de privacidad</a>. Puedo darme de baja en cualquier momento.</span></label>
         <button type="submit" class="ml-boton">{esc(boton)}</button>
         <p class="lm-nota">Te enviaremos un correo para confirmar tu dirección. Sin confirmar, no te escribimos.</p>
       </form>"""

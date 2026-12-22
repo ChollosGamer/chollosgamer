@@ -15,14 +15,15 @@ on:
 permissions:
   contents: write
 
+# Una cola por rama: con una sola, la prueba de una rama cancelaba la actualización de main que estaba esperando.
 concurrency:
-  group: precios
+  group: precios-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   precios:
     runs-on: ubuntu-latest
-    timeout-minutes: 75   # ~600 fichas de Instant Gaming a 3 s cada una = media hora larga
+    timeout-minutes: 120   # ~850 fichas de Instant Gaming a 3 s cada una = unos 50 minutos
     steps:
       - uses: actions/checkout@v4
 

@@ -608,3 +608,395 @@ metal-gear-rising-revengeance: accion
 assassins-creed-2: mundo-abierto accion aventura
 red-dead-online: mundo-abierto accion aventura cooperativo online
 to-the-moon: aventura indie rol
+scam-with-your-friends: accion simulacion indie cooperativo online
+dreadmoor: terror mundo-abierto accion aventura rol simulacion indie
+transport-fever-3: gestion estrategia simulacion
+the-scroll-of-taiwu-beyond-the-dome: aventura rol estrategia indie
+katana-zero: plataformas accion indie
+astlibra-revision: accion aventura rol
+wrc-7-fia-world-rally-championship: carreras online
+planet-coaster: gestion estrategia simulacion
+kingdom-hearts-hd-1-5-2-5-remix: accion aventura rol
+minecraft-dungeons-ii: accion aventura rol cooperativo online
+carx-street: mundo-abierto simulacion carreras deportes online
+captain-of-industry: gestion estrategia simulacion indie
+injustice-2: lucha accion online
+tokyo-xtreme-racer: rol carreras
+maneater: mundo-abierto accion aventura rol indie
+need-for-speed-most-wanted: mundo-abierto accion carreras online
+wolcen-lords-of-mayhem: accion aventura rol indie
+quadrillion-carrots: simulacion indie
+webfishing: indie cooperativo online
+saints-row-iv-re-elected: mundo-abierto accion cooperativo online
+just-volleyball: accion deportes indie cooperativo online
+sonic-racing-crossworlds: accion carreras
+ai-limit: soulslike accion aventura rol indie
+avatar-frontiers-of-pandora: mundo-abierto accion aventura cooperativo online
+the-thaumaturge: aventura rol
+watch-dogs: mundo-abierto accion aventura
+trails-in-the-sky-1st-chapter: accion aventura rol
+the-henry-stickmin-collection: aventura indie
+skul-the-hero-slayer: plataformas roguelike accion indie
+powerwash-simulator-2: simulacion indie cooperativo online
+the-long-drive: mundo-abierto supervivencia accion simulacion indie
+battleblock-theater: plataformas accion aventura indie cooperativo online
+overcooked-all-you-can-eat: estrategia simulacion indie cooperativo online
+the-walking-dead: aventura
+hitman-absolution: accion
+active-matter: shooter accion cooperativo online
+goat-simulator: simulacion indie
+age-of-history-ii: estrategia
+broforce: shooter plataformas accion aventura indie cooperativo online
+no-asteroids: simulacion indie cooperativo online
+my-time-at-sandrock: mundo-abierto supervivencia gestion aventura rol simulacion indie cooperativo online
+car-mechanic-simulator-2018: gestion simulacion carreras
+heroes-of-might-and-magic-olden-era: rol estrategia cooperativo online
+draw-and-guess: indie cooperativo online
+call-of-duty-black-ops-7: shooter accion cooperativo online
+ace-combat-7-skies-unknown: accion simulacion online
+volcano-princess: gestion rol estrategia simulacion indie
+ea-sports-college-football-27: simulacion deportes cooperativo online
+rhythm-doctor: accion estrategia indie cooperativo
+graveyard-keeper: gestion aventura rol simulacion indie
+the-binding-of-isaac: roguelike accion aventura rol indie
+saints-row-the-third: mundo-abierto accion cooperativo
+the-hungry-lamb-traveling-in-the-late-ming-dynasty: aventura rol indie
+ranch-simulator-build-hunt-farm: gestion simulacion cooperativo online
+jurassic-world-evolution: gestion estrategia simulacion
+graveyard-keeper-2: gestion aventura rol simulacion
+fantasy-life-i-la-pequena-ladrona-del-tiempo: rol cooperativo online
+ghostrunner: accion
+what-remains-of-edith-finch: aventura indie
+uboat: accion rol estrategia simulacion indie
+soma: terror accion aventura indie
+valor-mortis: soulslike accion aventura rol
+big-ambitions: gestion simulacion indie
+mouse-p-i-for-hire: shooter accion indie
+one-more-lawn: simulacion indie cooperativo online
+squad: shooter accion estrategia indie cooperativo online
+the-elder-scrolls-iv-oblivion-game-of-the-year-edition-2009: mundo-abierto rol
+star-wars-battlefront-ii-classic-2005: shooter accion online
+metro-exodus: shooter accion
+outriders: shooter accion aventura rol cooperativo online
+survival-log: terror supervivencia aventura rol estrategia simulacion
+dune-imperium: estrategia simulacion online
+your-only-move-is-hustle: lucha accion estrategia simulacion indie online
+endless-space-2: estrategia online
+xcom-enemy-unknown: estrategia
+ender-lilies-quietus-of-the-knights: plataformas accion rol indie
+mudrunner: simulacion cooperativo online
+code-vein-ii: soulslike accion rol
+uno: cooperativo online
+rising-storm-2-vietnam: shooter accion estrategia simulacion online
+naruto-to-boruto-shinobi-striker: lucha accion cooperativo online
+jurassic-world-evolution-2: gestion estrategia simulacion
+chivalry-medieval-warfare: accion indie
+sanabi: plataformas accion aventura indie
+necesse: supervivencia accion aventura rol indie cooperativo online
+pc-building-simulator: gestion simulacion indie
+stoneshard: roguelike aventura rol estrategia indie
+dead-space-3: terror shooter accion cooperativo online
+deadside: mundo-abierto shooter supervivencia accion aventura indie cooperativo online
+inside-the-backrooms: terror aventura indie cooperativo online
+men-of-war-assault-squad-2: accion estrategia simulacion cooperativo online
+sunkenland: shooter supervivencia accion indie cooperativo online
+monster-hunter-stories-3-twisted-reflection: aventura rol
+just-cause-2: mundo-abierto accion aventura
+bully-scholarship-edition: mundo-abierto accion aventura
+limbo: terror plataformas accion aventura indie
+banished: gestion estrategia simulacion indie
+killing-floor: terror shooter accion cooperativo
+gujian3: mundo-abierto rol
+firework: indie
+game-dev-tycoon: gestion estrategia simulacion indie
+thronefall: accion estrategia indie
+mafia-ii-classic: mundo-abierto accion
+rounds: roguelike accion indie online
+citizen-sleeper-2-starward-vector: aventura rol indie
+wobbly-life: mundo-abierto accion aventura simulacion indie cooperativo online
+prey: shooter accion aventura
+the-stanley-parable: aventura indie
+nioh-2-the-complete-edition: soulslike accion rol cooperativo online
+sniper-elite-resistance: shooter accion aventura cooperativo online
+the-last-caretaker: supervivencia accion aventura simulacion indie
+clone-drone-in-the-danger-zone: accion indie cooperativo online
+ryse-son-of-rome: accion cooperativo
+warm-snow: roguelike accion aventura rol indie
+infection-free-zone: supervivencia accion estrategia simulacion indie
+city-car-driving: simulacion carreras indie
+hello-kitty-island-adventure: accion aventura rol simulacion indie cooperativo online
+playrooms: simulacion indie
+hero-siege: accion rol indie cooperativo online
+machine-party: accion indie cooperativo online
+forager: supervivencia accion aventura simulacion indie
+pavlov: shooter accion indie cooperativo online
+atlas: mundo-abierto supervivencia accion aventura rol cooperativo online
+total-war-warhammer: accion estrategia cooperativo online
+monomoon: aventura indie
+marvels-guardians-of-the-galaxy: accion aventura
+transport-fever-2: gestion estrategia simulacion indie
+worst-class-ever: accion aventura simulacion indie cooperativo online
+command-and-conquer-remastered-collection: estrategia online
+my-time-at-portia: mundo-abierto gestion aventura rol simulacion indie
+iracing: simulacion carreras deportes cooperativo online
+love-is-all-around: aventura rol estrategia simulacion indie
+kingdom-come-deliverance: mundo-abierto accion aventura rol
+bright-memory-infinite: shooter accion indie
+yakuza-kiwami-3-and-dark-ties: accion aventura rol
+mouthwashing: terror aventura indie
+journey: aventura indie cooperativo online
+bloody-spell: soulslike accion aventura rol indie
+dead-as-disco: accion indie
+age-of-mythology-extended-edition: estrategia simulacion cooperativo
+nivalis-nights: aventura rol simulacion
+crack: aventura simulacion cooperativo online
+carrion: terror accion aventura indie
+borderlands-3: shooter accion rol cooperativo online
+for-the-king: roguelike aventura rol estrategia indie cooperativo online
+pacify: terror accion aventura estrategia indie cooperativo online
+loop-hero: roguelike rol estrategia indie
+shapez-2-factory: gestion estrategia simulacion indie
+va-11-hall-a-cyberpunk-bartender-action: aventura simulacion indie
+far-cry-new-dawn: mundo-abierto shooter accion aventura cooperativo online
+melvor-idle-2-a-runescape-adventure: rol indie
+wreckfest: accion simulacion carreras deportes indie online
+boneworks: shooter accion aventura simulacion indie
+halo-campaign-evolved: shooter accion aventura cooperativo online
+torchlight-ii: accion aventura rol indie cooperativo
+am-i-nima: terror aventura indie
+steep: mundo-abierto accion deportes online
+dark-souls-ii: soulslike accion rol cooperativo
+borderlands-the-pre-sequel: shooter accion rol cooperativo
+lovechoice: aventura rol simulacion indie
+brothers-a-tale-of-two-sons: accion aventura indie
+l-a-noire: mundo-abierto aventura estrategia
+life-is-strange-before-the-storm: accion aventura
+shred-a-billion: simulacion indie cooperativo online
+the-roottrees-are-dead: aventura
+unheard: simulacion indie
+star-wars-knights-of-the-old-republic: aventura rol
+the-wolf-among-us: accion aventura
+starship-troopers-extermination: shooter accion indie cooperativo online
+milk-inside-a-bag-of-milk-inside-a-bag-of-milk: aventura indie
+can-em-all: accion estrategia simulacion indie
+halls-of-torment: roguelike accion rol indie
+kingdoms-and-castles: gestion estrategia simulacion
+castlevania-belmonts-curse: plataformas accion rol
+lost-castle-2: roguelike accion aventura rol indie cooperativo online
+mirrors-edge: plataformas accion aventura
+dragon-age-origins-ultimate-edition: rol
+outlast-2: terror accion aventura indie
+pathfinder-kingmaker-enhanced-plus-edition: aventura rol
+nioh-complete-edition: soulslike accion rol cooperativo online
+shadow-tactics-blades-of-the-shogun: estrategia indie
+temtem: aventura rol indie cooperativo online
+generation-zero: mundo-abierto shooter supervivencia accion aventura cooperativo online
+alice-madness-returns: plataformas accion aventura
+super-meat-boy: plataformas indie
+robocop-rogue-city: shooter accion aventura
+crab-champions: shooter roguelike accion aventura indie cooperativo online
+the-room: aventura indie
+escape-simulator-2: accion aventura simulacion indie cooperativo online
+bloodstained-ritual-of-the-night: plataformas accion aventura rol cooperativo online
+door-kickers-2-task-force-north: shooter accion estrategia simulacion indie cooperativo online
+total-war-empire-definitive-edition: estrategia cooperativo online
+tiny-bunny: terror aventura indie
+bright-memory: shooter accion aventura indie
+the-talos-principle: accion aventura indie
+need-for-speed-payback: mundo-abierto accion estrategia carreras deportes cooperativo online
+resonance-a-plague-tale-legacy: accion aventura
+sally-face-episode-one: terror aventura indie
+holdfast-nations-at-war: shooter accion rol estrategia simulacion indie online
+gorebox: shooter accion simulacion indie
+superliminal: accion aventura cooperativo online
+surroundead: mundo-abierto supervivencia accion aventura rol indie
+dorfromantik: gestion estrategia simulacion indie
+verdun: shooter accion estrategia simulacion indie online
+titan-quest-anniversary-edition: accion rol cooperativo online
+the-quarry: terror aventura cooperativo
+deep-rock-galactic-rogue-core: shooter roguelike accion cooperativo online
+bleach-rebirth-of-souls: lucha accion online
+hydroneer: gestion estrategia simulacion indie cooperativo
+zero-hour: shooter accion estrategia simulacion cooperativo online
+blood-and-bacon: shooter accion aventura cooperativo online
+order-of-the-sinking-star: aventura estrategia indie
+sephiria: roguelike accion aventura rol indie cooperativo online
+path-of-wuxia: rol indie
+silent-hill-townfall: terror accion aventura
+bastion: accion rol indie
+hand-simulator: simulacion online
+20-minutes-till-dawn: roguelike accion aventura estrategia indie
+assassins-creed-mirage: mundo-abierto accion aventura
+transistor: accion rol indie
+ultimate-chicken-horse: plataformas accion indie cooperativo online
+bendy-and-the-ink-machine: terror accion aventura estrategia indie
+dinkum: supervivencia gestion aventura rol simulacion indie cooperativo online
+chrono-ark: roguelike aventura rol estrategia indie
+battletech: accion aventura estrategia online
+need-for-speed: mundo-abierto accion simulacion carreras cooperativo online
+roadcraft: aventura simulacion cooperativo online
+doom-doom-ii: shooter accion cooperativo online
+the-walking-dead-season-two: aventura
+assassins-creed-brotherhood: mundo-abierto accion aventura
+icey: plataformas accion aventura rol
+no-im-not-a-human: terror simulacion indie
+resident-evil-revelations-2: terror accion aventura cooperativo online
+witch-on-the-holy-night: aventura
+tricolour-lovestory: aventura indie
+metal-gear-solid-snake-eater: accion aventura online
+whos-your-daddy: accion indie online
+pro-soccer-online: deportes online
+deus-ex-human-revolution-directors-cut: shooter accion rol
+magical-girl-witch-trials: aventura simulacion indie
+outward-definitive-edition: mundo-abierto supervivencia rol cooperativo online
+golf-it: simulacion deportes indie online
+s-t-a-l-k-e-r-call-of-pripyat: shooter accion rol online
+endacopia: terror aventura indie
+scrap-mechanic: supervivencia accion aventura simulacion indie cooperativo online
+fatal-fury-city-of-the-wolves: lucha accion online
+red-orchestra-2-heroes-of-stalingrad-with-rising-storm: shooter accion simulacion online
+chinese-parents: rol simulacion indie
+star-wars-squadrons: shooter accion simulacion cooperativo online
+wayfinder: accion aventura rol cooperativo online
+risk-of-rain-returns: roguelike accion cooperativo online
+sovereign-tower: rol indie
+sonic-mania: plataformas accion aventura cooperativo
+sonic-adventure-2: plataformas accion
+pico-park: plataformas accion indie cooperativo online
+the-crew-motorfest: mundo-abierto carreras cooperativo online
+gas-station-simulator: gestion simulacion indie
+valiant-hearts-the-great-war: aventura
+prince-of-persia-the-lost-crown: plataformas accion aventura
+far-lone-sails: plataformas accion aventura indie
+solo-leveling-arise-overdrive: accion rol cooperativo online
+there-is-no-game-wrong-dimension: aventura indie
+just-shapes-and-beats: plataformas accion indie cooperativo online
+my-friend-pedro: shooter accion indie
+assassins-creed-directors-cut-edition: mundo-abierto accion aventura
+call-of-juarez-gunslinger: shooter accion
+cruelty-squad: terror shooter accion simulacion indie
+tempest-rising: accion estrategia online
+assetto-corsa-rally: carreras
+plateup: roguelike gestion accion estrategia indie cooperativo online
+inazuma-eleven-heroes-victory-road: rol deportes online
+crypt-of-the-necrodancer: roguelike accion rol indie cooperativo
+hell-is-us: accion aventura
+farming-simulator-17: gestion simulacion cooperativo
+banishers-ghosts-of-new-eden: accion aventura rol
+beholder: gestion aventura estrategia indie
+hot-dogs-horseshoes-and-hand-grenades: shooter accion simulacion
+quantum-break: shooter accion
+depth: terror accion indie online
+zero-parades-directors-cut: rol indie
+the-elder-scrolls-iii-morrowind-game-of-the-year-edition: mundo-abierto rol
+dice-hoarder: indie
+skullgirls-2nd-encore: lucha accion indie online
+yunyun-syndrome-rhythm-psychosis: aventura simulacion indie
+ground-branch: shooter accion simulacion indie cooperativo online
+bopl-battle: accion cooperativo online
+darkwood: terror supervivencia accion aventura rol estrategia
+call-of-duty-4-modern-warfare-2007: shooter accion
+lizards-must-die: accion aventura indie cooperativo online
+space-engineers-2: supervivencia accion estrategia simulacion indie
+humankind: estrategia online
+replaced: plataformas accion aventura indie
+miscreated: supervivencia shooter mundo-abierto accion aventura rol estrategia simulacion indie online
+speedrunners: plataformas accion deportes indie online
+drive-beyond-horizons: supervivencia mundo-abierto accion aventura simulacion carreras indie cooperativo online
+road-96: accion aventura indie
+cronos-the-new-dawn: terror shooter accion
+frostpunk: gestion supervivencia estrategia simulacion
+heroes-of-might-and-magic-iii-hd-edition: rol estrategia
+the-evil-within: terror accion
+dusk: shooter accion indie online
+before-your-eyes: aventura indie
+the-incident-at-galley-house: aventura
+the-forever-winter: shooter accion cooperativo online
+serious-sam-3-bfe: shooter accion indie cooperativo online
+mon-bazou: gestion simulacion carreras indie
+lightyear-frontier: simulacion cooperativo gestion supervivencia
+descenders: accion carreras deportes online
+payday-the-heist: shooter accion cooperativo online
+atri-my-dear-moments: aventura
+aliens-fireteam-elite: shooter accion rol cooperativo online
+sniper-elite-3: shooter accion aventura cooperativo
+tape-to-tape: accion deportes cooperativo
+deaths-door: accion aventura rol indie
+total-war-napoleon-definitive-edition: estrategia
+lego-star-wars-the-complete-saga: plataformas aventura
+gears-5: shooter accion aventura cooperativo online
+wo-long-fallen-dynasty: soulslike accion aventura rol cooperativo online
+terratech: accion indie cooperativo online
+dmc-devil-may-cry: accion aventura
+mafia-el-viejo-continente: mundo-abierto accion aventura
+tropico-6: gestion estrategia simulacion cooperativo online
+sands-of-salzaar: aventura rol estrategia indie
+stronghold-crusader-definitive-edition: gestion estrategia simulacion cooperativo online
+high-on-life: shooter accion aventura
+the-room-two: aventura indie
+feed-and-grow-fish: accion simulacion indie
+solasta-crown-of-the-magister: aventura rol estrategia cooperativo online
+nuclear-option: accion simulacion indie cooperativo online
+death-must-die: roguelike accion rol indie
+tiny-bookshop: gestion rol simulacion indie
+backpack-battles: estrategia online
+age-of-history-3: estrategia simulacion
+milk-outside-a-bag-of-milk-outside-a-bag-of-milk: indie
+call-of-duty-black-ops-6: shooter accion cooperativo online
+ball-x-pit: roguelike accion indie
+final-fantasy-tactics-the-ivalice-chronicles: rol estrategia
+amnesia-the-dark-descent: terror accion aventura indie
+until-dawn: terror aventura
+mechabellum: estrategia indie cooperativo online
+vampyr: terror accion rol
+risk-of-rain-2013: roguelike accion rol indie cooperativo
+vtol-vr: accion simulacion indie cooperativo online
+middle-earth-shadow-of-war: mundo-abierto accion aventura rol
+spelunky-2: plataformas roguelike accion indie cooperativo online
+borderlands-game-of-the-year: shooter accion rol cooperativo
+xcom-chimera-squad: estrategia
+car-for-sale-simulator: gestion simulacion indie
+legion-del-azar-slotbound: roguelike estrategia indie
+last-oasis: mundo-abierto supervivencia accion aventura rol indie online
+the-evil-within-2: terror accion aventura
+the-texas-chain-saw-massacre: terror accion indie online
+salt-and-sanctuary: plataformas soulslike accion rol indie
+dragon-age-inquisition: mundo-abierto accion aventura rol estrategia cooperativo online
+monster-train: roguelike estrategia online
+for-the-king-ii: roguelike aventura rol estrategia indie cooperativo online
+undisputed: lucha accion simulacion deportes online
+deathloop: shooter accion online
+ninja-gaiden-4: accion aventura
+the-beginners-guide: aventura indie
+assassins-creed-revelations: mundo-abierto accion aventura
+imperator-rome: estrategia simulacion online
+the-ascent: shooter accion aventura rol indie cooperativo online
+warhammer-40-000-inquisitor-martyr: accion aventura rol indie cooperativo online
+neon-abyss: roguelike accion aventura rol indie
+a-short-hike: aventura indie
+hardspace-shipbreaker: simulacion
+x-plane-11: simulacion
+gorogoa: aventura indie
+archeage-chronicles: accion aventura rol cooperativo online
+horizon-zero-dawn-remasterizado: mundo-abierto accion aventura rol
+roboquest: shooter roguelike accion indie cooperativo online
+marvel-tokon-fighting-souls: lucha accion online
+tom-clancys-splinter-cell-blacklist: accion aventura cooperativo
+amazing-cultivation-simulator: gestion simulacion rol
+borderlands-game-of-the-year-enhanced: shooter accion rol cooperativo online
+pathogenic: roguelike accion rol simulacion indie cooperativo online
+il-2-sturmovik-battle-of-stalingrad: accion simulacion cooperativo online
+demonologist: terror accion aventura indie cooperativo online
+sea-power-naval-combat-in-the-missile-age: accion estrategia simulacion
+kletka: terror accion aventura indie cooperativo online
+lost-castle: roguelike accion aventura rol indie cooperativo online
+menace: rol estrategia simulacion
+into-the-breach: roguelike rol estrategia simulacion indie
+empires-of-the-undergrowth: gestion estrategia simulacion
+a-game-about-digging-a-hole: aventura indie
+stronghold-crusader-hd-2012: gestion estrategia simulacion online
+shroom-and-gloom: roguelike aventura indie
+warhammer-40-000-space-marine-anniversary-edition: shooter accion
+magicka: accion rol cooperativo
+travellers-rest: gestion aventura rol simulacion indie cooperativo online
+orion-prelude: shooter accion aventura rol indie cooperativo online
