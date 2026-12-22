@@ -1,5 +1,6 @@
 """Pruebas del motor sin red. Uso: python3 .github/motor/test_motor.py"""
 import datetime as dt
+import io
 import os
 import sys
 import unittest
@@ -33,6 +34,17 @@ class Tienda:
         return self.ofertas.get(appid)
 
 
+class Rastro(Tienda):
+    def __init__(self, leida=True, **o):
+        super().__init__(**o)
+        self.leida = leida
+
+
+def en(precio):
+    return {"tienda": "Eneba", "precio": precio, "url": "https://www.eneba.com/steam-x", "region": "Europa",
+            "afiliado": "https://www.eneba.com/steam-x?af_id=chollosgamer"}
+
+
 def tarjeta(app=10, precio=999, inicial=1999, desc=50, o=None, fin=FIN, reventa=True):
     t = T.nueva({"nombre": "Juego & Cía", "steam": app, "ficha": "/requisitos/x/"},
                 {"final": precio, "inicial": inicial, "desc": desc}, o or ig(600), fin, "/x.webp")
@@ -56,10 +68,10 @@ def det(final=999, desc=50, fin=FIN, resenas=50000, positivas=90):
     return {"final": final, "desc": desc, "fin": fin, "resenas": resenas, "positivas": positivas}
 
 
-def correr(s, steam, detalles, tienda, juegos=(), ahora=AHORA):
+def correr(s, steam, detalles, tienda, juegos=(), ahora=AHORA, eneba=Rastro(False)):
     antes, M.MINIMO = M.MINIMO, (1 if not juegos else 3)
     try:
-        return M.ejecutar({r: s for r in M.PAGINAS}, list(juegos), steam, detalles, [tienda], ahora)
+        return M.ejecutar({r: s for r in M.PAGINAS}, list(juegos), steam, detalles, [tienda], eneba, ahora)
     finally:
         M.MINIMO = antes
 
@@ -137,7 +149,7 @@ class Pruebas(unittest.TestCase):
         t = self.una(r[M.PC])
         self.assertIn("Precio visto el 10 dic.", t)
         self.assertIn('precio-tienda chollazo"', t)
-        self.assertTrue(any("reventa" in k for k in inf.revisar))
+        self.assertTrue(any("Reventa" in k for k in inf.revisar))
 
     def test_mas_barato_si_no_llega_al_50(self):
         t = tarjeta(precio=1799, desc=10, o=ig(1500), reventa=False)
@@ -146,6 +158,48 @@ class Pruebas(unittest.TestCase):
         self.assertIn("sello-barato", t)
         self.assertNotIn("sello-chollazo", t)
         self.assertIn("sello-chollazo", self.una(r[M.MINIMOS]))
+
+    def test_eneba(self):
+        args = {"10": st()}, {"10": det()}, Tienda(_10=ig(600))
+        # Reventa reciente a 4,50 €: Eneba a 4,00 € no compensa contando su comisión; a 3,00 € sí.
+        self.assertIn("K4G", self.una(correr(pagina(tarjeta()), *args, eneba=Rastro(_10=en(400)))[0][M.PC]))
+        r, inf = correr(pagina(tarjeta()), *args, eneba=Rastro(_10=en(300)))
+        t = self.una(r[M.PC])
+        d = T.leer(t)
+        self.assertEqual((d["reventa_tienda"], d["reventa"], d["reventa_visto"]), ("Eneba", 300, None))
+        self.assertIn("eneba.com/steam-x?af_id=chollosgamer", t)
+        self.assertIn('precio-reventa chollazo"', t)
+        self.assertEqual(correr(r[M.PC], *args, eneba=Rastro(_10=en(300)))[0][M.PC], r[M.PC])
+        # Si otro día el catálogo no se puede leer, el precio se fecha; si se agota, se dice.
+        self.assertIn('data-visto="2026-12-22"', correr(r[M.PC], *args, eneba=Rastro(False))[0][M.PC])
+        t = self.una(correr(r[M.PC], *args, eneba=Rastro(_99=en(1)))[0][M.PC])
+        self.assertIn("Eneba no tiene clave de Steam para España", t)
+        self.assertNotIn("af_id", t)
+        # Con la reventa vieja entra Eneba, pero el sello es de quien gana con la comisión contada.
+        t = self.una(correr(pagina(tarjeta(), fecha="2026-12-10"), *args, eneba=Rastro(_10=en(550)))[0][M.PC])
+        self.assertIn("Reventa · Eneba", t)
+        self.assertIn('precio-tienda chollazo"', t)
+
+    def test_catalogo_de_eneba(self):
+        filas = [("Dredge (PC) Steam Key EUROPE", "europe", "in stock", "5.37 EUR"),
+                 ("Dredge Steam Key (PC) GLOBAL", "global", "in stock", "5.36 EUR"),
+                 ("Dredge (PC) Steam Key ROW", "row", "in stock", "1.00 EUR"),
+                 ("Dredge (PC) Steam Key LATAM", "latam", "in stock", "1.00 EUR"),
+                 ("Dredge - The Pale Reach (DLC) (PC) Steam Key EUROPE", "europe", "in stock", "1.00 EUR"),
+                 ("Dredge Deluxe Edition (PC) Steam Key EUROPE", "europe", "in stock", "1.00 EUR"),
+                 ("Dredge XBOX LIVE Key EUROPE", "europe", "in stock", "1.00 EUR"),
+                 ("Dredge Steam Key EUROPE", "europe", "out of stock", "0.00 EUR"),
+                 ("Dredge Steam Key EUROPE", "europe", "in stock", "1.00 USD")]
+        csv = "id, title, link, availability, price, region\n" + "".join(
+            f'x,"{t}",https://www.eneba.com/x?af_id=a&currency=EUR,"{s}","{p}",{r}\n' for t, r, s, p in filas)
+        e = F.Eneba({"1": "DREDGE", "2": "Otro"}, lambda: io.StringIO(csv))
+        self.assertTrue(e.leida)
+        self.assertEqual((e.oferta("1")["precio"], e.oferta("1")["region"], e.oferta("2")), (536, "Global", None))
+
+    def test_instant_gaming_solo_euros(self):
+        pie = '<meta itemprop="availability" content="https://schema.org/InStock" />'
+        self.assertEqual(F.leer_ig('<meta itemprop="price" content="35.34" data-price-eur="32.99" />' + pie), (3299, True))
+        self.assertIsNone(F.leer_ig('<meta itemprop="price" content="35.34" />' + pie))
 
     def test_nuevas(self):
         juegos = [{"id": str(a), "nombre": f"J{a}", "steam": a} for a in (10, 20, 30, 40, 50, 60, 70)]

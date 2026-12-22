@@ -2,11 +2,14 @@
 
 - Steam: precios (appdetails) y fecha de fin de la oferta + reseñas (IStoreBrowseService/GetItems).
 - Instant Gaming: la ficha del juego, despacio (3 s entre peticiones).
+- Eneba: su catálogo CSV para afiliados (todas las claves, en euros y con stock). Precio sin la comisión de pago.
 - Loaded: catálogo oficial de afiliados en Impact. Su web bloquea a los programas, así que solo se
   usa si están los secretos IMPACT_SID e IMPACT_TOKEN.
 """
 import base64
+import csv
 import datetime as dt
+import io
 import json
 import os
 import re
@@ -19,7 +22,7 @@ import urllib.request
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(AQUI, "..", "precios"))
-from precios import IGR, MADRID, UA, pedir, precio_ig, precios_steam, tienda_ig  # noqa: E402,F401
+from precios import IGR, MADRID, UA, pedir, precios_steam, tienda_ig  # noqa: E402,F401
 
 LOADED_CATALOGO = "12163"
 LOADED_ENLACE = "https://go.loaded.com/c/8430825/1566025/18216?partnerpropertyid=9300925&u="
@@ -69,6 +72,21 @@ def detalle_ig(url):
     return texto + "."
 
 
+def leer_ig(txt):
+    """(céntimos de euro, hay stock) o None.
+
+    A GitHub (EE. UU.) la ficha le da el precio en dólares en content; el de euros va en data-price-eur.
+    Solo se usa ese: si algún día falta, no hay precio.
+    """
+    m = re.search(r'<meta itemprop="price"[^>]*\bdata-price-eur="(\d+(?:\.\d+)?)"', txt)
+    if not m:
+        if "challenge-platform" in txt or "cf-chl" in txt or "Just a moment" in txt:
+            raise PermissionError("control")
+        return None
+    s = re.search(r'<meta itemprop="availability" content="[^"]*/(\w+)"', txt)
+    return int(round(float(m.group(1)) * 100)), bool(s) and s.group(1) == "InStock"
+
+
 class InstantGaming:
     nombre = "Instant Gaming"
 
@@ -83,15 +101,11 @@ class InstantGaming:
         if appid not in self.memoria:
             r = None
             try:
-                r = precio_ig(url)
-                if len(self.memoria) < 3:  # diagnóstico temporal: en qué moneda contesta
-                    _, h = pedir(url)
-                    print("DIAG", appid, r, re.findall(r'<meta itemprop="price[^>]*>', h)[:4],
-                          sorted(set(re.findall(r'[^"\'\s]{0,60}currency[^"\'\s]{0,60}', h)))[:25],
-                          re.findall(r'<div class="total">[^<]*</div>', h)[:3], re.findall(r'<html[^>]*>', h)[:1])
-            except PermissionError as e:
-                self.parado = True
-                print(f"Instant Gaming nos ha frenado ({e}): no pido más hoy.", file=sys.stderr)
+                r = leer_ig(pedir(url)[1])
+            except (PermissionError, urllib.error.HTTPError) as e:
+                if isinstance(e, PermissionError) or e.code in (403, 429, 503):
+                    self.parado = True
+                    print(f"Instant Gaming nos ha frenado ({e}): no pido más hoy.", file=sys.stderr)
             except Exception as e:
                 print(f"Instant Gaming {appid}: {e}", file=sys.stderr)
             time.sleep(3)
@@ -172,3 +186,57 @@ class Loaded:
             return self.catalogo[self.urls[appid]]
         slug = limpio(self.nombres.get(appid, "")).replace(" ", "-")
         return self.catalogo.get(f"https://www.loaded.com/{slug}-pc-steam") if slug else None
+
+
+# ---------------------------------------------------------------- Eneba (catálogo CSV de afiliados)
+ENEBA_CSV = "https://www.eneba.com/rss/products.csv?version=3&af_id=chollosgamer"
+ENEBA_REGIONES = {"global": "GLOBAL", "europe": "EUROPE", "emea": "EMEA"}  # las que se activan en España
+
+
+def nombre_eneba(titulo, region):
+    """«Dredge (PC) Steam Key EUROPE» -> «dredge». None si no es la clave de Steam de la edición normal."""
+    cola = r"\s+(?:\(PC\)\s+)?Steam\s+(?:Key\s+(?:\(PC\)\s+)?|\(PC\)\s+Key\s+)" + ENEBA_REGIONES.get(region, "$.") + r"$"
+    m = re.search(cola, titulo)
+    return limpio(titulo[:m.start()]) if m else None
+
+
+class Eneba:
+    nombre = "Eneba"
+
+    def __init__(self, nombres, abrir=None):
+        """nombres: {appid: nombre}. Solo vale el nombre idéntico: ni DLC, ni ediciones, ni otras regiones."""
+        self.ofertas, self.leida = {}, False
+        buscados = {}
+        for a, n in nombres.items():
+            buscados.setdefault(limpio(n), []).append(a)
+        try:
+            with (abrir or self._abrir)() as f:
+                for x in csv.DictReader(f, skipinitialspace=True):
+                    self._mirar(x, buscados)
+            self.leida = bool(self.ofertas)
+        except Exception as e:  # un catálogo a medias no sirve para decir cuál es la más barata
+            print("Eneba:", type(e).__name__, e, file=sys.stderr)
+            self.ofertas = {}
+        print(f"Eneba: {len(self.ofertas)} de {len(nombres)} juegos con clave de Steam para España")
+
+    @staticmethod
+    def _abrir():
+        r = urllib.request.urlopen(urllib.request.Request(ENEBA_CSV, headers={"User-Agent": UA}), timeout=120)
+        return io.TextIOWrapper(r, encoding="utf-8", newline="")
+
+    def _mirar(self, x, buscados):
+        n = nombre_eneba(x["title"], x["region"])
+        if n not in buscados or x["availability"] != "in stock":
+            return
+        m = re.fullmatch(r"(\d+)\.(\d\d) EUR", x["price"])
+        url = x["link"].split("?")[0]
+        if not m or int(m.group(1) + m.group(2)) == 0 or not url.startswith("https://www.eneba.com/"):
+            return
+        o = {"tienda": self.nombre, "precio": int(m.group(1) + m.group(2)), "url": url,
+             "afiliado": url + "?af_id=chollosgamer", "region": "Global" if x["region"] == "global" else "Europa"}
+        for a in buscados[n]:
+            if a not in self.ofertas or o["precio"] < self.ofertas[a]["precio"]:
+                self.ofertas[a] = o
+
+    def oferta(self, appid):
+        return self.ofertas.get(appid)

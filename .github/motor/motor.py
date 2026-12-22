@@ -8,7 +8,7 @@ Qué hace en la portada, /pc/ y /minimos-historicos/ (solo dentro de la sección
   4. Rehace /juegos-multijugador/ y deja un informe para el PR.
 
 Reglas: nunca se inventa un precio. Lo que no se puede leer se queda como estaba y sale en el informe.
-La reventa (G2A, K4G…) no la lee nadie automáticamente: se conserva con el día en que se vio.
+En reventa solo se lee Eneba; las demás (G2A, K4G…) se conservan con el día en que se vio su precio.
 
 Uso (desde la raíz):  python3 .github/motor/motor.py [--informe informe.md]
 """
@@ -21,7 +21,7 @@ import subprocess
 import sys
 
 import tarjetas as T
-from tiendas import MADRID, InstantGaming, Loaded, detalles_steam, precios_steam
+from tiendas import MADRID, Eneba, InstantGaming, Loaded, detalles_steam, precios_steam
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 PORTADA, PC, MINIMOS = "index.html", "pc/index.html", "minimos-historicos/index.html"
@@ -31,6 +31,7 @@ DESCUENTO = 50         # rebaja mínima en Steam para una oferta nueva
 RESENAS, POSITIVAS = 2000, 70
 HORAS = 48             # no se añade nada que acabe antes
 DIAS_VISTO = 7         # un precio visto hace más días ya no puede llevar el sello
+COMISION = (100, 0.15)  # margen de prudencia (el mayor de 1 € o 15 %) al comparar Eneba, que no dice su comisión
 DIAS_FECHA = 3         # si la fecha de la página es más vieja, hay PR aunque los cambios sean de céntimos
 
 
@@ -47,10 +48,16 @@ def guardar(ruta, s):
 class Informe:
     def __init__(self):
         self.precios, self.quitadas, self.nuevas, self.revisar = {}, {}, {}, {}
-        self.importante = False
+        self.pendientes, self.importante = {}, False
 
     def apuntar(self, donde, clave, texto=""):
         getattr(self, donde).setdefault(clave, texto)
+
+    def sin_leer(self, tienda, juego):
+        juegos = self.pendientes.setdefault(tienda, [])
+        if juego not in juegos:
+            juegos.append(juego)
+        self.revisar[tienda] = "sin precio de hoy; se queda el anterior, con su día, en " + ", ".join(juegos) + "."
 
     def texto(self, ahora, vivas):
         t = [f"## Ofertas del {ahora:%d/%m/%Y} ({ahora:%H:%M})", "",
@@ -74,6 +81,23 @@ def sospechosa(o, referencia):
     return bool(o and o["stock"] and referencia and o["precio"] < referencia * 0.4)
 
 
+def con_comision(precio):
+    return precio + max(COMISION[0], precio * COMISION[1])
+
+
+def eneba_sirve(o, d, steam, vieja):
+    """¿Ponemos Eneba en la fila de reventa? Sí si ya estaba, si no hay otro precio fiable o si es claramente más barata."""
+    if not o or o["precio"] >= steam or o["precio"] < d["inicial"] * 0.05:
+        return False
+    if d["reventa_tienda"] == "Eneba" and d["reventa"]:
+        return not sospechosa(dict(o, stock=True), d["reventa"])
+    return not d["reventa"] or vieja or con_comision(o["precio"]) < d["reventa"]
+
+
+def antiguo(visto, hoy):
+    return bool(visto) and (hoy - dt.date.fromisoformat(visto)).days > DIAS_VISTO
+
+
 def sellar(tarjeta, hoy, minimos):
     """Sello en la fila más barata. Chollazo: -50 % o más sobre el precio oficial, o página de mínimos."""
     d = T.leer(tarjeta)
@@ -81,14 +105,16 @@ def sellar(tarjeta, hoy, minimos):
     for clase in ("tienda", "reventa"):
         visto = d[clase + "_visto"]
         precio = d["tienda_precio" if clase == "tienda" else "reventa"]
-        if precio and not (visto and (hoy - dt.date.fromisoformat(visto)).days > DIAS_VISTO):
+        if precio and clase == "reventa" and not d["reventa_total"] and d["reventa_tienda"] == "Eneba":
+            precio = con_comision(precio)
+        if precio and not antiguo(visto, hoy):
             filas.append(("precio-" + clase, precio))
     clase, precio = min(filas, key=lambda f: f[1])
     chollazo = minimos or precio * 2 <= d["inicial"]
     return T.poner_sello(tarjeta, clase, "chollazo" if chollazo else "mas-barato")
 
 
-def retocar(tarjeta, s, fin, tiendas, visto, hoy, minimos, inf):
+def retocar(tarjeta, s, fin, tiendas, eneba, visto, hoy, minimos, inf):
     """Tarjeta con los precios de hoy."""
     d = T.leer(tarjeta)
     n, cambios = d["nombre"], []
@@ -108,11 +134,11 @@ def retocar(tarjeta, s, fin, tiendas, visto, hoy, minimos, inf):
     o = mejor_tienda(ofertas)
     if not actual and d["tienda_precio"]:
         # No se ha podido leer la tienda que enseñamos: solo se cambia por otra leída que sea más barata.
-        inf.apuntar("revisar", f"{n} ({d['tienda']})", f"no se ha podido leer; se queda en {T.euros(d['tienda_precio'])}.")
+        inf.sin_leer(d["tienda"], n)
         if not (o and o["stock"] and o["precio"] < d["tienda_precio"]):
             o = None
     elif not o:
-        inf.apuntar("revisar", f"{n} ({d['tienda']})", "sin precio de hoy; la nota de esa fila se queda igual.")
+        inf.sin_leer(d["tienda"], n)
     if sospechosa(o, d["tienda_precio"]):
         inf.apuntar("revisar", f"{n} ({o['tienda']})", f"sale a {T.euros(o['precio'])}, demasiado barato: no lo he puesto.")
         o = None
@@ -129,9 +155,21 @@ def retocar(tarjeta, s, fin, tiendas, visto, hoy, minimos, inf):
     # Fila que no se ha podido leer hoy: se dice de qué día es su precio.
     tarjeta = T.fechar_tienda(tarjeta, None if o else d["tienda_visto"] or visto)
 
-    tarjeta = T.ajustar_reventa(tarjeta, s["final"], d["steam"], d["reventa_visto"] or visto)
-    if d["reventa"] and (hoy - dt.date.fromisoformat(d["reventa_visto"] or visto)).days > DIAS_VISTO:
-        inf.apuntar("revisar", f"{n} (reventa)", f"precio de reventa sin mirar desde el {d['reventa_visto'] or visto}.")
+    dia = d["reventa_visto"] or visto
+    vieja, en = antiguo(dia, hoy), eneba.oferta(d["appid"]) if eneba.leida else None
+    if eneba_sirve(en, d, s["final"], vieja) or (eneba.leida and d["reventa_tienda"] == "Eneba" and (
+            not en or en["precio"] >= s["final"])):
+        tarjeta = T.poner_eneba(tarjeta, en, s["final"])
+        p, q = d["reventa"], T.leer(tarjeta)["reventa"]
+        if p != q or d["reventa_tienda"] != "Eneba":
+            cambios.append(f"reventa {d['reventa_tienda'] or ''} {T.euros(p) if p else 'sin precio'} → "
+                           f"Eneba {T.euros(q) if q else 'sin oferta mejor'} (sin comisión)")
+            if not (p and q) or abs(p - q) > max(30, p * 0.03):
+                inf.importante = True
+    else:
+        tarjeta = T.ajustar_reventa(tarjeta, s["final"], d["steam"], dia)
+        if d["reventa"] and vieja:
+            inf.sin_leer("Reventa (más de una semana sin mirar)", n)
     if cambios:
         inf.apuntar("precios", n, "; ".join(cambios))
     return sellar(tarjeta, hoy, minimos)
@@ -198,7 +236,7 @@ def urls_loaded(paginas):
     return out
 
 
-def ejecutar(paginas, juegos, steam, detalles, tiendas, ahora):
+def ejecutar(paginas, juegos, steam, detalles, tiendas, eneba, ahora):
     """Cambia las páginas en memoria. Devuelve (páginas nuevas, informe)."""
     inf, hoy, salida, sin_steam = Informe(), ahora.date(), {}, set()
     for ruta, s in paginas.items():
@@ -219,7 +257,7 @@ def ejecutar(paginas, juegos, steam, detalles, tiendas, ahora):
             elif d["steam"] is None or d["inicial"] is None:
                 inf.apuntar("revisar", d["nombre"], "no entiendo su tarjeta; no la he tocado.")
             else:
-                t = retocar(t, sp, x.get("fin"), tiendas, visto, hoy, minimos, inf)
+                t = retocar(t, sp, x.get("fin"), tiendas, eneba, visto, hoy, minimos, inf)
             if motivo:
                 inf.apuntar("quitadas", d["nombre"], motivo)
                 inf.importante = True
@@ -241,9 +279,12 @@ def ejecutar(paginas, juegos, steam, detalles, tiendas, ahora):
             o = mejor_tienda([t.oferta(a) for t in tiendas])
             if not o or (o["stock"] and o["precio"] < sp["inicial"] * 0.08):
                 continue  # sin tienda afiliada leída (o con un precio imposible) no hay comparación que enseñar
-            nuevas.append(sellar(T.nueva(j, sp, o, x["fin"], imagen(j)), hoy, False))
+            t, en = T.nueva(j, sp, o, x["fin"], imagen(j)), eneba.oferta(a) if eneba.leida else None
+            if en and en["precio"] >= sp["inicial"] * 0.05:
+                t = T.poner_eneba(t, en, sp["final"])
+            nuevas.append(sellar(t, hoy, False))
             inf.apuntar("nuevas", j["nombre"], f"Steam {T.euros(sp['final'])} (-{sp['desc']} %), hasta el "
-                        f"{T.fecha_larga(x['fin'])}. Falta mirar la reventa.")
+                        f"{T.fecha_larga(x['fin'])}." + ("" if en else " Falta mirar la reventa."))
             inf.importante = True
         for r in (PORTADA, PC):
             salida[r] = anadir(salida[r], nuevas)
@@ -278,7 +319,7 @@ def main():
     ig.update({d["appid"]: d["tienda_url"] for d in puestas if d["tienda"] == "Instant Gaming" and d["tienda_url"]})
     tiendas = [InstantGaming(ig), Loaded(urls_loaded(paginas), todos)]
 
-    salida, inf = ejecutar(paginas, juegos, steam, detalles, tiendas, ahora)
+    salida, inf = ejecutar(paginas, juegos, steam, detalles, tiendas, Eneba(todos), ahora)
     cambia = [r for r in PAGINAS if salida[r] != paginas[r]]
     for r in cambia:
         guardar(r, salida[r])

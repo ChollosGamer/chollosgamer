@@ -105,7 +105,7 @@ def leer(tarjeta):
     """Lo que la web dice hoy de esta oferta (céntimos)."""
     d = {"appid": appid(tarjeta), "nombre": nombre(tarjeta), "caduca": caduca(tarjeta),
          "steam": None, "inicial": None, "tienda": None, "tienda_url": None, "tienda_precio": None,
-         "tienda_visto": None, "reventa": None, "reventa_visto": None, "chollazo": "sello-chollazo" in tarjeta}
+         "tienda_visto": None, "reventa": None, "reventa_tienda": None, "reventa_total": False, "reventa_visto": None, "chollazo": "sello-chollazo" in tarjeta}
     for clases, atributos, fila in RE_FILA.findall(tarjeta):
         visto = re.search(r'data-visto="([\d-]+)"', atributos)
         if "precio-oficial" in clases:
@@ -122,6 +122,9 @@ def leer(tarjeta):
             d["tienda_visto"] = visto.group(1) if visto else None
         elif "precio-reventa" in clases:
             d["reventa"] = _total(fila)
+            d["reventa_total"] = "total-tarjeta" in fila
+            m = re.search(r"Reventa · ([^<]+)</span>", fila)
+            d["reventa_tienda"] = html.unescape(m.group(1)).strip() if m else None
             d["reventa_visto"] = visto.group(1) if visto else None
     return d
 
@@ -215,6 +218,25 @@ def ajustar_reventa(tarjeta, steam, steam_antes, visto):
             return _fila(c, a, f)
         return _fila(c, *_con_dia(a, f, visto))
     return _cambiar_fila(tarjeta, "precio-reventa", cambio)
+
+
+def poner_eneba(tarjeta, o, steam):
+    """Reventa leída hoy en el catálogo de Eneba. o=None: no tiene clave que se active en España."""
+    s = " " * 12
+    if o and o["precio"] < steam:
+        clases, contenido = "precio-reventa", (
+            f'\n{s}<span class="precio-tipo">Reventa · Eneba</span>\n'
+            f'{s}<span class="precio">desde <strong>{euros(o["precio"])}</strong></span>\n'
+            f'{s}<small>Clave de Steam, región {o["region"]}. Al pagar se suma una comisión que no está incluida aquí. '
+            f'Es un mercado de reventa: <strong>revisa la valoración del vendedor</strong> antes de pagar.</small>\n'
+            f'{s}<a class="enlace-afiliado enlace-reventa" href="{esc(o["afiliado"])}" target="_blank" '
+            f'rel="sponsored nofollow noopener">Ver en Eneba ↗</a><span class="marca-afiliado">Enlace de afiliado</span>\n          ')
+    else:
+        nota = f'En Eneba cuesta {euros(o["precio"])}: aquí gana Steam.' if o else "Ahora mismo Eneba no tiene clave de Steam para España."
+        clases, contenido = "precio-reventa sin-oferta", (
+            f'\n{s}<span class="precio-tipo">Reventa · Eneba</span>\n'
+            f'{s}<span class="precio">{"No mejora a Steam" if o else "No disponible"}</span>\n{s}<small>{nota}</small>\n          ')
+    return _cambiar_fila(tarjeta, "precio-reventa", lambda c, a, f: _fila(clases, "", contenido))
 
 
 def poner_sello(tarjeta, ganadora, sello):
