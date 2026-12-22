@@ -101,7 +101,10 @@ def precios_steam(juegos):
     return out
 
 
+# Desde un servidor de EE. UU. (GitHub Actions) Instant Gaming da «content» en DÓLARES; el precio en euros está en data-price-eur.
+RE_PRECIO_EUR = re.compile(r'<meta itemprop="price"[^>]*data-price-eur="([0-9.]+)"')
 RE_PRECIO = re.compile(r'<meta itemprop="price" content="([0-9.]+)"')
+RE_MONEDA = re.compile(r'<meta itemprop="priceCurrency" content="(\w+)"')
 RE_STOCK = re.compile(r'<meta itemprop="availability" content="[^"]*/(\w+)"')
 
 
@@ -113,21 +116,29 @@ def precio_ig(url):
         if e.code in (403, 429, 503):
             raise PermissionError(e.code)
         return None
-    m = RE_PRECIO.search(txt)
+    m = RE_PRECIO_EUR.search(txt)
+    if not m:
+        moneda = RE_MONEDA.search(txt)
+        m = RE_PRECIO.search(txt) if moneda and moneda.group(1) == "EUR" else None  # nunca otra moneda como si fueran euros
     if not m:
         if "challenge-platform" in txt or "cf-chl" in txt or "Just a moment" in txt:
             raise PermissionError("control")
         return None
+    if float(m.group(1)) <= 0:
+        return None  # fichas sin precio (agotadas o por salir)
     s = RE_STOCK.search(txt)
     return int(round(float(m.group(1)) * 100)), (not s or s.group(1) == "InStock")
 
 
 def migrar(datos, h):
-    """Pasa el histórico antiguo (un punto por día dentro de precios.json) a historial.json. Solo actúa la primera vez."""
+    """Pasa el histórico antiguo de Steam (un punto por día dentro de precios.json) a historial.json. Solo actúa la primera vez.
+    El de Instant Gaming no se pasa: hasta el 22 dic 2026 se guardó en dólares por error."""
     for juego, g in datos["juegos"].items():
-        for fecha, steam, ig in g.pop("hist", []):
+        if "hist" not in g:
+            continue
+        for fecha, steam, _ in g.pop("hist"):
             historial.anotar(h, juego, "steam", fecha, steam)
-            historial.anotar(h, juego, "ig", fecha, ig)
+        g.pop("ig", None)
 
 
 def actualizar(juegos, datos, h, hoy):
@@ -211,7 +222,7 @@ def cabeza(titulo, desc, url, imagen, ldjson, extra=""):
 
 def tienda_ig(url):
     for clave, nombre in (("-steam", "Steam"), ("gog-com", "GOG"), ("rockstar", "Rockstar Games Launcher"),
-                          ("ubisoft", "Ubisoft Connect"), ("ea-app", "EA app"), ("battle-net", "Battle.net"),
+                          ("ubisoft", "Ubisoft Connect"), ("ea-app", "EA app"), ("origin", "EA app"), ("battle-net", "Battle.net"),
                           ("epic", "Epic Games"), ("microsoft-store", "Microsoft Store")):
         if clave in url:
             return nombre
@@ -266,7 +277,7 @@ def proximas_rebajas(hoy):
     return None
 
 
-def momento(sp, ip, ms, hoy):
+def momento(sp, ip, ms, hoy, con_historial):
     """(titular, explicación) de «¿Es buen momento para comprar?». Solo usa datos guardados y el calendario de Steam."""
     if not sp or sp.get("gratis"):
         return None
@@ -276,10 +287,11 @@ def momento(sp, ip, ms, hoy):
         if ms and ms[0] < sp["final"]:
             return ("Puedes esperar un poco más",
                     f"Está rebajado, pero desde que lo seguimos ha llegado a costar {euros(ms[0])} en Steam.")
+        visto = " y no lo hemos visto más barato desde que lo seguimos" if con_historial else ""
         if sp["desc"] >= 50:
-            return ("Buen momento para comprar", f"Está a mitad de precio o menos en Steam (-{sp['desc']} %) y no lo hemos visto más barato desde que lo seguimos.")
+            return ("Buen momento para comprar", f"Está a mitad de precio o menos en Steam (-{sp['desc']} %){visto}.")
         if sp["desc"] >= 25:
-            return ("Buen momento si lo quieres ya", f"Tiene una rebaja decente en Steam (-{sp['desc']} %) y no lo hemos visto más barato desde que lo seguimos.")
+            return ("Buen momento si lo quieres ya", f"Tiene una rebaja decente en Steam (-{sp['desc']} %){visto}.")
         return ("Rebaja pequeña: sin prisa", f"Solo baja un {sp['desc']} % en Steam. En las grandes rebajas muchos juegos bajan más.")
     if clave >= 30:
         return ("En Steam, mejor esperar; la clave ya compensa",
@@ -358,8 +370,8 @@ def pagina_juego(j, g, h, hoy):
     # ¿es buen precio?
     juicio = []
     ms, mi = historial.minimo(h, j["id"], "steam"), historial.minimo(h, j["id"], "ig")
-    desde = historial.desde(h, j["id"]) or hoy
-    mom = momento(sp, ip, ms, hoy)
+    desde_st, desde_ig = historial.desde(h, j["id"], "steam"), historial.desde(h, j["id"], "ig")
+    mom = momento(sp, ip, ms, hoy, bool(desde_st and desde_st < hoy))
     momento_html = f'<p class="pr-momento"><strong>{mom[0]}.</strong> {mom[1]}</p>\n      ' if mom else ""
     minimos = [m for m in (ms and (ms[0], ms[1], "Steam"), mi and (mi[0], mi[1], "Instant Gaming")) if m]
     m0 = min(minimos) if minimos else None
@@ -367,16 +379,16 @@ def pagina_juego(j, g, h, hoy):
     if sp and not sp.get("gratis"):
         if ms and ms[0] < sp["final"]:
             juicio.append(f"En Steam lo hemos visto más barato: <strong>{euros(ms[0])}</strong> el {fecha_corta(ms[1])}.")
-        elif sp["desc"]:
-            juicio.append(f"En Steam está al precio más bajo que hemos visto desde que lo seguimos ({fecha_corta(desde)}).")
-        else:
+        elif sp["desc"] and desde_st and desde_st < hoy:
+            juicio.append(f"En Steam está al precio más bajo que hemos visto desde que lo seguimos ({fecha_corta(desde_st)}).")
+        elif not sp["desc"]:
             juicio.append("En Steam está a su precio normal, sin rebaja.")
     if ip:
         if mi and mi[0] < ip["precio"]:
             juicio.append(f"En Instant Gaming lo hemos visto a <strong>{euros(mi[0])}</strong> el {fecha_corta(mi[1])}.")
-        else:
-            juicio.append(f"En Instant Gaming está al precio más bajo que hemos visto desde el {fecha_corta(desde)}.")
-    juicio_html = " ".join(juicio) or "Aún no tenemos suficientes precios guardados para compararlo."
+        elif desde_ig and desde_ig < hoy:
+            juicio.append(f"En Instant Gaming está al precio más bajo que hemos visto desde el {fecha_corta(desde_ig)}.")
+    juicio_html = " ".join(juicio) or "Acabamos de empezar a seguir este juego: aún no tenemos precios guardados con los que compararlo."
 
     titulo = f"Precio de {nombre} en PC hoy: dónde es más barato"
     if len(titulo) > 65:

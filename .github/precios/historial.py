@@ -61,9 +61,9 @@ def minimo(h, juego, tienda):
     return min(pts) if pts else None
 
 
-def desde(h, juego):
-    """Primer día con algún precio guardado de este juego."""
-    fs = [f for pts in h["juegos"].get(juego, {}).values() for f, p in pts if p is not None]
+def desde(h, juego, tienda=None):
+    """Primer día con algún precio guardado de este juego (en una tienda, o en cualquiera)."""
+    fs = [f for t, pts in h["juegos"].get(juego, {}).items() if tienda in (None, t) for f, p in pts if p is not None]
     return min(fs) if fs else None
 
 
