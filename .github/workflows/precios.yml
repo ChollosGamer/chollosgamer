@@ -1,5 +1,5 @@
 # Precios por juego de ChollosGamer: cada mañana mira el precio de cada juego en Steam y en Instant Gaming,
-# guarda el histórico (datos/precios.json) y rehace /precios/. Si algo cambia, lo sube a main y GitHub Pages lo publica.
+# guarda el histórico (datos/historial.json) y rehace /precios/. Si algo cambia, lo sube a main y GitHub Pages lo publica.
 # Hora en UTC: 6:41 = 7:41 en Madrid en invierno (8:41 en verano). Minuto «raro» a propósito.
 # En las ramas claude/* solo se prueba: descarga precios y rehace páginas, pero no sube nada.
 name: Precios por juego
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   precios:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75   # ~600 fichas de Instant Gaming a 3 s cada una = media hora larga
     steps:
       - uses: actions/checkout@v4
 
