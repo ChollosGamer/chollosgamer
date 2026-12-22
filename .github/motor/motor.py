@@ -134,8 +134,8 @@ def retocar(tarjeta, s, fin, tiendas, eneba, visto, hoy, minimos, inf):
     o = mejor_tienda(ofertas)
     if not actual and d["tienda_precio"]:
         # No se ha podido leer la tienda que enseñamos: solo se cambia por otra leída que sea más barata.
-        inf.sin_leer(d["tienda"], n)
         if not (o and o["stock"] and o["precio"] < d["tienda_precio"]):
+            inf.sin_leer(d["tienda"], n)
             o = None
     elif not o:
         inf.sin_leer(d["tienda"], n)
@@ -271,14 +271,16 @@ def ejecutar(paginas, juegos, steam, detalles, tiendas, eneba, ahora):
     faltan = max(MINIMO - len(T.tarjetas(salida[r])) for r in (PORTADA, PC))
     if faltan > 0:
         presentes = {T.appid(salida[r][a:b]) for r in (PORTADA, PC) for a, b in T.tarjetas(salida[r])}
-        nuevas = []
-        for _, j, sp, x in candidatas(juegos, steam, detalles, presentes, ahora):
-            if len(nuevas) >= faltan:
-                break
-            a = str(j["steam"])
-            o = mejor_tienda([t.oferta(a) for t in tiendas])
-            if not o or (o["stock"] and o["precio"] < sp["inicial"] * 0.08):
+        # De las mejores por Steam se leen las tiendas afiliadas y se ordenan otra vez con el precio más barato.
+        finalistas, nuevas = [], []
+        for _, j, sp, x in candidatas(juegos, steam, detalles, presentes, ahora)[:faltan * 2 + 5]:
+            o = mejor_tienda([t.oferta(str(j["steam"])) for t in tiendas])
+            if not o or (o["stock"] and o["precio"] < sp["inicial"] * 0.05):
                 continue  # sin tienda afiliada leída (o con un precio imposible) no hay comparación que enseñar
+            mejor = min(sp["final"], o["precio"]) if o["stock"] else sp["final"]
+            finalistas.append((puntos(mejor, sp["inicial"], x["resenas"]), j, sp, x, o))
+        for _, j, sp, x, o in sorted(finalistas, key=lambda c: -c[0])[:faltan]:
+            a = str(j["steam"])
             t, en = T.nueva(j, sp, o, x["fin"], imagen(j)), eneba.oferta(a) if eneba.leida else None
             if en and en["precio"] >= sp["inicial"] * 0.05:
                 t = T.poner_eneba(t, en, sp["final"])
