@@ -249,6 +249,22 @@ class Pruebas(unittest.TestCase):
         self.assertEqual(lo.oferta("1"), o)
         self.assertIsNone(lo.oferta("2"))
 
+    def test_loaded_catalogo_real(self):
+        """El catálogo mete el idioma en la dirección, y la región al final."""
+        def leer(ruta, precio):
+            return F.leer_articulo_loaded({"Url": "https://www.loaded.com/es_es/" + ruta, "Currency": "EUR",
+                                           "CurrentPrice": precio, "StockAvailability": "InStock"})
+        spider, eu = leer("marvel-s-spider-man-2-pc-steam-ww", "29.79"), leer("marvel-s-spider-man-2-pc-steam-eu", "28.79")
+        self.assertEqual(spider["url"], "https://www.loaded.com/marvel-s-spider-man-2-pc-steam-ww")
+        self.assertEqual(eu["detalle"], "Clave de Steam, Europa.")
+        for otra in ("spider-man-2-pc-steam-us", "spider-man-2-pc-dlc-steam", "spider-man-2-pc-steam-cd-key", "spider-man-2-pc"):
+            self.assertIsNone(leer(otra, "9.99"))
+        lo = F.Loaded({"2": spider["url"]}, {"1": "Marvel’s Spider-Man 2", "3": "Marvel's Spider-Man"})
+        lo.catalogo = {o["url"]: o for o in (spider, eu)}
+        self.assertEqual(lo.oferta("1"), eu)       # la más barata de las dos
+        self.assertEqual(lo.oferta("2"), spider)   # la que ya está publicada manda
+        self.assertIsNone(lo.oferta("3"))
+
 
 if __name__ == "__main__":
     unittest.main()
