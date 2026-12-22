@@ -38,6 +38,15 @@ for linea in open(os.path.join(RAIZ, ".github", "intenciones", "etiquetas.txt"),
         k, v = linea.split(":", 1)
         ETQ[k.strip()] = set(v.split())
 
+# Steam Deck: ids que Valve marca como «Verificado» (steam-deck.txt, uno por línea; se rehace con
+# store.steampowered.com/saleaction/ajaxgetdeckappcompatibilityreport?nAppID=<id>, resolved_category == 3)
+_deck = os.path.join(RAIZ, ".github", "intenciones", "steam-deck.txt")
+if os.path.exists(_deck):
+    for linea in open(_deck, encoding="utf-8"):
+        linea = linea.strip()
+        if linea and not linea.startswith("#"):
+            ETQ.setdefault(linea, set()).add("steam-deck")
+
 # puntuación de gráfica mínima de cada juego (lo-mueve-datos.js): cuanto más baja, más flojo puede ser el PC
 MING = {}
 src = open(os.path.join(RAIZ, "js", "lo-mueve-datos.js"), encoding="utf-8").read()
@@ -95,12 +104,15 @@ GENEROS = {
                 "Gestionar, construir y optimizar engancha mucho y se juega en cualquier PC con CPU decente. Son de los que más horas dan por euro."),
     "soulslike": ("Juegos tipo Souls", "tipo Souls",
                   "Difíciles pero justos: los soulslike castigan los errores y premian aprender. Si es tu primero, empieza por uno con buena fama de curva razonable."),
+    "steam-deck": ("Juegos verificados para Steam Deck", "verificados para Steam Deck",
+                   "Verificado es la nota más alta de Valve: el juego funciona en la Steam Deck sin tocar nada, con los controles bien puestos y el texto legible. Es una nota de Valve, no nuestra, y puede cambiar con las actualizaciones. Si juegas fuera de casa, también ayuda mirar la gráfica mínima en la ficha."),
     "accion": ("Juegos de acción", "de acción",
                "La acción es el género más amplio: desde hack and slash hasta sigilo. Mira siempre los requisitos si tu PC es de hace más de cuatro años."),
 }
 BARATOS = {  # género -> tope en céntimos
     "terror": 1500, "cooperativo": 1500, "rol": 2000, "supervivencia": 1500, "indie": 1000,
     "mundo-abierto": 2000, "estrategia": 1500, "shooter": 2000, "simulacion": 1500, "carreras": 2000,
+    "steam-deck": 1000,
 }
 PRECIOS = [500, 1000, 2000]
 
@@ -113,6 +125,7 @@ ARTICULOS = {  # etiqueta -> (url, texto) de artículos que ya existen
 
 def pagina(slug, h1, titulo, desc, filtro, orden, intro, etiqueta=None, extra=""):
     sel = sorted([x for x in LISTA if filtro(x)], key=orden)
+    h1, titulo, desc = (s.replace("Steam Deck para PC", "Steam Deck") for s in (h1, titulo, desc))
     return {"slug": slug, "h1": h1, "titulo": titulo, "desc": desc, "sel": sel, "intro": intro, "etq": etiqueta, "extra": extra}
 
 
