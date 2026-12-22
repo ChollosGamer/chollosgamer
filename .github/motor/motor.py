@@ -33,6 +33,8 @@ HORAS = 48             # no se añade nada que acabe antes
 DIAS_VISTO = 7         # un precio visto hace más días ya no puede llevar el sello
 COMISION = (100, 0.15)  # margen de prudencia (el mayor de 1 € o 15 %) al comparar Eneba, que no dice su comisión
 DIAS_FECHA = 3         # si la fecha de la página es más vieja, hay PR aunque los cambios sean de céntimos
+# Fichas de Instant Gaming, comprobadas, de juegos con oferta que no están en juegos.json ({appid: URL}).
+IG_SUELTAS = {"304430": "https://www.instant-gaming.com/es/1920-comprar-inside-pc-mac-juego-steam/"}  # INSIDE
 
 
 def abrir(ruta):
@@ -319,7 +321,8 @@ def main():
     detalles = detalles_steam(list(todos))
     print(f"Steam: {len(steam)} precios, {sum(1 for x in detalles.values() if x['fin'])} con fecha de fin")
 
-    ig = {str(j["steam"]): j["ig"] for j in juegos if j.get("ig")}
+    ig = dict(IG_SUELTAS)
+    ig.update({str(j["steam"]): j["ig"] for j in juegos if j.get("ig")})
     ig.update({d["appid"]: d["tienda_url"] for d in puestas if d["tienda"] == "Instant Gaming" and d["tienda_url"]})
     tiendas = [InstantGaming(ig), Loaded(urls_loaded(paginas), todos)]
 
