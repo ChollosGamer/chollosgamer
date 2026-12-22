@@ -1,8 +1,8 @@
 # id: etiquetas. Etiquetas: terror mundo-abierto rol shooter estrategia simulacion supervivencia carreras lucha indie plataformas roguelike aventura cooperativo online deportes gestion soulslike accion
 cyberpunk-2077: mundo-abierto rol accion
-elden-ring: mundo-abierto rol soulslike accion
+elden-ring: mundo-abierto rol soulslike accion cooperativo
 baldurs-gate-3: rol cooperativo estrategia
-red-dead-redemption-2: mundo-abierto accion aventura online
+red-dead-redemption-2: mundo-abierto accion aventura online cooperativo
 black-myth-wukong: accion soulslike aventura
 hogwarts-legacy: mundo-abierto rol aventura
 helldivers-2: shooter cooperativo online accion
@@ -11,34 +11,34 @@ the-witcher-3: mundo-abierto rol aventura
 stardew-valley: indie simulacion cooperativo gestion
 clair-obscur-expedition-33: rol aventura
 battlefield-6: shooter online
-forza-horizon-5: carreras mundo-abierto online
+forza-horizon-5: carreras mundo-abierto online cooperativo
 hollow-knight-silksong: plataformas indie aventura accion
-gta-v-enhanced: mundo-abierto accion online
+gta-v-enhanced: mundo-abierto accion online cooperativo
 ea-sports-fc-26: deportes online
 terraria: indie supervivencia cooperativo plataformas
 hades: roguelike indie accion
 fallout-76: mundo-abierto supervivencia cooperativo rol online
 resident-evil-village: terror accion shooter
 chained-echoes: rol indie
-sea-of-stars: rol indie
+sea-of-stars: rol indie cooperativo
 the-outlast-trials: terror cooperativo online
 street-fighter-6: lucha online
 it-takes-two: cooperativo aventura plataformas
 monster-hunter-rise: accion rol cooperativo
 the-walking-dead-the-telltale-definitive-series: aventura
 big-walk: cooperativo aventura indie
-wartales: estrategia rol gestion
+wartales: estrategia rol gestion cooperativo
 dredge: indie aventura terror
 until-then: indie aventura
 hitman-world-of-assassination: accion aventura
 kingdom-come-deliverance-ii: mundo-abierto rol
-vampire-survivors: indie roguelike
+vampire-survivors: indie roguelike cooperativo
 mina-the-hollower: indie aventura accion
-brotato: indie roguelike shooter
+brotato: indie roguelike shooter cooperativo
 split-fiction: cooperativo aventura
 resident-evil-4: terror accion shooter
 schrodinger-s-call: terror aventura indie
-warhammer-40-000-rogue-trader: rol estrategia
+warhammer-40-000-rogue-trader: rol estrategia cooperativo
 hotline-miami: indie accion shooter
 balatro: indie roguelike
 papers-please: indie simulacion
@@ -47,7 +47,7 @@ red-dead-redemption: mundo-abierto accion
 planet-coaster-2: simulacion gestion
 cuphead: indie plataformas cooperativo
 the-long-dark: supervivencia indie
-elite-dangerous: simulacion online
+elite-dangerous: simulacion online cooperativo
 control-resonant: accion aventura
 hollow-knight: plataformas indie aventura
 resident-evil-requiem: terror accion
@@ -74,33 +74,33 @@ resident-evil-2: terror accion
 valheim: supervivencia cooperativo mundo-abierto indie
 among-us: online indie cooperativo
 resident-evil-3: terror accion
-rust: supervivencia online
+rust: supervivencia online cooperativo
 palworld: supervivencia mundo-abierto cooperativo
 satisfactory: gestion simulacion cooperativo mundo-abierto
 euro-truck-simulator-2: simulacion carreras cooperativo
 cities-skylines-2: gestion simulacion estrategia
 sekiro: soulslike accion
 god-of-war: accion aventura
-ghost-of-tsushima: mundo-abierto accion aventura
+ghost-of-tsushima: mundo-abierto accion aventura cooperativo
 spider-man-remastered: mundo-abierto accion aventura
 the-last-of-us-parte-1: accion aventura terror
 assassins-creed-shadows: mundo-abierto accion rol
 phasmophobia: terror cooperativo online
 sons-of-the-forest: terror supervivencia cooperativo mundo-abierto
 civilization-7: estrategia online
-dark-souls-3: soulslike rol accion
-slay-the-spire-2: roguelike indie estrategia
+dark-souls-3: soulslike rol accion cooperativo
+slay-the-spire-2: roguelike indie estrategia cooperativo
 football-manager-27: deportes gestion simulacion estrategia
 dont-starve-together: supervivencia indie cooperativo
 ea-sports-fc-27: deportes online
 project-zomboid: supervivencia indie cooperativo terror
-hearts-of-iron-4: estrategia online
+hearts-of-iron-4: estrategia online cooperativo
 civilization-6: estrategia online
 rimworld: gestion simulacion indie estrategia
 mount-and-blade-2-bannerlord: rol estrategia accion online
 arc-raiders: shooter cooperativo online
-dayz: supervivencia online terror
-total-war-warhammer-3: estrategia online
+dayz: supervivencia online terror cooperativo
+total-war-warhammer-3: estrategia online cooperativo
 7-days-to-die: supervivencia cooperativo terror
 diablo-4: rol accion cooperativo online
 elden-ring-nightreign: soulslike cooperativo accion
@@ -109,14 +109,14 @@ ark-survival-ascended: supervivencia cooperativo online mundo-abierto
 farming-simulator-25: simulacion cooperativo gestion
 crusader-kings-3: estrategia rol
 left-4-dead-2: shooter cooperativo terror online
-escape-from-tarkov: shooter online supervivencia
-dawn-of-war-4: estrategia
+escape-from-tarkov: shooter online supervivencia cooperativo
+dawn-of-war-4: estrategia cooperativo
 marathon: shooter online
 nba-2k27: deportes online
 warhammer-40000-darktide: shooter cooperativo online
-dragon-quest-monsters-el-reino-marchito: rol
-age-of-empires-2-definitive-edition: estrategia online
-beamng-drive: simulacion carreras
+dragon-quest-monsters-el-reino-marchito: rol cooperativo
+age-of-empires-2-definitive-edition: estrategia online cooperativo
+beamng-drive: simulacion carreras cooperativo
 ark-survival-evolved: supervivencia cooperativo online
 the-binding-of-isaac-rebirth: roguelike indie
 geometry-dash: plataformas indie
@@ -126,9 +126,9 @@ factorio: gestion simulacion cooperativo indie
 victoria-3: estrategia gestion
 dying-light-2: mundo-abierto accion terror cooperativo
 inscryption: roguelike indie terror
-dune-awakening: supervivencia mundo-abierto online
+dune-awakening: supervivencia mundo-abierto online cooperativo
 the-planet-crafter: supervivencia indie cooperativo
-disney-dreamlight-valley: simulacion aventura cooperativo
+disney-dreamlight-valley: simulacion aventura
 blasphemous-2: plataformas indie soulslike terror
 le-mans-ultimate: carreras simulacion online
 microsoft-flight-simulator-2024: simulacion online
@@ -142,7 +142,7 @@ profesor-layton-nuevo-mundo-a-vapor: aventura
 motogp-26: carreras deportes
 rayman-legends-retold: plataformas cooperativo
 call-of-duty-modern-warfare-4: shooter online cooperativo
-ace-combat-8-wings-of-theve: accion simulacion
+ace-combat-8-wings-of-theve: accion simulacion cooperativo
 armored-core-vi: accion soulslike
 assassins-creed-black-flag-resynced: mundo-abierto accion aventura
 assassins-creed-odyssey: mundo-abierto rol accion
@@ -162,7 +162,7 @@ spyro-reignited-trilogy: plataformas aventura
 stalker-2-heart-of-chornobyl: shooter mundo-abierto terror supervivencia
 witchfire: shooter roguelike terror
 call-of-duty: shooter online cooperativo
-garrys-mod: indie online simulacion
+garrys-mod: indie online simulacion cooperativo
 wallpaper-engine: indie
 r-e-p-o: terror cooperativo indie online
 bloons-td-6: estrategia indie cooperativo
@@ -185,18 +185,18 @@ crimson-desert-enhanced: mundo-abierto accion rol
 assassins-creed-origins: mundo-abierto rol accion
 the-isle: supervivencia online
 buckshot-roulette: terror indie
-for-honor: lucha online accion
-how-to-fish: simulacion indie aventura
-scum: supervivencia online mundo-abierto
+for-honor: lucha online accion cooperativo
+how-to-fish: simulacion indie aventura cooperativo
+scum: supervivencia online mundo-abierto cooperativo
 house-flipper: simulacion gestion indie
 gunfire-reborn: shooter roguelike cooperativo indie
 conan-exiles-enhanced: supervivencia cooperativo mundo-abierto online
-assassins-creed-unity: mundo-abierto accion
+assassins-creed-unity: mundo-abierto accion cooperativo
 dragons-dogma-2: mundo-abierto rol accion
 rv-there-yet: cooperativo indie aventura
 manor-lords: estrategia gestion
 bodycam: shooter online
-age-of-empires-iv-anniversary-edition: estrategia online
+age-of-empires-iv-anniversary-edition: estrategia online cooperativo
 naruto-shippuden-ultimate-ninja-storm-4: lucha accion online
 tekken-7: lucha online
 no-rest-for-the-wicked: rol accion soulslike cooperativo
