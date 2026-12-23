@@ -15,6 +15,9 @@
       s: [screen.width, screen.height, window.devicePixelRatio || 1].join(','),
       rnd: Math.random().toString(36).slice(2)
     };
+    // Enlaces marcados (?ref=x en un post): solo se manda esa marca, no el resto de la dirección.
+    var marca = /[?&](?:ref|utm_source)=([\w-]{1,30})/.exec(location.search);
+    if (marca) datos.q = '?ref=' + marca[1];
     var partes = [];
     for (var k in datos) partes.push(k + '=' + encodeURIComponent(datos[k]));
     new Image().src = 'https://' + CODIGO + '.goatcounter.com/count?' + partes.join('&');
