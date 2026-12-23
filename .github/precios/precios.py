@@ -501,7 +501,7 @@ def pagina_indice(juegos, datos, hoy):
             linea += f". Clave: {euros(ip['precio'])}"
         etq = f'<span class="etiqueta etq-ligero">-{desc} %</span>' if desc else '<span class="etiqueta etq-medio">Precio normal</span>'
         tarjetas.append(f"""        <div class="tarjeta tarjeta-ficha" data-cat="{cat}" data-plat="{plat}" data-busca="{esc(busca)}">
-          <a href="/precios/{j["id"]}/"><img src="{img}" alt="" width="460" height="215" loading="lazy"></a>
+          <a href="/precios/{j["id"]}/"><img src="{img}" alt="{esc(j["nombre"])}" width="460" height="215" loading="lazy"></a>
           <div class="cuerpo">
             {etq}
             <h2><a href="/precios/{j["id"]}/">Precio de {esc(j["nombre"])}</a></h2>

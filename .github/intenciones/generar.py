@@ -277,7 +277,7 @@ def tarjeta(x, tienda=None):
     if tienda == "ig":
         etq = f'<span class="etiqueta etq-ligero">-{desc_ig(x)} % sobre el precio oficial</span>' if desc_ig(x) else '<span class="etiqueta etq-medio">Igual que Steam</span>'
         return f"""        <div class="tarjeta tarjeta-ficha">
-          <a href="/precios/{x["id"]}/"><img src="{img}" alt="" width="460" height="215" loading="lazy"></a>
+          <a href="/precios/{x["id"]}/"><img src="{img}" alt="{esc(x["nombre"])}" width="460" height="215" loading="lazy"></a>
           <div class="cuerpo">
             {etq}
             <h2><a href="/precios/{x["id"]}/">Precio de {esc(x["nombre"])}</a></h2>
@@ -287,7 +287,7 @@ def tarjeta(x, tienda=None):
     if tienda == "steam":
         p_ig = f". Instant Gaming: {euros(ip['precio'])}" if ip else ""
         return f"""        <div class="tarjeta tarjeta-ficha">
-          <a href="/precios/{x["id"]}/"><img src="{img}" alt="" width="460" height="215" loading="lazy"></a>
+          <a href="/precios/{x["id"]}/"><img src="{img}" alt="{esc(x["nombre"])}" width="460" height="215" loading="lazy"></a>
           <div class="cuerpo">
             {etq}
             <h2><a href="/precios/{x["id"]}/">Precio de {esc(x["nombre"])}</a></h2>
@@ -295,7 +295,7 @@ def tarjeta(x, tienda=None):
           </div>
         </div>"""
     return f"""        <div class="tarjeta tarjeta-ficha">
-          <a href="/precios/{x["id"]}/"><img src="{img}" alt="" width="460" height="215" loading="lazy"></a>
+          <a href="/precios/{x["id"]}/"><img src="{img}" alt="{esc(x["nombre"])}" width="460" height="215" loading="lazy"></a>
           <div class="cuerpo">
             {etq}
             <h2><a href="/precios/{x["id"]}/">Precio de {esc(x["nombre"])}</a></h2>
