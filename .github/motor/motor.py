@@ -199,6 +199,27 @@ def anadir(s, nuevas):
     return s[:pos] + "".join("\n        " + n for n in nuevas) + s[pos:]
 
 
+def ahorro(tarjeta):
+    """Céntimos que se ahorran frente a Steam con la opción más barata de la tarjeta."""
+    d = T.leer(tarjeta)
+    reventa = d["reventa"]
+    if reventa and not d["reventa_total"] and d["reventa_tienda"] == "Eneba":
+        reventa = con_comision(reventa)
+    mejor = min((p for p in (d["tienda_precio"], reventa) if p), default=None)
+    return max(d["steam"] - mejor, 0) if mejor and d["steam"] else 0
+
+
+def ordenar_por_ahorro(s):
+    """Las mismas tarjetas, de más a menos ahorro (a igualdad, en el orden en que estaban)."""
+    huecos = T.tarjetas(s)
+    orden = sorted((s[a:b] for a, b in huecos), key=ahorro, reverse=True)
+    partes, pos = [], 0
+    for (a, b), t in zip(huecos, orden):
+        partes += [s[pos:a], t]
+        pos = b
+    return "".join(partes) + s[pos:]
+
+
 def puntos(final, inicial, resenas):
     """Rebaja (0-100) más popularidad: 10 veces más reseñas valen como 20 puntos de rebaja."""
     return 100 - final * 100 / inicial + 20 * math.log10(max(resenas, 1))
@@ -294,6 +315,13 @@ def ejecutar(paginas, juegos, steam, detalles, tiendas, eneba, ahora):
             salida[r] = anadir(salida[r], nuevas)
         if len(nuevas) < faltan:
             inf.apuntar("revisar", "Pocas ofertas", f"faltan {faltan - len(nuevas)} para llegar a {MINIMO} y no hay más juegos que cumplan las reglas.")
+
+    # La portada enseña las 10 primeras: delante, las que más ahorran frente a Steam (Alex, 23 dic).
+    primeras = lambda s: {T.appid(s[a:b]) for a, b in T.tarjetas(s)[:10]}
+    antes = primeras(salida[PORTADA])
+    salida[PORTADA] = ordenar_por_ahorro(salida[PORTADA])
+    if primeras(salida[PORTADA]) != antes:
+        inf.importante = True
 
     for ruta, s in salida.items():
         if T.tarjetas(s):
