@@ -211,8 +211,9 @@ class Pruebas(unittest.TestCase):
         d["50"] = det(fin=AHORA + dt.timedelta(hours=5))
         d["60"] = det(final=123)
         r, inf = correr(pagina(tarjeta()), steam, d, Tienda(_10=ig(600), _20=ig(700), _30=ig(1200), _40=ig(1), _50=ig(1), _60=ig(1)), juegos)
-        for p in (M.PC, M.PORTADA):
-            self.assertEqual([T.appid(r[p][a:b]) for a, b in T.tarjetas(r[p])], ["10", "30", "20"])
+        # /pc/ deja el orden de entrada; la portada va de más a menos ahorro frente a Steam.
+        for p, orden in ((M.PC, ["10", "30", "20"]), (M.PORTADA, ["10", "20", "30"])):
+            self.assertEqual([T.appid(r[p][a:b]) for a, b in T.tarjetas(r[p])], orden)
         self.assertEqual(len(T.tarjetas(r[M.MINIMOS])), 1)
         a, b = T.tarjetas(r[M.PC])[1]
         t = r[M.PC][a:b]
