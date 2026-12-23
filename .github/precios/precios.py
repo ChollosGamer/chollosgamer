@@ -216,6 +216,7 @@ def cabeza(titulo, desc, url, imagen, ldjson, extra=""):
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{imagen}">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ChollosGamerES">
   <script type="application/ld+json">{json.dumps(ldjson, ensure_ascii=False, separators=(",", ":"))}</script>
 {scripts}  <!-- /meta-comun -->
 {extra}  <link rel="stylesheet" href="/css/estilo.css">

@@ -51,6 +51,7 @@ def articulo(slug, titulo, desc, h1, intro, extra_antes, lista, extra_despues, f
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="https://chollosgamer.es/img/compartir.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ChollosGamerES">
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
   <script type="application/ld+json">{json.dumps(ldf, ensure_ascii=False)}</script>
   <script src="/js/visitas.js" defer></script>
