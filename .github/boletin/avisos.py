@@ -316,10 +316,11 @@ def boletin(datos, juegos):
 
 
 def bajadas(datos, juegos):
-    """Juegos cuyo precio más barato ha bajado desde el último dato anterior.
-    Solo compara tiendas de las que ya teníamos precio: que una tienda aparezca por primera vez no es una bajada."""
+    """Juegos cuyo precio más barato de hoy es menor que el que valía justo antes de hoy (datos/historial.json)."""
+    sys.path.insert(0, os.path.join(RAIZ, ".github", "precios"))
+    import historial
+    h = historial.leer(os.path.join(RAIZ, "datos", "historial.json"))
     hoy = datos["actualizado"][:10]
-    h = historial.leer(HISTORIAL)
     res = []
     for id_, g in datos["juegos"].items():
         if id_ not in juegos:
@@ -327,17 +328,14 @@ def bajadas(datos, juegos):
         p = precio_hoy(g, hoy)
         if not p:
             continue
-        s, i = g.get("steam") or {}, g.get("ig") or {}
-        pares = [(historial.anterior(h, id_, "steam", hoy), s.get("final"), "Steam"),
-                 (historial.anterior(h, id_, "ig", hoy), i.get("precio") if i.get("fecha") == hoy and i.get("stock") else None, "Instant Gaming")]
-        pares = [x for x in pares if x[0]]
-        ahora = [(x[1], x[2]) for x in pares if x[1]]
-        if not ahora:
+        previos = [historial.anterior(h, id_, t, hoy) for t in ("steam", "ig")]
+        previos = [x for x in previos if x]
+        if not previos:
             continue
-        antes_p, (ahora_p, donde) = min(x[0] for x in pares), min(ahora)
-        baja = antes_p - ahora_p
+        antes_p = min(previos)
+        baja = antes_p - p[0]
         if baja > 0 and (baja * 100 / antes_p >= MIN_BAJADA_PCT or baja >= MIN_BAJADA_CENT):
-            res.append((id_, juegos[id_]["nombre"], ahora_p, antes_p, donde))
+            res.append((id_, juegos[id_]["nombre"], p[0], antes_p, p[1]))
     return res
 
 
