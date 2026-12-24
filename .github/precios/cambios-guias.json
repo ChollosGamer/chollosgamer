@@ -1,0 +1,559 @@
+{
+ "_nota": [
+  "Frases de la web que cambian solas al llegar una fecha: las aplica guias.py cada mañana, después de bajar los precios.",
+  "pagina «*» = todas las guías, la portada, /pc/, /ps5/ y /switch/. {n} = un número cualquiera, que se conserva.",
+  "El texto viejo tiene que estar en la página letra por letra, y el nuevo no puede contener el viejo. test_guias.py lo comprueba."
+ ],
+ "cambios": [
+  {
+   "pagina": "articulos/rebajas-invierno-steam-2026.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "Rebajas de Invierno de Steam 2026: 17 dic, hora y mejores juegos",
+     "Rebajas de Invierno de Steam 2026: ya han terminado"
+    ],
+    [
+     "Las Rebajas de Invierno de Steam van del 17 de diciembre de 2026 al 4 de enero de 2027. Hora de inicio en España, juegos que vigilar y dónde salen más baratos.",
+     "Las Rebajas de Invierno de Steam terminaron el 4 de enero de 2027. Mira cuánto cuesta ahora cada juego, dónde sale más barato y cuándo son las próximas rebajas."
+    ],
+    [
+     "<p>Las <strong>Rebajas de Invierno de Steam</strong> son las últimas grandes rebajas del año y de las más esperadas: miles de juegos de PC rebajados durante las fiestas. Aquí tienes las fechas confirmadas, a qué hora terminan en España y una lista de juegos para vigilar, con su precio de hoy y el precio al que merece la pena comprarlos.</p>",
+     "<p><strong>Las Rebajas de Invierno de Steam ya han terminado:</strong> acabaron el 4 de enero de 2027 a las 19:00. Las próximas grandes son las de primavera, del <strong>18 al 25 de marzo de 2027</strong> (mira el <a href=\"calendario-rebajas-steam.html\">calendario de rebajas</a>). Mientras tanto, aquí tienes lo que cuesta hoy cada juego que estuvo rebajado y dónde sale más barato.</p>"
+    ],
+    [
+     "<strong>Del 17 de diciembre al 4 de enero</strong>",
+     "<strong>Las Rebajas de Invierno de 2026 ya han terminado</strong>"
+    ],
+    [
+     "<span>Terminan el lunes 4 de enero a las 19:00 (hora peninsular)</span>",
+     "<span>Las próximas grandes rebajas de Steam: del 18 al 25 de marzo de 2027</span>"
+    ],
+    [
+     "<h2>Fechas y hora en España</h2>",
+     "<h2>Qué fechas tuvieron</h2>"
+    ],
+    [
+     "<strong>Empiezan:</strong>",
+     "<strong>Empezaron:</strong>"
+    ],
+    [
+     "<strong>Terminan:</strong> lunes 4 de enero de 2027, normalmente también a las 19:00.",
+     "<strong>Terminaron:</strong> lunes 4 de enero de 2027, a las 19:00."
+    ],
+    [
+     "<strong>Duración:</strong> unas dos semanas y media, con Navidad, Nochevieja y Reyes casi incluidos.",
+     "<strong>Duración:</strong> unas dos semanas y media."
+    ],
+    [
+     "<h2>Qué puedes esperar</h2>",
+     "<h2>Qué esperar de las próximas</h2>"
+    ],
+    [
+     "es de las rebajas en las que más juegos bajan a su precio más bajo.",
+     "en las grandes rebajas es cuando más juegos bajan a su precio más bajo."
+    ],
+    [
+     "Los mejores chollos de las rebajas (ya en marcha)",
+     "Los mejores chollos de las rebajas: cuánto cuestan ahora"
+    ],
+    [
+     "<p>Las rebajas empezaron el <strong>17 de diciembre a las 19:00</strong>. Estos son los primeros chollos que hemos revisado: solo juegos en su mínimo histórico o con un 50 % de descuento o más. Para cada uno, el precio en Steam, en Instant Gaming, en Loaded y en Eneba (reventa).</p>",
+     "<p>Estos fueron los primeros chollos que revisamos en las rebajas. La oferta de invierno ya acabó: lo que ves es <strong>el precio de hoy</strong> en Steam, en Instant Gaming, en Loaded y en Eneba (reventa).</p>"
+    ],
+    [
+     "Todos los juegos con −50 % o más (ordenados por popularidad)",
+     "Los juegos que estuvieron a −50 % o más: su precio de hoy"
+    ],
+    [
+     "Hemos mirado los juegos más populares rebajados un 50 % o más. La tabla compara",
+     "Son los juegos más populares que en las rebajas de invierno costaban la mitad o menos. La tabla compara"
+    ],
+    [
+     " El «objetivo» es el precio más bajo que habíamos visto en Steam antes de estas rebajas.",
+     "El «objetivo» es el precio más bajo que habíamos visto en Steam antes de las rebajas de invierno: si lo ves cerca de ahí, es buen momento."
+    ],
+    [
+     "<strong>Si ya está en su mínimo histórico o con −50 % o más</strong> (como los chollos de arriba), es un buen momento: en estas rebajas el precio suele ser el mismo todo el evento, así que no hace falta ir con prisa.",
+     "<strong>Si hoy no tiene descuento y no te corre prisa</strong>, espera: las rebajas de primavera de Steam empiezan el 18 de marzo de 2027."
+    ],
+    [
+     "<strong>Si el descuento aún es pequeño</strong>, añádelo",
+     "<strong>Si quieres enterarte cuando baje</strong>, añádelo"
+    ],
+    [
+     "y Steam te avisará cuando baje.",
+     "y Steam te avisará."
+    ],
+    [
+     "<h2>Aprovecha las rebajas en 5 minutos</h2>",
+     "<h2>Prepárate para las próximas rebajas en 5 minutos</h2>"
+    ]
+   ]
+  },
+  {
+   "pagina": "*",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "Rebajas de Invierno de Steam 2026: fechas, hora y juegos que vigilar",
+     "Rebajas de Invierno de Steam 2026: ya han terminado y precios de hoy"
+    ],
+    [
+     "Ya están aquí (hasta el 4 de enero). Los juegos que vigilar y dónde salen más baratos hoy.",
+     "Terminaron el 4 de enero. Lo que cuesta ahora cada juego y cuándo son las próximas."
+    ],
+    [
+     "</strong> Del 17 de diciembre al 4 de enero</span>",
+     "</strong> Ya han terminado: precios de hoy</span>"
+    ],
+    [
+     "Juegos de terror en oferta: Resident Evil y más, desde menos de 10 €",
+     "Juegos de terror para PC: Resident Evil y más, al mejor precio"
+    ],
+    [
+     "Juegos de terror en oferta: Resident Evil y más",
+     "Juegos de terror para PC: Resident Evil y más, al mejor precio"
+    ],
+    [
+     "Casi toda la saga Resident Evil rebajada, con el precio más barato de cada uno.",
+     "Casi toda la saga Resident Evil y más terror, con el precio más barato de cada uno."
+    ],
+    [
+     "Juegos para Steam Deck en oferta: 10 chollos verificados para Navidad",
+     "10 juegos verificados para Steam Deck y dónde salen más baratos"
+    ],
+    [
+     "Juegos para Steam Deck en oferta: 10 chollos verificados",
+     "10 juegos verificados para Steam Deck y dónde salen más baratos"
+    ]
+   ]
+  },
+  {
+   "pagina": "*",
+   "desde": "2027-01-07T00:00:00+01:00",
+   "cambios": [
+    [
+     "Regalos de Navidad: {n} juegos de PC por menos de 10 €",
+     "{n} juegos de PC muy buenos por menos de 10 €"
+    ],
+    [
+     "Juegos de PC por menos de 5 € esta semana: {n} chollos para el amigo invisible",
+     "Juegos de PC por menos de 5 €: {n} chollos muy bien valorados"
+    ],
+    [
+     "Juegos de PC por menos de 5 €: {n} chollos para el amigo invisible",
+     "Juegos de PC por menos de 5 €: {n} chollos muy bien valorados"
+    ],
+    [
+     "Regalos para gamers en Navidad</a>",
+     "Regalos para gamers</a>"
+    ]
+   ]
+  },
+  {
+   "pagina": "*",
+   "desde": "2027-01-09T00:59:00+01:00",
+   "cambios": [
+    [
+     "12 juegazos de PS5 por menos de 20 €",
+     "12 juegazos de PS5 que bajaron de 20 € en las rebajas"
+    ],
+    [
+     "Hogwarts Legacy, Dead Space, It Takes Two… todos al 50 % o más en PlayStation Store.",
+     "Hogwarts Legacy, Dead Space, It Takes Two… estuvieron al 50 % o más en PlayStation Store."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-terror-oferta.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "Juegos de terror en oferta, desde menos de 10 €",
+     "Juegos de terror para PC y dónde salen más baratos"
+    ],
+    [
+     " juegos de terror rebajados esta semana en PC (",
+     " juegos de terror para PC ("
+    ],
+    [
+     "Juegos de terror rebajados esta semana en PC (",
+     "Juegos de terror para PC ("
+    ],
+    [
+     "Si te gusta pasar miedo, es buen momento: casi toda la saga <strong>Resident Evil</strong> está rebajada en Steam hasta el 4 de enero, junto con otros clásicos del terror. Te ponemos el precio oficial y lo comparamos con Instant Gaming y Eneba.",
+     "Si te gusta pasar miedo, aquí tienes casi toda la saga <strong>Resident Evil</strong> y otros juegos de terror. Las rebajas de invierno de Steam ya han terminado, así que miramos cada día el precio oficial y lo comparamos con Instant Gaming y Eneba: muchas veces la clave sigue saliendo bastante más barata."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-steam-deck-oferta.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "Diez juegos verificados para Steam Deck rebajados esta semana (",
+     "Diez juegos verificados para Steam Deck ("
+    ],
+    [
+     "y además están <strong>rebajados en Steam hasta el 4 de enero</strong>. Te ponemos el precio de Steam y lo comparamos con Instant Gaming y Eneba.",
+     "y son de los que más bajaron en las rebajas de invierno, que ya han terminado. Te ponemos el precio de hoy en Steam y lo comparamos con Instant Gaming y Eneba."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-steam-deck-oferta.html",
+   "desde": "2027-01-07T00:00:00+01:00",
+   "cambios": [
+    [
+     "¿Te han regalado una Steam Deck o la vas a regalar tú?",
+     "¿Estrenas Steam Deck?"
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-terror-oferta.html",
+   "desde": "2026-12-25T00:00:00+01:00",
+   "cambios": [
+    [
+     "Lo puedes enviar desde Steam programado para el día de Navidad:",
+     "Desde Steam puedes elegir el día en que llega:"
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-pareja-pc.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "Las <a href=\"rebajas-invierno-steam-2026.html\">rebajas de invierno de Steam</a> ya están en marcha y terminan el <strong>4 de enero a las 19:00</strong>. Los ocho juegos están rebajados y el precio de Steam suele ser el mismo hasta el último día, así que no hace falta esperar. Si alguno tiene el sello de Chollazo, es muy buen precio.",
+     "Las <a href=\"rebajas-invierno-steam-2026.html\">rebajas de invierno de Steam</a> ya han terminado. Si alguno tiene hoy el sello de Chollazo, es muy buen precio; si no, y no te corre prisa, las próximas grandes rebajas de Steam son del <strong>18 al 25 de marzo de 2027</strong>."
+    ],
+    [
+     ", a 1,93 € en Steam hasta el 4 de enero.",
+     ", que en Steam cuesta menos de 10 € incluso sin rebaja."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-pareja-pc.html",
+   "desde": "2027-01-07T00:00:00+01:00",
+   "cambios": [
+    [
+     "Guía · Navidad · Actualizado",
+     "Guía · PC · Actualizado"
+    ],
+    [
+     "Las vacaciones de Navidad son el mejor momento para jugar en pareja. Hemos elegido",
+     "¿Buscas algo para jugar en pareja? Hemos elegido"
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-pc-portatil-flojo.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "Los ocho están rebajados hasta el 4 de enero: mira qué más hay en las <a href=\"rebajas-invierno-steam-2026.html\">rebajas de invierno de Steam</a>.",
+     "Las <a href=\"rebajas-invierno-steam-2026.html\">rebajas de invierno de Steam</a> ya han terminado: en cada juego tienes su precio de hoy."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/mejores-juegos-2026.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "Las <strong>Rebajas de Invierno de Steam terminan el 4 de enero a las 19:00</strong>. Casi todos los juegos de PC de esta lista ya están rebajados, y el precio no suele cambiar mientras duran: si te interesa alguno, no hace falta esperar. Más juegos en <a href=\"rebajas-invierno-steam-2026.html\">nuestra guía de las rebajas de invierno</a>.",
+     "Las <strong>Rebajas de Invierno de Steam ya han terminado</strong>. Si el juego que quieres no tiene descuento hoy, compara con la clave de la tabla o espera a las próximas grandes rebajas, del 18 al 25 de marzo de 2027. Más juegos en <a href=\"rebajas-invierno-steam-2026.html\">nuestra guía de las rebajas de invierno</a>."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/nominados-goty-2026-precios.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "<strong>Las Rebajas de Invierno de Steam terminan el 4 de enero a las 19:00.</strong>",
+     "<strong>Las Rebajas de Invierno de Steam ya han terminado.</strong> En ellas bajaron de precio"
+    ],
+    [
+     "CONTROL Resonant</a> ya están rebajados, y el precio no suele cambiar mientras duran. Más juegos",
+     "CONTROL Resonant</a>. Las próximas grandes son del 18 al 25 de marzo de 2027. Más juegos"
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/ganadores-the-game-awards-2026.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "Además, las <a href=\"rebajas-invierno-steam-2026.html\">Rebajas de Invierno de Steam</a> ya están en marcha y terminan el 4 de enero a las 19:00.",
+     "Las <a href=\"rebajas-invierno-steam-2026.html\">Rebajas de Invierno de Steam</a> ya han terminado; las próximas grandes son del 18 al 25 de marzo de 2027."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-anunciados-the-game-awards-2026.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "Mientras tanto, mira las <a href=\"rebajas-invierno-steam-2026.html\">Rebajas de Invierno de Steam</a>, que terminan el 4 de enero a las 19:00.",
+     "Mientras tanto, mira las <a href=\"/pc/#ofertas\">ofertas de PC</a>."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/lanzamientos-pc-diciembre-febrero.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "Si buscas algo para ya, las <a href=\"rebajas-invierno-steam-2026.html\">Rebajas de Invierno de Steam</a> terminan el 4 de enero a las 19:00.",
+     "Si buscas algo para ya, mira las <a href=\"/pc/#ofertas\">ofertas de PC</a>."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/trucos-rebajas-steam.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "Las <strong>Rebajas de Invierno de Steam</strong> van del <strong>17 de diciembre de 2026 al 4 de enero de 2027</strong>, y suelen arrancar a las 19:00 (hora peninsular). Son de las mejores del año, pero también es fácil",
+     "Las próximas grandes rebajas de Steam son las de primavera, del <strong>18 al 25 de marzo de 2027</strong> (las <a href=\"rebajas-invierno-steam-2026.html\">de invierno</a> ya han terminado). Son buen momento para comprar, pero también es fácil"
+    ],
+    [
+     "<li>Rebajas de Invierno: del 17 de diciembre al 4 de enero.</li>",
+     "<li>Próximas grandes rebajas de Steam: del 18 al 25 de marzo de 2027.</li>"
+    ],
+    [
+     "Cómo preparar las rebajas de invierno de Steam:",
+     "Cómo preparar las rebajas de Steam:"
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-pc-menos-10-euros.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "<p>Las Rebajas de Invierno de Steam ya están en marcha y terminan el <strong>4 de enero a las 19:00</strong>. Los precios de Steam de esta página son los de esas rebajas y no suelen bajar más mientras duran, así que no hace falta esperar: Steam te deja",
+     "<p>Las <a href=\"rebajas-invierno-steam-2026.html\">Rebajas de Invierno de Steam</a> ya han terminado. Los precios de esta página son los de hoy: los miramos cada mañana y, si un juego deja de costar menos de 10 €, ponemos otro en su lugar. Si no te corre prisa, las próximas grandes rebajas de Steam son del 18 al 25 de marzo de 2027. Steam te deja"
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-pc-menos-10-euros.html",
+   "desde": "2027-01-07T00:00:00+01:00",
+   "cambios": [
+    [
+     "Guía · Navidad · Precios",
+     "Guía · PC · Precios"
+    ],
+    [
+     "¿Amigo invisible, un detalle para tu primo o un capricho para ti? Estos",
+     "¿Un detalle para alguien o un capricho para ti? Estos"
+    ],
+    [
+     "programar la entrega para el día de Navidad o Reyes.",
+     "programar la entrega para el día que quieras."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-pc-menos-5-euros.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     " hasta el 4 de enero, en las Rebajas de Invierno de Steam o en tiendas de claves",
+     " hoy, en Steam o en tiendas de claves"
+    ],
+    [
+     "por menos de 5 € esta semana (",
+     "por menos de 5 € ("
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-pc-menos-5-euros.html",
+   "desde": "2027-01-07T00:00:00+01:00",
+   "cambios": [
+    [
+     "Guía · Navidad · Precios",
+     "Guía · PC · Precios"
+    ],
+    [
+     "¿Amigo invisible con presupuesto mínimo? Estos",
+     "¿Buscas algo bueno con poco presupuesto? Estos"
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/regalar-juegos-digitales.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "las Rebajas de Invierno de Steam terminan el 4 de enero. Puedes comprar",
+     "las próximas grandes de Steam son del 18 al 25 de marzo de 2027. Puedes comprar"
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/regalar-juegos-digitales.html",
+   "desde": "2027-01-07T00:00:00+01:00",
+   "cambios": [
+    [
+     "para que tu regalo de Navidad llegue sin problemas",
+     "para que tu regalo llegue sin problemas"
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/regalos-gamers-navidad.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "<strong>Compra antes del 4 de enero:</strong> ese día terminan las <a href=\"calendario-rebajas-steam.html\">Rebajas de Invierno de Steam</a>, y puedes programar la entrega del regalo para Reyes.",
+     "<strong>Las Rebajas de Invierno de Steam ya han terminado:</strong> mira cuándo son las próximas en el <a href=\"calendario-rebajas-steam.html\">calendario de rebajas</a>. En Steam puedes programar la entrega del regalo para el día que quieras."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/regalos-gamers-navidad.html",
+   "desde": "2027-01-07T00:00:00+01:00",
+   "cambios": [
+    [
+     "Guía · Navidad · Precios",
+     "Guía · Regalos · Precios"
+    ],
+    [
+     "Ideas de regalo de Navidad para gamers:",
+     "Ideas de regalo para gamers:"
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/ps-plus-niveles-precios.html",
+   "desde": "2027-01-05T00:00:00+01:00",
+   "cambios": [
+    [
+     " Este mes son Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2 y Amnesia: The Bunker.",
+     " Los de diciembre de 2026 fueron Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2 y Amnesia: The Bunker."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-gratis-semana.html",
+   "desde": "2027-01-05T00:00:00+01:00",
+   "cambios": [
+    [
+     "<strong>PS Plus Essential de diciembre:</strong> Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2 y Amnesia: The Bunker.",
+     "<strong>PS Plus:</strong> sus juegos cambian a principios de cada mes."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-gratis-semana.html",
+   "desde": "2027-01-07T17:00:00+01:00",
+   "cambios": [
+    [
+     "En Navidad Epic regala varios \"juegos misteriosos\" seguidos. Estos días cambian cada 24 horas, a las 17:00: entra a diario para no perderte ninguno.",
+     "Epic cambia sus juegos gratis cada jueves a las 17:00."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-ps5-menos-20-euros.html",
+   "desde": "2027-01-09T00:59:00+01:00",
+   "cambios": [
+    [
+     "12 juegos de PS5 por menos de 20 €: los mejores chollos",
+     "12 juegos de PS5 que bajaron de 20 € en las rebajas"
+    ],
+    [
+     "12 juegos de PS5 rebajados al 50 % o más en PlayStation Store, todos por menos de 20 €.",
+     "12 juegos de PS5 que estuvieron por debajo de 20 € en PlayStation Store. Esa rebaja ya ha terminado."
+    ],
+    [
+     "<p>PlayStation Store tiene ahora mismo miles de juegos rebajados, pero la mayoría no merecen la pena. Hemos filtrado <strong>todas las ofertas de PS5</strong> y nos hemos quedado con <strong>12 juegos muy buenos</strong> que cuestan menos de 20 € y tienen al menos un 50 % de descuento.",
+     "<p><strong>Esta rebaja de PlayStation Store ya ha terminado</strong> (acabó la noche del 8 de enero de 2027). Estos son los <strong>12 juegos muy buenos</strong> que costaban menos de 20 € con al menos un 50 % de descuento: apúntalos en tu lista de deseos para la próxima. Hasta que volvamos a comprobar los precios, míralos en la tienda; las ofertas vigentes están en <a href=\"/ps5/#ofertas\">nuestra página de PS5</a>."
+    ],
+    [
+     " Para cada uno comparamos el precio oficial con el código de Instant Gaming y la reventa.</p>",
+     "</p>"
+    ],
+    [
+     "<strong>Las ofertas tienen fecha de fin.</strong> Todas acaban la noche del 8 de enero (a las 0:59 del día 9). Te lo indicamos en cada juego.",
+     "<strong>Las ofertas tienen fecha de fin.</strong> Todas estas acabaron la noche del 8 de enero (a las 0:59 del día 9)."
+    ],
+    [
+     "<strong>No necesitas PS Plus</strong> para estos precios: son rebajas para todo el mundo.",
+     "<strong>No hacía falta PS Plus</strong> para esos precios: eran rebajas para todo el mundo."
+    ],
+    [
+     "El chollo más gordo: Control Ultimate Edition a 3,99 € (-90 %).",
+     "El chollo más gordo fue Control Ultimate Edition, que bajó a 3,99 € (-90 %)."
+    ],
+    [
+     "It Takes Two a 7,99 €.",
+     "It Takes Two, que bajó a 7,99 €."
+    ],
+    [
+     "Hemos comprobado todos los precios posibles el 22 de diciembre de 2026 y estos son los más baratos. Pueden cambiar en cualquier momento: mira siempre el precio final antes de pagar.",
+     "Miramos los precios por última vez el 22 de diciembre de 2026. Mira siempre el precio final antes de pagar."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-switch-menos-20-euros.html",
+   "desde": "2026-12-28T00:00:00+01:00",
+   "cambios": [
+    [
+     "Celeste a 4,99 € hasta el 27 de diciembre, Hollow Knight a 7,49 € hasta el 31 y Untitled Goose Game a 7,99 € hasta el 8 de enero.",
+     "Hollow Knight a 7,49 € hasta el 31 de diciembre y Untitled Goose Game a 7,99 € hasta el 8 de enero."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-switch-menos-20-euros.html",
+   "desde": "2027-01-01T00:00:00+01:00",
+   "cambios": [
+    [
+     "Los chollos del momento: Hollow Knight a 7,49 € hasta el 31 de diciembre y Untitled Goose Game a 7,99 € hasta el 8 de enero.",
+     "El chollo del momento: Untitled Goose Game a 7,99 € hasta el 8 de enero."
+    ],
+    [
+     "para cada uno tienes el precio de hoy en la <strong>eShop de Nintendo</strong>, que ahora mismo es la opción más barata: los códigos de Instant Gaming están agotados.",
+     "para cada uno tienes el último precio que hemos comprobado en la eShop de Nintendo. Si pone «Sin comprobar», esa oferta ya acabó o hace días que no lo miramos: sin rebaja, los ocho cuestan menos de 20 €."
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/juegos-switch-menos-20-euros.html",
+   "desde": "2027-01-09T00:00:00+01:00",
+   "cambios": [
+    [
+     "El chollo del momento: Untitled Goose Game a 7,99 € hasta el 8 de enero.",
+     "Las ofertas de la eShop cambian cada semana: mira las de ahora en <a href=\"/switch/#ofertas\">nuestra página de Switch</a>."
+    ]
+   ]
+  },
+  {
+   "pagina": "ps5/index.html",
+   "desde": "2027-01-05T00:00:00+01:00",
+   "cambios": [
+    [
+     "PS Plus Essential · Diciembre",
+     "PS Plus"
+    ],
+    [
+     "Tony Hawk's Pro Skater 3+4, Dragon Ball Xenoverse 2 y Amnesia: The Bunker. Añádelos a tu biblioteca antes de principios de enero.",
+     "Cambian a principios de cada mes. Mientras tengas PS Plus, siguen en tu biblioteca los que hayas añadido."
+    ],
+    [
+     "PS Plus de diciembre, tarjetas",
+     "PS Plus, tarjetas"
+    ]
+   ]
+  }
+ ]
+}
