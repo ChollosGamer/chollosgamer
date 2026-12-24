@@ -1,5 +1,5 @@
 {
- "comprobado": "2026-12-24T09:39+01:00",
+ "comprobado": "2026-12-24T16:41+01:00",
  "ofertas": 34,
  "con_avisos": 0,
  "detalle": [
@@ -12,9 +12,10 @@
     "pc/index.html"
    ],
    "web_steam": 2024,
-   "web_ig": null,
-   "ig_url": null,
+   "web_ig": 659,
+   "ig_url": "https://www.instant-gaming.com/es/9361-comprar-steam-frostpunk-2-pc-steam/",
    "hoy_steam": 2024,
+   "hoy_ig": 659,
    "avisos": []
   },
   {
@@ -68,10 +69,9 @@
     "pc/index.html"
    ],
    "web_steam": 1999,
-   "web_ig": 1229,
-   "ig_url": "https://www.instant-gaming.com/es/6008-comprar-steam-street-fighter-6-pc-juego-steam-europe/",
+   "web_ig": null,
+   "ig_url": null,
    "hoy_steam": 1999,
-   "hoy_ig": 1229,
    "avisos": []
   },
   {
@@ -106,21 +106,6 @@
    "avisos": []
   },
   {
-   "juego": "Barotrauma",
-   "steam": 602960,
-   "caduca": "2027-01-04T19:00:00+01:00",
-   "paginas": [
-    "index.html",
-    "pc/index.html"
-   ],
-   "web_steam": 1749,
-   "web_ig": 999,
-   "ig_url": "https://www.instant-gaming.com/es/4793-comprar-steam-barotrauma-pc-mac-juego-steam/",
-   "hoy_steam": 1749,
-   "hoy_ig": 999,
-   "avisos": []
-  },
-  {
    "juego": "Dead Cells",
    "steam": 588650,
    "caduca": "2027-01-04T19:00:00+01:00",
@@ -136,6 +121,21 @@
    "avisos": []
   },
   {
+   "juego": "Barotrauma",
+   "steam": 602960,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 1749,
+   "web_ig": 999,
+   "ig_url": "https://www.instant-gaming.com/es/4793-comprar-steam-barotrauma-pc-mac-juego-steam/",
+   "hoy_steam": 1749,
+   "hoy_ig": 999,
+   "avisos": []
+  },
+  {
    "juego": "Marvel's Spider-Man Remastered",
    "steam": 1817070,
    "caduca": "2027-01-04T19:00:00+01:00",
@@ -145,9 +145,10 @@
     "minimos-historicos/index.html"
    ],
    "web_steam": 2399,
-   "web_ig": null,
-   "ig_url": null,
+   "web_ig": 1689,
+   "ig_url": "https://www.instant-gaming.com/es/11907-comprar-steam-marvel-s-spider-man-remastered-pc-juego-steam/",
    "hoy_steam": 2399,
+   "hoy_ig": 1689,
    "avisos": []
   },
   {
