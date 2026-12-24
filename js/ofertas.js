@@ -95,3 +95,18 @@
   });
   if (location.hash === '#amigos') { aplicar('amigos'); seccion.scrollIntoView(); }
 })();
+// Guías con ofertas (data-fin): no se quitan las tarjetas, pero al acabar la rebaja se avisa de que ese precio ya no vale.
+(function () {
+  var ahora = Date.now();
+  document.querySelectorAll('article .oferta[data-fin]').forEach(function (o) {
+    var fin = Date.parse(o.dataset.fin);
+    if (isNaN(fin) || fin > ahora) return;
+    o.classList.add('terminada');
+    o.querySelectorAll('.sello-chollazo, .sello-barato, .oferta-descuento').forEach(function (e) { e.remove(); });
+    o.querySelectorAll('.chollazo, .mas-barato').forEach(function (e) { e.classList.remove('chollazo', 'mas-barato'); });
+    var aviso = document.createElement('p'), titulo = o.querySelector('h3');
+    aviso.className = 'aviso-terminada';
+    aviso.textContent = 'Oferta terminada: mira el precio actual en la tienda.';
+    if (titulo) titulo.after(aviso);
+  });
+})();

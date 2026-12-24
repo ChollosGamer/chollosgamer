@@ -845,3 +845,7 @@ footer.pie a.boton-whatsapp:hover, footer.pie a.boton-whatsapp:focus-visible { b
 .banner-amigos-icono { font-size: 1.6rem; }
 .banner-amigos-texto { flex: 1; }
 .banner-amigos-flecha { font-size: 1.4rem; font-weight: 700; color: var(--acento, #ff7a1a); }
+
+/* Tarjetas de guías cuya rebaja ya ha terminado */
+.aviso-terminada { margin: 0; font-weight: 700; color: #fb923c; }
+.oferta.terminada .precio-fila { opacity: .5; }
