@@ -427,6 +427,13 @@ footer.pie { background: #080c1c; border-top: 2px solid var(--acento); }
 .marca-afiliado { font-size: .7rem; color: var(--texto-suave); text-transform: uppercase; letter-spacing: .05em; }
 .vacio-ofertas { background: var(--panel); border: 1px dashed var(--borde); border-radius: 12px; padding: 22px; text-align: center; color: var(--texto-suave); }
 .rejilla-ofertas[hidden] { display: none; }
+.respaldo-ofertas h3 { margin: 20px 0 10px; }
+.respaldo-ofertas ul { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.respaldo-ofertas a { display: flex; flex-direction: column; height: 100%; gap: 4px; background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 12px 14px; text-decoration: none; color: inherit; }
+.respaldo-ofertas a:hover, .respaldo-ofertas a:focus-visible { border-color: var(--acento); }
+.respaldo-ofertas a > span:first-child { font-weight: 700; }
+.respaldo-ofertas a > span:last-child { font-size: .9rem; color: var(--texto-suave); }
+.respaldo-ofertas strong { color: #fff; }
 article.articulo h3 { margin: 1.4em 0 .3em; font-size: 1.1rem; color: #fb923c; }
 /* Página de rebajas de Steam: cuenta atrás y fichas de oferta dentro de un artículo */
 .cuenta-atras { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; background: var(--panel); border: 1px solid var(--acento); box-shadow: var(--neon); border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
