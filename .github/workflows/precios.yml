@@ -29,7 +29,9 @@ jobs:
 
       - name: Pruebas de los precios
         if: ${{ github.ref != 'refs/heads/main' }}
-        run: python3 .github/precios/test_precios.py
+        run: |
+          python3 .github/precios/test_precios.py
+          python3 .github/precios/test_guias.py
 
       - name: Descargar precios y rehacer páginas
         env:   # sin estos dos secretos, Loaded simplemente no se lee
@@ -51,6 +53,11 @@ jobs:
       - name: Precios de las tarjetas de saldo
         continue-on-error: true
         run: python3 .github/precios/tarjetas.py
+
+      # Tablas y tarjetas de precios de las guías (articulos/). En main se hace más abajo, después de subir los precios.
+      - name: Probar los precios de las guías
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: python3 .github/precios/guias.py
 
       - name: Resumen de la prueba
         if: ${{ github.ref != 'refs/heads/main' }}
@@ -74,6 +81,25 @@ jobs:
           git commit -q -m "Precios del $(TZ=Europe/Madrid date +%d/%m/%Y)"
           for i in 1 2 3; do
             git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 15
+          done
+          exit 1
+
+      # Precios de las guías, en un commit aparte: las guías también se editan a mano y este proceso tarda casi una hora.
+      # Se parte de la última versión de main y se rehacen encima, así un cambio a mano nunca choca ni se pierde, y si algo
+      # falla aquí los precios ya están subidos. guias.py no usa la red: lee los datos/precios.json recién subidos.
+      - name: Precios de las guías
+        if: ${{ github.ref == 'refs/heads/main' }}
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard FETCH_HEAD
+            python3 .github/precios/guias.py
+            git add -A articulos
+            if git diff --cached --quiet; then echo "Nada nuevo."; exit 0; fi
+            git commit -q -m "Precios de las guías del $(TZ=Europe/Madrid date +%d/%m/%Y)"
+            git push -q origin HEAD:main && exit 0
             sleep 15
           done
           exit 1
