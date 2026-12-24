@@ -10,7 +10,9 @@ Qué hace:
 Uso (desde la raíz del repo):
   python3 .github/boletin/avisos.py semanal            # imprime el boletín semanal (Markdown)
   python3 .github/boletin/avisos.py semanal --enviar   # lo crea en Buttondown como BORRADOR (necesita BUTTONDOWN_API_KEY)
-  python3 .github/boletin/avisos.py alertas [--enviar] # avisos de bajada: un borrador por juego, solo a su etiqueta
+  python3 .github/boletin/avisos.py alertas [--enviar] # avisos de bajada: un correo por juego, solo a su etiqueta
+    Solo de juegos cuya etiqueta «precio-<id>» ya existe en Buttondown (la crea quien se apunta), y nunca dos veces el mismo
+    juego al mismo precio. Si Buttondown no deja leer las etiquetas o los correos, no se crea ninguno.
 Con BOLETIN_ESTADO=programado el correo se pone en cola de envío (about_to_send) en vez de borrador.
 """
 import datetime as dt
@@ -183,12 +185,12 @@ def cargar():
     return datos, juegos
 
 
-def precio_hoy(g, hoy):
-    """(precio más barato, tienda, precio normal Steam) con datos de hoy, o None."""
+def precio_hoy(g, hoy, loaded=True):
+    """(precio más barato, tienda, precio normal Steam) con datos de hoy, o None. loaded=False: solo Steam e Instant Gaming."""
     s, i, lo = g.get("steam"), g.get("ig"), g.get("loaded")
     s = s if s and s.get("fecha") == hoy and not s.get("gratis") else None
     i = i if i and i.get("fecha") == hoy and i.get("stock") else None
-    lo = lo if lo and lo.get("fecha") == hoy else None
+    lo = lo if loaded and lo and lo.get("fecha") == hoy else None
     if not s:
         return None
     mejor, donde = s["final"], "Steam"
@@ -319,16 +321,15 @@ def boletin(datos, juegos):
 
 
 def bajadas(datos, juegos):
-    """Juegos cuyo precio más barato de hoy es menor que el que valía justo antes de hoy (datos/historial.json)."""
-    sys.path.insert(0, os.path.join(RAIZ, ".github", "precios"))
-    import historial
-    h = historial.leer(os.path.join(RAIZ, "datos", "historial.json"))
+    """Juegos cuyo precio más barato de hoy es menor que el que valía justo antes de hoy (datos/historial.json).
+    Solo Steam e Instant Gaming: el historial no guarda Loaded y, si contara, sus juegos más baratos «bajarían» cada día."""
+    h = historial.leer(HISTORIAL)
     hoy = datos["actualizado"][:10]
     res = []
     for id_, g in datos["juegos"].items():
         if id_ not in juegos:
             continue
-        p = precio_hoy(g, hoy)
+        p = precio_hoy(g, hoy, loaded=False)
         if not p:
             continue
         previos = [historial.anterior(h, id_, t, hoy) for t in ("steam", "ig")]
@@ -340,6 +341,16 @@ def bajadas(datos, juegos):
         if baja > 0 and (baja * 100 / antes_p >= MIN_BAJADA_PCT or baja >= MIN_BAJADA_CENT):
             res.append((id_, juegos[id_]["nombre"], p[0], antes_p, p[1]))
     return res
+
+
+def alerta(bajada, juegos):
+    """(asunto, cuerpo). El asunto dice juego y precio: por él se sabe si ese aviso ya se mandó."""
+    id_, nombre, ahora, antes, donde = bajada
+    cuerpo = html_correo("El juego que seguías ha bajado de precio. Aquí tienes el precio de hoy.",
+                         tarjeta(nombre, portada_correo(id_, juegos), f"{WEB}/precios/{id_}/", euros(ahora),
+                                 f"en {donde} · antes {euros(antes)}", round(100 - ahora * 100 / antes)),
+                         "Recibes este aviso porque lo pediste en chollosgamer.es; puedes darte de baja con el enlace de abajo. ")
+    return f"{nombre} ha bajado a {euros(ahora)}", cuerpo
 
 
 # ------------------------------------------------------------ Buttondown
@@ -364,15 +375,60 @@ def id_etiqueta(clave, nombre):
         return None
 
 
-def crear_correo(asunto, cuerpo, tag=None):
+def listar(clave, ruta, max_paginas=100):
+    """Todos los elementos de una lista de la API, página a página. Error si no se puede leer entera."""
+    out = []
+    for n in range(1, max_paginas + 1):
+        r = _api("GET", f"{ruta}?page={n}", clave)
+        out += r["results"]
+        if not r.get("next"):
+            return out
+    raise RuntimeError(f"más de {max_paginas} páginas en «{ruta}»")
+
+
+def enviar_alertas(lista, juegos):
+    """Un correo por cada juego que ha bajado, solo si alguien lo sigue. Devuelve cuántos ha creado."""
+    clave = os.environ.get("BUTTONDOWN_API_KEY", "")
+    if not clave:
+        print("Sin BUTTONDOWN_API_KEY: no se crea nada en Buttondown (prueba en seco).")
+        return 0
+    try:
+        etiquetas = {x["name"]: x["id"] for x in listar(clave, "tags")}
+        ya = {x.get("subject") for x in listar(clave, "emails")}
+    except Exception as e:
+        print(f"::warning title=Avisos de precio sin enviar::Buttondown no deja leer las etiquetas o los correos ({e}). "
+              "No se ha creado ningún aviso: sin eso no se sabe a quién mandarlo ni cuáles se mandaron ya. "
+              "Mira en Buttondown si el plan incluye etiquetas y si la clave de la API tiene permiso para ellas.")
+        return 0
+    seguidos = [x for x in lista if "precio-" + x[0] in etiquetas]
+    creados = repetidos = fallos = 0
+    for x in seguidos:
+        asunto, cuerpo = alerta(x, juegos)
+        if asunto in ya:
+            repetidos += 1
+        elif crear_correo(asunto, cuerpo, tid=etiquetas["precio-" + x[0]]):
+            creados += 1
+            ya.add(asunto)
+        else:
+            fallos += 1
+            if fallos == 3:
+                print("Tres errores: no se intenta ninguno más.")
+                break
+    print(f"Avisos: {creados} creados, {repetidos} ya enviados antes, {fallos} con error. "
+          f"Los otros {len(lista) - len(seguidos)} juegos que bajan no los sigue nadie.")
+    return creados
+
+
+def crear_correo(asunto, cuerpo, tag=None, tid=None):
+    """tag: nombre de la etiqueta (se busca o se crea). tid: su identificador, si ya se sabe."""
     clave = os.environ.get("BUTTONDOWN_API_KEY", "")
     if not clave:
         print("Sin BUTTONDOWN_API_KEY: no se crea nada en Buttondown (prueba en seco).")
         return False
     estado = "about_to_send" if os.environ.get("BOLETIN_ESTADO") == "programado" else "draft"
     cuerpo_api = {"subject": asunto, "body": cuerpo, "status": estado}
-    if tag:
-        tid = id_etiqueta(clave, tag)
+    if tag or tid:
+        tid = tid or id_etiqueta(clave, tag)
         if tid:
             cuerpo_api["filters"] = {"predicate": "and", "groups": [], "filters": [{"operator": "contains", "field": "subscriber.tags", "value": tid}]}
         elif estado == "draft":
@@ -387,6 +443,9 @@ def crear_correo(asunto, cuerpo, tag=None):
         return True
     except urllib.error.HTTPError as e:
         print("Buttondown ERROR", e.code, e.read()[:300])
+        return False
+    except OSError as e:   # sin red o sin respuesta
+        print("Buttondown ERROR", e)
         return False
 
 
@@ -410,15 +469,11 @@ def main():
     else:
         lista = bajadas(datos, juegos)
         print(f"Bajadas: {len(lista)}")
-        for id_, nombre, ahora, antes, donde in lista:
-            asunto = f"{nombre} ha bajado a {euros(ahora)}"
-            cuerpo = html_correo("El juego que seguías ha bajado de precio. Aquí tienes el precio de hoy.",
-                                 tarjeta(nombre, portada_correo(id_, juegos), f"{WEB}/precios/{id_}/", euros(ahora),
-                                         f"en {donde} · antes {euros(antes)}", round(100 - ahora * 100 / antes)),
-                                 "Recibes este aviso porque lo pediste en chollosgamer.es; puedes darte de baja con el enlace de abajo. ")
-            print(" -", asunto)
-            if enviar:
-                crear_correo(asunto, cuerpo, "precio-" + id_)
+        if enviar:
+            enviar_alertas(lista, juegos)
+        else:
+            for x in lista:
+                print(" -", alerta(x, juegos)[0])
     return 0
 
 

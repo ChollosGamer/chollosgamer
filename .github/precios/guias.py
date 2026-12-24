@@ -10,19 +10,28 @@ Marcas (se escriben a mano una vez en la guía):
   data-oferta="474|2027-01-04T19:00:00+01:00"   (junto a data-juego)
       Precio de Steam en céntimos y fin de esa oferta, leídos en Steam. La fecha solo se enseña mientras el precio
       siga siendo ese y no haya pasado: nuestros datos no traen la fecha de fin y no se inventa.
-  data-tope="steam:500" / data-tope="mejor:1000"   (junto a data-juego)
-      Guías «por menos de X €»: si el precio de Steam (o el de la opción más barata) pasa del tope, se avisa.
+  <tbody data-llenar="steam:500|10">
+      Guías «por menos de X €»: la tabla se queda solo con juegos que hoy cumplen el tope, 10 como mucho. El que deja de
+      cumplirlo sale y entra otro de recomendados.json. Reglas (tope en céntimos): «steam» = su precio en Steam; «clave» = en
+      Steam no, pero en la opción más barata sí; «siempre» = su precio normal en Steam; «rebajado» = el normal no, pero hoy sí.
+      Si una tabla no se llena, sus huecos pasan a la siguiente. El número de juegos y los ejemplos del título, la descripción,
+      el JSON-LD y los enlaces de otras páginas se cuadran solos.
+  <span data-lista="aventura rol">   hasta tres juegos de esas tablas con alguna de esas etiquetas (etiquetas.txt).
   <tr data-manual="2026-12-24">  o  <div class="oferta" data-manual="2026-12-24">
-      Precio mirado a mano ese día (consolas y otros juegos sin datos). Vale DIAS_MANUAL días, o hasta data-fin si acaba
-      más tarde; después pasa a «Sin comprobar» y pierde el sello. Para renovarlo: poner precio, sello y fecha nuevos.
+      Precio mirado a mano ese día (consolas y otros juegos sin datos). Vale hasta data-fin y, si no
+      tiene, DIAS_MANUAL días; después pasa a «Sin comprobar» y pierde el sello. Para renovarlo: poner precio, sello y fecha nuevos.
   <span data-precio="steam:elden-ring">, <span data-precio="eneba:elden-ring">   precio dentro de un texto.
   <span data-hasta="2027-01-04T19:00:00+01:00">frase</span>   se borra al pasar la fecha (vale cualquier etiqueta).
   <span data-fecha-precios>24 de diciembre de 2026</span>   día de los precios. Los más viejos lo dicen a su lado.
 
+Frases que cambian en una fecha (fin de rebajas, Reyes…): .github/precios/cambios-guias.json. Se aplican también a la portada,
+/pc/, /ps5/ y /switch/. Los títulos de las guías en el buscador (buscar/indice.json) se copian de cada guía.
+
 Sellos: gana Steam salvo que una clave (Instant Gaming, Loaded) baje de su precio en 0,50 € o más, o la reventa (Eneba) lo haga
 con su comisión contada. «Chollazo» si cuesta la mitad o menos del precio normal de Steam; si no, «Más barato».
 
-Uso: python3 .github/precios/guias.py [--comprobar]     --comprobar: no escribe nada, solo dice qué cambiaría
+Uso: python3 .github/precios/guias.py [--comprobar] [--fecha 2027-01-05T08:00]
+  --comprobar: no escribe nada, solo dice qué cambiaría      --fecha: como si fuera ese momento (para probar en una copia)
 """
 import datetime as dt
 import glob
@@ -41,11 +50,26 @@ SELLO = {"chollazo": '<span class="sello-chollazo">Chollazo</span>', "mas-barato
 AFILIADO = 'target="_blank" rel="sponsored nofollow noopener"'
 NOMBRE = {"steam": "Steam", "ig": "Instant Gaming", "loaded": "Loaded", "eneba": "Eneba"}
 SIN = "Sin comprobar"
+AQUI = os.path.dirname(os.path.abspath(__file__))
+CAMBIOS = os.path.join(AQUI, "cambios-guias.json")
+RECOMENDADOS = os.path.join(AQUI, "recomendados.json")
+ETIQUETAS = os.path.join(AQUI, "..", "intenciones", "etiquetas.txt")
+INDICE = os.path.join(P.RAIZ, "buscar", "indice.json")
+OTRAS = ["index.html", "pc/index.html", "ps5/index.html", "switch/index.html"]   # páginas que enlazan a las guías
+DIAS_AVISO = 14   # una frase de cambios-guias.json que no aparece se avisa solo estos días
+GENERO = {"terror": "terror", "mundo-abierto": "mundo abierto", "rol": "rol", "shooter": "disparos", "estrategia": "estrategia",
+          "simulacion": "simulación", "supervivencia": "supervivencia", "carreras": "carreras", "lucha": "lucha", "indie": "indie",
+          "plataformas": "plataformas", "roguelike": "roguelike", "aventura": "aventura", "cooperativo": "cooperativo",
+          "online": "juego online", "deportes": "deportes", "gestion": "gestión", "soulslike": "estilo Souls", "accion": "acción"}
 
 RE_TR = re.compile(r"<tr data-(?:juego|manual)=[^>]*>.*?</tr>", re.S)
 RE_TARJETA = re.compile(r'<div class="oferta"[^>]*\bdata-(?:juego|manual)=[^>]*>.*?<a class="boton[^>]*>.*?</a>', re.S)
 RE_FILAS = re.compile(r'<div class="precio-fila.*</div>', re.S)   # de la primera a la última fila de la tarjeta
 RE_FILA = re.compile(r'<div class="precio-fila ([^"]*)"[^>]*>.*?</div>', re.S)
+RE_LLENAR = re.compile(r'(<tbody data-llenar="([^"]+)">\s*)(.*?)(\s*</tbody>)', re.S)
+RE_NUMERO = re.compile(r"\b\d+(?= (?:juegos|chollos)\b)")
+RE_EJEMPLOS = re.compile(r'(\(|: )([^():…<>"]+)…')
+RE_CABEZA = re.compile(r'<title>.*?</title>|<h1>.*?</h1>|<meta [^>]*>|"(?:headline|description)":"[^"]*"', re.S)
 RE_VISTO = re.compile(r"<br><small data-visto>.*?</small>")
 
 
@@ -104,11 +128,6 @@ class Juego:
             precio, fin = oferta.split("|")
             if int(precio) == s["precio"] and dt.datetime.fromisoformat(fin) > ahora:
                 self.fin = fin
-        self.tope = ""
-        if attr(marca, "data-tope") and s:
-            cual, tope = attr(marca, "data-tope").split(":")
-            if self.p["steam" if cual == "steam" else self.gana]["precio"] >= int(tope):
-                self.tope = f"<br><small>Ahora mismo no baja de {int(tope) // 100}&nbsp;€</small>"
 
     def hasta(self, prefijo):
         return f"{prefijo}hasta el {P.fecha_corta(self.fin)}" if self.fin else ""
@@ -157,7 +176,7 @@ def celda_steam(k, tipo):
             t += f"<br><small>antes {P.euros(s['inicial'])}{hasta}</small>"
         if k.visto("steam"):
             t += f"<br><small>{k.visto('steam').strip(' ()')}</small>"
-        return t + k.tope + notas + "<br>" + enlace_steam(vieja)
+        return t + notas + "<br>" + enlace_steam(vieja)
     return pintar
 
 
@@ -328,10 +347,11 @@ def tarjeta(t, k):
 # ---------------------------------------------------------------- precios mirados a mano
 def manual(t, ahora, fecha):
     dia = attr(t, "data-manual")
-    limite = dt.datetime.combine(dt.date.fromisoformat(dia) + dt.timedelta(days=DIAS_MANUAL + 1), dt.time(), ahora.tzinfo)
     fin = attr(t, "data-fin")
     if fin:
-        limite = max(limite, dt.datetime.fromisoformat(fin))
+        limite = dt.datetime.fromisoformat(fin)
+    else:
+        limite = dt.datetime.combine(dt.date.fromisoformat(dia) + dt.timedelta(days=DIAS_MANUAL + 1), dt.time(), ahora.tzinfo)
     es_tabla = t.startswith("<tr")
     if es_tabla:
         t = RE_VISTO.sub("", t)
@@ -361,6 +381,136 @@ def manual(t, ahora, fecha):
     return re.sub(r'<span class="oferta-descuento">.*?</span>', "", t)
 
 
+# ---------------------------------------------------------------- guías «por menos de X €»
+def cumple(k, regla, tope):
+    """¿Entra hoy en la tabla? None = no se sabe (sin precio de Steam)."""
+    s = k.p["steam"]
+    if not s:
+        return None
+    hoy = k.p[k.gana]["precio"] < tope
+    return {"steam": s["precio"] < tope, "clave": s["precio"] >= tope and hoy,
+            "siempre": s["inicial"] < tope, "rebajado": s["inicial"] >= tope and hoy}[regla]
+
+
+def descripcion(i, rec, etiquetas):
+    if rec.get("texto"):
+        return rec["texto"]
+    generos = [GENERO[e] for e in etiquetas.get(i, []) if e in GENERO][:3]
+    t = " y ".join([", ".join(generos[:-1]), generos[-1]] if len(generos) > 1 else generos).replace(" y indie", " e indie")
+    return f"{t[:1].upper()}{t[1:]}. {rec['positivas']}&nbsp;% de reseñas positivas en Steam.".lstrip(". ")
+
+
+def fila_nueva(j, rec, etiquetas, columnas):
+    celdas = {"Juego": f"<strong>{html.escape(j['nombre'], quote=False)}</strong><br><small>{descripcion(j['id'], rec, etiquetas)}</small>",
+              "¿En español?": rec.get("espanol", "<small>Míralo en su ficha de Steam</small>"),
+              "Steam": f'<a href="https://store.steampowered.com/app/{j["steam"]}/" target="_blank" rel="noopener noreferrer">Ver en Steam ↗</a>'}
+    return f'<tr data-juego="{j["id"]}">' + "".join(f'<td data-label="{c}">{celdas.get(c, "")}</td>' for c in columnas) + "</tr>"
+
+
+def llenar(s, juegos, datos, ahora, recomendados, etiquetas):
+    """(página, ids de los juegos de sus tablas, avisos). Los que siguen cumpliendo no se mueven de sitio."""
+    usados, avisos, libres = [], [], 0
+
+    def tabla(m):
+        nonlocal libres
+        regla, cuantos = m.group(2).split("|")
+        regla, tope = regla.split(":")
+        libres += int(cuantos)
+        filas = RE_TR.findall(m.group(3))
+        if not filas:
+            avisos.append(f"tabla {m.group(2)}: no tiene ninguna fila de la que copiar las columnas")
+            return m.group(0)
+        columnas, tiendas = re.findall(r'<td data-label="([^"]+)">', filas[0]), tiendas_de(filas[0])
+
+        def entra(i):
+            return cumple(Juego("<tr>", juegos[i], datos["juegos"].get(i, {}), ahora, ahora.date().isoformat(), tiendas), regla, int(tope))
+
+        actuales = {attr(f, "data-juego"): f for f in filas}
+        estado = {i: entra(i) if i in juegos else None for i in actuales}
+        elegidas = [i for i in actuales if estado[i] and i not in usados][:libres]
+        # suplentes: primero los que tienen todos los datos y una descripción nuestra; luego, los mejor valorados
+        orden = sorted((i for i in recomendados if i in juegos and i not in actuales and i not in usados),
+                       key=lambda i: ("¿En español?" in columnas and "espanol" not in recomendados[i], "texto" not in recomendados[i],
+                                      -(recomendados[i]["positivas"] or 90), -(recomendados[i]["resenas"] or 0), i))
+        nuevas = []
+        for i in orden:
+            if len(elegidas) + len(nuevas) >= libres:
+                break
+            if entra(i):
+                nuevas.append(i)
+        # sin suplente, el que no se ha podido comprobar se queda («Sin comprobar»); el que ya no cumple, no
+        huecos = libres - len(elegidas) - len(nuevas)
+        dudosas = [i for i in actuales if estado[i] is None and i not in usados][:huecos]
+        final = [i for i in actuales if i in elegidas or i in dudosas] + nuevas
+        fuera = [i for i in actuales if i not in final]
+        if fuera or nuevas:
+            avisos.append(f"tabla {m.group(2)}: salen {', '.join(fuera) or 'ninguno'}; entran {', '.join(nuevas) or 'ninguno'}")
+        if not final:   # no se puede quedar vacía: se deja y se avisa
+            avisos.append(f"tabla {m.group(2)}: ningún juego cumple hoy, revísala a mano")
+            final = list(actuales)
+        usados.extend(final)
+        libres = max(0, libres - len(final))
+        textos = [actuales.get(i) or fila_nueva(juegos[i], recomendados[i], etiquetas, columnas) for i in final]
+        return m.group(1) + "\n          ".join(textos) + m.group(4)
+
+    return RE_LLENAR.sub(tabla, s), usados, avisos
+
+
+def cuadrar(s, ids, juegos, etiquetas):
+    """Número de juegos, ejemplos y listas de una guía con tablas data-llenar."""
+    nombres = [juegos[i]["nombre"] for i in ids if i in juegos]
+    cortos = [n for n in nombres if len(n) <= 25 and not re.search(r'[:,"…()]', n)]
+
+    def ejemplos(m):
+        viejos = html.unescape(m.group(2)).split(", ")
+        quedan = [n for n in viejos if n in nombres]
+        otros = [n for n in cortos if n not in quedan]
+        return m.group(1) + ", ".join((quedan + otros)[:len(viejos)]) + "…"
+
+    def cabeza(m):
+        t = RE_NUMERO.sub(str(len(ids)), m.group(0))
+        return RE_EJEMPLOS.sub(ejemplos, t) if "escription" in t else t
+
+    s = RE_CABEZA.sub(cabeza, s)
+    dichos = set()
+
+    def lista(m):
+        quiere = set(m.group(2).split())
+        hay = [i for i in ids if i in juegos and i not in dichos and quiere & set(etiquetas.get(i, []))][:3]
+        dichos.update(hay)
+        n = [f'<a href="{juegos[i]["ficha"]}">{html.escape(juegos[i]["nombre"], quote=False)}</a>' for i in hay]
+        if not n:
+            return m.group(1) + "hoy no hay ninguno en la lista" + m.group(3)
+        y = " e " if re.match(r"H?[IÍ]", juegos[hay[-1]]["nombre"], re.I) else " y "
+        return m.group(1) + (", ".join(n[:-1]) + y if len(n) > 1 else "") + n[-1] + m.group(3)
+
+    return re.sub(r'(<span data-lista="([^"]+)">).*?(</span>)', lista, s)
+
+
+def cuadrar_enlaces(s, cuantos):
+    """«12 juegos de PC por menos de 10 €» en los enlaces de otras páginas. cuantos: {guía: número de juegos}."""
+    for guia, n in cuantos.items():
+        s = re.sub(rf'(<a [^>]*href="[^"]*{re.escape(guia)}"[^>]*>)([^<]+)', lambda m: m.group(1) + RE_NUMERO.sub(str(n), m.group(2)), s)
+    return s
+
+
+# ---------------------------------------------------------------- frases con fecha
+def cambiar_frases(s, pagina, cambios, ahora):
+    """Aplica cambios-guias.json. pagina: ruta con «/». Devuelve (página, avisos)."""
+    avisos = []
+    for c in cambios:
+        dias = (ahora - dt.datetime.fromisoformat(c["desde"])).total_seconds() / 86400
+        if dias < 0 or c["pagina"] not in ("*", pagina):
+            continue
+        for viejo, nuevo in c["cambios"]:
+            patron = re.escape(viejo).replace(re.escape("{n}"), r"(\d+)")
+            s, n = re.subn(patron, lambda m: nuevo.replace("{n}", m.group(1) if m.groups() else ""), s)
+            hecho = re.search(re.escape(nuevo).replace(re.escape("{n}"), r"\d+"), s)
+            if not n and not hecho and c["pagina"] != "*" and dias < DIAS_AVISO:
+                avisos.append(f"no encuentro la frase que cambia el {c['desde'][:10]}: «{viejo[:60]}»")
+    return s, avisos
+
+
 # ---------------------------------------------------------------- página
 def precio_en_texto(m, datos, hoy):
     tienda, juego = m.group(2).split(":")
@@ -374,9 +524,12 @@ def precio_en_texto(m, datos, hoy):
     return m.group(1) + t + m.group(3)
 
 
-def poner_al_dia(s, juegos, datos, ahora):
+def poner_al_dia(s, juegos, datos, ahora, recomendados=None, etiquetas=None):
     """(página nueva, avisos). juegos: {id: ficha de juegos.json}."""
-    hoy, avisos = ahora.date().isoformat(), []
+    hoy, avisos, etiquetas = ahora.date().isoformat(), [], etiquetas or {}
+    if "data-llenar" in s:
+        s, en_tablas, avisos = llenar(s, juegos, datos, ahora, recomendados or {}, etiquetas)
+        s = cuadrar(s, en_tablas, juegos, etiquetas)
     marcas = [m.group(0) for r in (RE_TR, RE_TARJETA) for m in r.finditer(s)]
     ids = [attr(x, "data-juego") for x in marcas] + [m.split(":")[1] for m in re.findall(r'data-precio="([^"]+)"', s)]
     # día que se puede poner en la página: el último en que se leyó en Steam alguno de sus juegos
@@ -392,8 +545,6 @@ def poner_al_dia(s, juegos, datos, ahora):
             if i not in juegos:
                 raise MalMarcada("no está en juegos.json")
             k = Juego(t if t.startswith("<tr") else t[:t.index(">") + 1], juegos[i], datos["juegos"].get(i, {}), ahora, fecha or hoy, tiendas_de(t))
-            if k.tope:
-                avisos.append(f"{i}: ya no entra en el tope de la guía")
             if not k.p["steam"]:
                 avisos.append(f"{i}: Steam sin comprobar")
             return fila_tabla(t, k) if t.startswith("<tr") else tarjeta(t, k)
@@ -418,27 +569,80 @@ def poner_al_dia(s, juegos, datos, ahora):
     return s, avisos
 
 
+def leer_json(ruta):
+    with open(ruta, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def leer_etiquetas():
+    with open(ETIQUETAS, encoding="utf-8") as f:
+        lineas = [x.split(":", 1) for x in f if ":" in x and not x.startswith("#")]
+    return {k.strip(): v.split() for k, v in lineas}
+
+
+def paginas_de_la_web():
+    """{"articulos/x.html": texto con saltos LF}, y las que en el disco llevan CRLF."""
+    textos, crlf = {}, set()
+    for ruta in sorted(glob.glob(os.path.join(P.RAIZ, "articulos", "*.html"))) + [os.path.join(P.RAIZ, x) for x in OTRAS]:
+        pagina = os.path.relpath(ruta, P.RAIZ).replace(os.sep, "/")
+        with open(ruta, encoding="utf-8", newline="") as f:
+            t = f.read()
+        if "\r\n" in t:
+            crlf.add(pagina)
+        textos[pagina] = t.replace("\r\n", "\n")
+    return textos, crlf
+
+
+def rehacer(textos, juegos, datos, ahora, cambios, recomendados, etiquetas):
+    """({página: texto nuevo}, {página: avisos})."""
+    paginas, notas, cuantos = {}, {}, {}
+    for pagina, s in textos.items():
+        s, notas[pagina] = cambiar_frases(s, pagina, cambios, ahora)
+        if re.search(r"\bdata-(juego|manual|precio|hasta|fecha-precios)\b", s):
+            s, avisos = poner_al_dia(s, juegos, datos, ahora, recomendados, etiquetas)
+            notas[pagina] += avisos
+        if "data-llenar" in s:
+            cuantos[os.path.basename(pagina)] = sum(len(RE_TR.findall(m.group(3))) for m in RE_LLENAR.finditer(s))
+        paginas[pagina] = s
+    return {p: cuadrar_enlaces(s, cuantos) for p, s in paginas.items()}, notas
+
+
+def indice_al_dia(entradas, paginas):
+    """Título y descripción de cada guía en el buscador, copiados de la propia guía."""
+    for x in entradas:
+        s = paginas.get(x["u"].lstrip("/"), "")
+        h1, desc = (re.search(p, s, re.S) for p in (r"<h1[^>]*>(.*?)</h1>", r'<meta name="description" content="([^"]*)"'))
+        if h1 and desc:
+            x["t"] = html.unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip()
+            x["d"] = html.unescape(desc.group(1))
+    return entradas
+
+
 def main():
     ahora = dt.datetime.now(P.MADRID)
-    with open(P.JUEGOS, encoding="utf-8") as f:
-        juegos = {j["id"]: j for j in json.load(f)}
-    with open(P.DATOS, encoding="utf-8") as f:
-        datos = json.load(f)
+    if "--fecha" in sys.argv:
+        ahora = dt.datetime.fromisoformat(sys.argv[sys.argv.index("--fecha") + 1]).replace(tzinfo=P.MADRID)
+    escribir = "--comprobar" not in sys.argv
+    juegos = {j["id"]: j for j in leer_json(P.JUEGOS)}
+    textos, crlf = paginas_de_la_web()
+    paginas, notas = rehacer(textos, juegos, leer_json(P.DATOS), ahora, leer_json(CAMBIOS)["cambios"],
+                             leer_json(RECOMENDADOS)["juegos"], leer_etiquetas())
     lineas = [f"## Precios de las guías ({ahora:%d/%m/%Y %H:%M})", ""]
-    for ruta in sorted(glob.glob(os.path.join(P.RAIZ, "articulos", "*.html"))):
-        with open(ruta, encoding="utf-8", newline="") as f:
-            original = f.read()
-        if not re.search(r"\bdata-(juego|manual|precio|hasta|fecha-precios)\b", original):
-            continue
-        salto = "\r\n" if "\r\n" in original else "\n"
-        nueva, avisos = poner_al_dia(original.replace("\r\n", "\n"), juegos, datos, ahora)
-        nueva = nueva.replace("\n", salto)
-        if nueva != original and "--comprobar" not in sys.argv:
-            with open(ruta, "w", encoding="utf-8", newline="") as f:
-                f.write(nueva)
-        lineas.append(f"- **{os.path.basename(ruta)}**: {'cambia' if nueva != original else 'igual'}"
-                      + "".join(f"\n  - {a}" for a in avisos))
-    texto = "\n".join(lineas)
+    for pagina, s in paginas.items():
+        cambia = s != textos[pagina]
+        if cambia and escribir:
+            with open(os.path.join(P.RAIZ, pagina), "w", encoding="utf-8", newline="\r\n" if pagina in crlf else "\n") as f:
+                f.write(s)
+        if cambia or notas[pagina]:
+            lineas.append(f"- **{pagina}**: {'cambia' if cambia else 'igual'}" + "".join(f"\n  - {a}" for a in notas[pagina]))
+    if escribir:
+        with open(INDICE, encoding="utf-8") as f:
+            viejo = f.read()
+        nuevo = json.dumps(indice_al_dia(json.loads(viejo), paginas), ensure_ascii=False, separators=(",", ":"))
+        if nuevo != viejo.strip():
+            with open(INDICE, "w", encoding="utf-8", newline="\n") as f:
+                f.write(nuevo)
+    texto = "\n".join(lineas if len(lineas) > 2 else lineas + ["Todo igual."])
     print(texto)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
