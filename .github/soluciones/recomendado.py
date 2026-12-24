@@ -59,7 +59,7 @@ def recuadro(t):
         for clave, nombre, producto in TARJETAS[t]:
             lineas.append(f'    <li data-tarjeta="{clave}"><strong>{html.escape(nombre)}</strong> '
                           f'<span class="recomendado-precio"></span> <a class="enlace-afiliado" href="{enlace(producto)}" '
-                          f'target="_blank" rel="sponsored nofollow noopener">Ver en Eneba ↗</a></li>')
+                          f'target="_blank" rel="sponsored nofollow noopener">Ver en Eneba ↗</a> <span class="marca-afiliado">Afiliado</span></li>')
         lineas += ['  </ul>', f'  {NOTA}', '</aside>']
     lineas.append('<script src="/js/recomendado.js" defer></script>')
     return "".join(f"    {l}\n" for l in [INICIO, *lineas, FIN])
