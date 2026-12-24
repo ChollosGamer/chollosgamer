@@ -185,14 +185,17 @@ def cargar():
 
 def precio_hoy(g, hoy):
     """(precio más barato, tienda, precio normal Steam) con datos de hoy, o None."""
-    s, i = g.get("steam"), g.get("ig")
+    s, i, lo = g.get("steam"), g.get("ig"), g.get("loaded")
     s = s if s and s.get("fecha") == hoy and not s.get("gratis") else None
     i = i if i and i.get("fecha") == hoy and i.get("stock") else None
+    lo = lo if lo and lo.get("fecha") == hoy else None
     if not s:
         return None
     mejor, donde = s["final"], "Steam"
     if i and i["precio"] < mejor:
         mejor, donde = i["precio"], "Instant Gaming"
+    if lo and lo["precio"] < mejor:
+        mejor, donde = lo["precio"], "Loaded"
     return mejor, donde, s["inicial"], s.get("desc", 0)
 
 

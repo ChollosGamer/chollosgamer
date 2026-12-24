@@ -35,6 +35,8 @@
         if (!nombres[id] || !s || s.fecha !== dia || s.desc < 50 || s.inicial < 2000) return;
         var precio = s.final, tienda = 'Steam';
         if (ig && ig.stock && ig.fecha === dia && ig.precio < precio) { precio = ig.precio; tienda = 'Instant Gaming'; }
+        var lo = datos.juegos[id].loaded;
+        if (lo && lo.fecha === dia && lo.precio < precio) { precio = lo.precio; tienda = 'Loaded'; }
         lista.push({ id: id, nombre: nombres[id], antes: s.inicial, precio: precio, tienda: tienda });
       });
       if (lista.length < 4) return;

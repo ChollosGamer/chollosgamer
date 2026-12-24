@@ -42,9 +42,11 @@
       var g = (datos.juegos || {})[id] || {};
       var s = g.steam && g.steam.fecha === hoy ? g.steam : null;
       var i = g.ig && g.ig.fecha === hoy && g.ig.stock ? g.ig : null;
+      var lo = g.loaded && g.loaded.fecha === hoy ? g.loaded : null;
       var ahora = null, donde = '';
       if (s && !s.gratis) { ahora = s.final; donde = 'Steam'; }
       if (i && (ahora === null || i.precio < ahora)) { ahora = i.precio; donde = 'Instant Gaming'; }
+      if (lo && (ahora === null || lo.precio < ahora)) { ahora = lo.precio; donde = 'Loaded'; }
       return { id: id, j: lista[id], ahora: ahora, donde: donde, rebaja: s && s.desc ? s.desc : 0 };
     });
     filas.sort(function (a, b) {

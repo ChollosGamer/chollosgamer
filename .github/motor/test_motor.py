@@ -266,6 +266,20 @@ class Pruebas(unittest.TestCase):
         self.assertEqual(lo.oferta("2"), spider)   # la que ya está publicada manda
         self.assertIsNone(lo.oferta("3"))
 
+    def test_loaded_un_trozo_no_es_el_juego(self):
+        def poner(ruta, articulo):
+            return F.leer_articulo_loaded({"Url": "https://www.loaded.com/" + ruta, "Currency": "EUR", "Name": articulo,
+                                           "CurrentPrice": "1.29", "StockAvailability": "InStock"})
+        piezas = [poner("juego-pc-steam", "Juego - Episode One PC"), poner("otro-pc-steam", "Otro PC (Europe)"),
+                  poner("season-pass-pc-steam", "Season Pass PC"),
+                  poner("resident-evil-revelations-2-pc-steam-ww", "")]
+        lo = F.Loaded({}, {"1": "Juego", "2": "Otro", "3": "Season Pass", "4": "Resident Evil Revelations 2"})
+        lo.catalogo = {o["url"]: o for o in piezas}
+        self.assertIsNone(lo.oferta("1"))            # es solo un episodio
+        self.assertEqual(lo.oferta("2"), piezas[1])
+        self.assertEqual(lo.oferta("3"), piezas[2])  # la palabra está en el nombre del juego
+        self.assertIsNone(lo.oferta("4"))            # apuntado a mano: es el episodio 1
+
 
 if __name__ == "__main__":
     unittest.main()

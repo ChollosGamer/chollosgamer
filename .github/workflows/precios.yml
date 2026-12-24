@@ -1,4 +1,4 @@
-# Precios por juego de ChollosGamer: cada mañana mira el precio de cada juego en Steam y en Instant Gaming,
+# Precios por juego de ChollosGamer: cada mañana mira el precio de cada juego en Steam, Instant Gaming, Loaded y Eneba,
 # guarda el histórico (datos/historial.json) y rehace /precios/. Si algo cambia, lo sube a main y GitHub Pages lo publica.
 # Hora en UTC: 6:41 = 7:41 en Madrid en invierno (8:41 en verano). Minuto «raro» a propósito.
 # En las ramas claude/* solo se prueba: descarga precios y rehace páginas, pero no sube nada.
@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['.github/precios/**', '.github/intenciones/**', '.github/boletin/**', '.github/comprobador/ofertas.py', '.github/workflows/precios.yml']
+    paths: ['.github/precios/**', '.github/motor/tiendas.py', '.github/intenciones/**', '.github/boletin/**', '.github/comprobador/ofertas.py', '.github/workflows/precios.yml']
 
 permissions:
   contents: write
@@ -27,7 +27,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Pruebas de los precios
+        if: ${{ github.ref != 'refs/heads/main' }}
+        run: python3 .github/precios/test_precios.py
+
       - name: Descargar precios y rehacer páginas
+        env:   # sin estos dos secretos, Loaded simplemente no se lee
+          IMPACT_SID: ${{ secrets.IMPACT_SID }}
+          IMPACT_TOKEN: ${{ secrets.IMPACT_TOKEN }}
         run: python3 .github/precios/precios.py
 
       # Páginas por intención de búsqueda (/juegos/…): usan los precios que acaba de bajar el paso anterior.
@@ -54,7 +61,7 @@ jobs:
           d = json.load(open('datos/precios.json'))
           print('Actualizado:', d.get('actualizado'))
           for k, v in list(d['juegos'].items())[:8]:
-              print(k, v.get('steam'), v.get('ig'))
+              print(k, v.get('steam'), v.get('ig'), v.get('loaded'), v.get('eneba'))
           PY
 
       - name: Subir a main

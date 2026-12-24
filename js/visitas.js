@@ -25,7 +25,7 @@
 
   // Clics en enlaces externos (tiendas, Telegram…): se apuntan como "eventos" en GoatCounter,
   // con la tienda y el juego, para saber qué ofertas y tiendas funcionan. Sin cookies.
-  var TIENDAS = { 'instant-gaming.com': 'Instant Gaming', 'eneba.com': 'Eneba', 'kinguin.net': 'Kinguin',
+  var TIENDAS = { 'instant-gaming.com': 'Instant Gaming', 'eneba.com': 'Eneba', 'loaded.com': 'Loaded', 'kinguin.net': 'Kinguin',
     'g2a.com': 'G2A', 'steampowered.com': 'Steam', 'epicgames.com': 'Epic Games', 'gog.com': 'GOG',
     'playstation.com': 'PlayStation Store', 'nintendo.com': 'Nintendo eShop', 'nintendo.es': 'Nintendo eShop',
     'xbox.com': 'Xbox', 'humblebundle.com': 'Humble', 'fanatical.com': 'Fanatical', 'amazon.es': 'Amazon', 't.me': 'Telegram' };
