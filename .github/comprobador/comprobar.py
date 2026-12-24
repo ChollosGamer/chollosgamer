@@ -5,6 +5,8 @@
 - Páginas del sitemap que no existen: hace fallar el trabajo.
 - SEO básico (aviso): título de más de 65 caracteres, descripción de más de 160 o que falte, canonical que no es la propia URL
   y páginas indexables que no están en el sitemap.
+- Páginas que solo redirigen a otra (meta refresh): no cuentan para el SEO, pero avisa si su destino y su canonical no coinciden,
+  si siguen en el sitemap o si alguna página las enlaza.
 Solo lee los archivos del repositorio; no visita ninguna web."""
 import os, re, sys, html
 from datetime import datetime, timezone
@@ -13,6 +15,7 @@ from urllib.parse import urlparse, unquote
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 IGNORAR = {'.git', '.github', 'node_modules'}
 rotos, caducadas, seo = [], [], []
+redirigen, enlaces = {}, []
 
 def existe(ruta_web):
     p = unquote(ruta_web.split('#')[0].split('?')[0])
@@ -44,8 +47,14 @@ for pag in sorted(paginas):
         else:
             ruta = url if url.startswith('/') else os.path.normpath(base + url.split('#')[0].split('?')[0]).replace(os.sep, '/') + ('/' if url.split('#')[0].split('?')[0].endswith('/') else '')
         if not existe(ruta): rotos.append(f'{rel} → {url}')
+        enlaces.append((rel, ruta))
     cabeza = s.split('</head>')[0]
-    if 'noindex' not in cabeza and rel != '/404.html':
+    salto = re.search(r'<meta http-equiv="refresh" content="0; url=([^"]*)"', cabeza)
+    if salto:
+        redirigen[rel] = salto.group(1)
+        if not existe(urlparse(salto.group(1)).path): rotos.append(f'{rel} → {salto.group(1)}')
+        if f'<link rel="canonical" href="{salto.group(1)}"' not in cabeza: seo.append(f'{rel}: redirige a una página que no es su canonical')
+    elif 'noindex' not in cabeza and rel != '/404.html':
         url_propia = 'https://chollosgamer.es' + (rel[:-10] if rel.endswith('/index.html') else rel)
         t = re.search(r'<title>(.*?)</title>', cabeza, re.S)
         d = re.search(r'<meta name="description" content="([^"]*)"', cabeza)
@@ -72,6 +81,12 @@ if os.path.isfile(sm):
     en_sitemap = set(re.findall(r'<loc>(.*?)</loc>', open(sm, encoding='utf-8').read()))
     for u in indexables:
         if u not in en_sitemap: seo.append(f'{u}: no está en el sitemap')
+    for r in redirigen:
+        if 'https://chollosgamer.es' + r in en_sitemap: seo.append(f'{r}: solo redirige y sigue en el sitemap')
+for rel, ruta in enlaces:
+    if ruta in redirigen and rel != ruta: seo.append(f'{rel}: enlaza a {ruta}, que redirige a {redirigen[ruta]}')
+for rel, destino in redirigen.items():
+    if urlparse(destino).path in redirigen: seo.append(f'{rel}: redirige a otra redirección')
 
 rotos = sorted(set(rotos)); caducadas = sorted(set(caducadas)); seo = sorted(set(seo))
 resumen = [f'## Comprobador de ChollosGamer ({ahora:%d/%m/%Y %H:%M} UTC)', '',
