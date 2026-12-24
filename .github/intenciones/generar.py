@@ -382,6 +382,7 @@ def relacionadas(p, publicadas, n=10):
 
 def html_pagina(p, publicadas):
     cab, pie, *_ = P.COMUN
+    cab = P.marcar_menu(cab, "/juegos/")
     url = f"{WEB}/juegos/{p['slug']}/"
     sel = visibles(p)
     og = P.portada(p["sel"][0]["j"])[1]
@@ -424,6 +425,7 @@ def html_pagina(p, publicadas):
 
 def html_indice(publicadas):
     cab, pie, *_ = P.COMUN
+    cab = P.marcar_menu(cab, "/juegos/")
     url = WEB + "/juegos/"
     n = len(LISTA)
     titulo = "Juegos de PC por tipo de búsqueda: baratos, de terror, co-op"

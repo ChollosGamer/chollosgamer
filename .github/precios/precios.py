@@ -235,6 +235,11 @@ def trozos_comunes():
     return cab, pie, csp, fijos, scripts
 
 
+def marcar_menu(cab, ruta):
+    """Marca en el menú la sección actual (trozos_comunes la devuelve sin marcar)."""
+    return cab.replace(f'<a href="{ruta}">', f'<a href="{ruta}" aria-current="page">', 1)
+
+
 def cabeza(titulo, desc, url, imagen, ldjson, extra=""):
     _, _, csp, fijos, scripts = COMUN
     csp = avisos.csp(csp)
@@ -537,6 +542,7 @@ def pagina_juego(j, g, h, hoy):
                    "mira la valoración del vendedor y el total con la comisión.</li>")
 
     cab, pie, *_ = COMUN
+    cab = marcar_menu(cab, "/precios/")
     return f"""{cabeza(titulo, desc, url, og, ld, '  <script src="/js/mi-lista.js" defer></script>' + chr(10) + '  <script src="/js/historial.js" defer></script>' + chr(10))}{cab}<main class="contenedor pagina-categoria ficha-requisitos ficha-precios">
     <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <a href="/precios/">Precios</a> › <span>{esc(nombre)}</span></nav>
     <div class="ficha-cabecera">
@@ -632,6 +638,7 @@ def pagina_indice(juegos, datos, hoy):
             {"@type": "ListItem", "position": 1, "name": "Inicio", "item": WEB + "/"},
             {"@type": "ListItem", "position": 2, "name": "Precios de juegos de PC", "item": url}]}]}
     cab, pie, *_ = COMUN
+    cab = marcar_menu(cab, "/precios/")
     hora = datos["actualizado"][11:16]
     return f"""{cabeza(titulo, desc, url, WEB + "/img/juegos/ofertas/1091500.jpg", ld, '  <script src="/js/soluciones.js" defer></script>' + chr(10))}{cab}<main class="contenedor pagina-categoria">
     <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <span>Precios de juegos de PC</span></nav>

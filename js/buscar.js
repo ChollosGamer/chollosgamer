@@ -18,7 +18,7 @@
     return { steam: g.steam, clave: lo && (!ig || lo.precio < ig.precio) ? lo : ig };
   }
   function buscarJuegos(q) {
-    var palabras = normal(q).split(' ').filter(function (p) { return p && !VACIAS[p]; });
+    var palabras = normal(q).split(' ').filter(function (p) { return p && !VACIAS.hasOwnProperty(p); });
     if (!palabras.length) return [];
     return juegos.map(function (j) {
       var pts = 0;
@@ -67,7 +67,7 @@
     });
   }
   function buscar(q) {
-    var palabras = normal(q).split(' ').filter(function (p) { return p && !VACIAS[p]; });
+    var palabras = normal(q).split(' ').filter(function (p) { return p && !VACIAS.hasOwnProperty(p); });
     if (!palabras.length) return [];
     return datos.map(function (x) {
       var pts = 0;

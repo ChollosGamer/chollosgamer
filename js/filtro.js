@@ -37,5 +37,12 @@ if (/\/index\.html$/.test(location.pathname) && window.history && history.replac
     if (desplazar && cat !== 'todo') document.getElementById('articulos').scrollIntoView({ behavior: 'smooth' });
   }
   window.addEventListener('hashchange', function () { aplicar(true); });
+  // Si se pulsa otra vez la misma categoría, el # no cambia y no hay «hashchange»: se aplica desde el clic
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href*="#"]');
+    if (!a || a.host !== location.host || a.pathname !== location.pathname || a.hash !== location.hash) return;
+    if (validos.indexOf(a.hash.slice(1)) !== -1) aplicar(true);
+  });
   aplicar(location.hash.length > 1);
 })();

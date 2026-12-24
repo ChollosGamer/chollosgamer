@@ -17,7 +17,7 @@
     abre: ['abre', 'arranca', 'inicia'], descarga: ['descarga', 'instalar', 'actualizar'], disco: ['disco'], lanzador: ['launcher', 'lanzador', 'steam', 'epic']
   };
   function coincide(texto, palabra) {
-    var alts = SINONIMOS[palabra] || [palabra];
+    var alts = Object.prototype.hasOwnProperty.call(SINONIMOS, palabra) ? SINONIMOS[palabra] : [palabra];
     return alts.some(function (a) { return texto.indexOf(normal(a)) !== -1; }) || texto.indexOf(palabra) !== -1;
   }
 

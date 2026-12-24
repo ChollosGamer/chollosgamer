@@ -11,7 +11,7 @@
 @media (max-width: 900px) { .lm-form { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .lm-form { grid-template-columns: 1fr; padding: 16px; } }
 
-.lm-resultado { margin: 28px 0 8px; padding: 22px; background: var(--panel); border: 1px solid var(--borde); border-left: 6px solid var(--nivel); scroll-margin-top: 90px; }
+.lm-resultado { margin: 28px 0 8px; padding: 22px; background: var(--panel); border: 1px solid var(--borde); border-left: 6px solid var(--nivel); }
 .nivel-0 { --nivel: #ef4444; } .nivel-1 { --nivel: #f59e0b; } .nivel-2 { --nivel: #eab308; }
 .nivel-3 { --nivel: #22c55e; } .nivel-4 { --nivel: #10b981; } .nivel-5 { --nivel: #38bdf8; }
 .lm-veredicto { display: flex; flex-direction: column; gap: 2px; }

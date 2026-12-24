@@ -103,10 +103,10 @@ h1, h2, .titulo-seccion { letter-spacing: -.015em; }
 .titulo-seccion { font-size: 1.3rem; margin: 0 0 14px; }
 .rejilla-categorias {
   display: grid; gap: 14px; margin-bottom: 36px;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
-@media (max-width: 960px) { .rejilla-categorias { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 520px) { .rejilla-categorias { grid-template-columns: repeat(2, 1fr); } }
+/* Son 9: en el móvil, de dos en dos y la primera a lo ancho */
+@media (max-width: 520px) { .rejilla-categorias { grid-template-columns: repeat(2, 1fr); } .rejilla-categorias .categoria:first-child { grid-column: 1 / -1; } }
 .categoria {
   display: flex; flex-direction: column; gap: 2px; padding: 16px;
   border-radius: 12px; color: #fff; text-decoration: none;
@@ -116,6 +116,9 @@ h1, h2, .titulo-seccion { letter-spacing: -.015em; }
 .categoria .icono { font-size: 1.8rem; line-height: 1.2; }
 .categoria strong { font-size: 1.05rem; }
 .categoria small { opacity: .9; }
+.cat-precios { background: linear-gradient(135deg, #047857, #0f766e); }
+.cat-juegos { background: linear-gradient(135deg, #7c3aed, #4338ca); }
+.cat-requisitos { background: linear-gradient(135deg, #334155, #1e40af); }
 .cat-pc { background: linear-gradient(135deg, #1e3a8a, #0ea5e9); }
 .cat-gratis { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
 .cat-rebajas { background: linear-gradient(135deg, #f97316, #e11d48); }
@@ -123,7 +126,6 @@ h1, h2, .titulo-seccion { letter-spacing: -.015em; }
 .cat-ps5 { background: linear-gradient(135deg, #1d4ed8, #312e81); }
 .cat-switch { background: linear-gradient(135deg, #ef4444, #b91c1c); }
 
-.bloque-articulos { scroll-margin-top: 20px; }
 .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .filtro {
   padding: 6px 14px; border-radius: 999px; border: 1px solid var(--borde);
@@ -252,7 +254,7 @@ header.cabecera { background: rgba(9, 14, 31, .92); border-bottom: 2px solid var
   .cabecera nav a::after { left: 9px; right: 9px; }
   .cabecera nav a.nav-destacado { order: -1; margin: 0 6px 0 0; }
 }
-/* 8 enlaces: más compactos en escritorio para que quepan en una sola fila junto al logo */
+/* 10 enlaces: más compactos en escritorio para que quepan en una sola fila junto al logo */
 @media (min-width: 701px) {
   .cabecera nav { gap: 0; }
   .cabecera nav a { padding: 8px 9px; font-size: .8rem; letter-spacing: .04em; }
@@ -262,6 +264,16 @@ header.cabecera { background: rgba(9, 14, 31, .92); border-bottom: 2px solid var
 @media (min-width: 701px) and (max-width: 1060px) {
   .cabecera nav { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
 }
+@media (min-width: 701px) and (max-width: 880px) {
+  .cabecera nav a { padding: 8px 5px; font-size: .75rem; letter-spacing: 0; }
+  .cabecera nav a::after { left: 5px; right: 5px; }
+  .cabecera nav a.nav-destacado { margin-left: 4px; padding: 8px 12px; }
+}
+/* La cabecera es fija a partir de 701 px: al saltar a un # o al llevar el foco, dejar sitio para que no tape el título.
+   Mide 72 px en una fila y 125 px cuando el menú pasa a la suya. En el móvil no es fija. */
+html { scroll-padding-top: 16px; }
+@media (min-width: 701px) { html { scroll-padding-top: 92px; } }
+@media (min-width: 701px) and (max-width: 1080px) { html { scroll-padding-top: 144px; } }
 @media (prefers-reduced-motion: reduce) { .cabecera nav a, .cabecera nav a::after { transition: none; } }
 
 /* Portada con franja inclinada */
@@ -394,7 +406,7 @@ footer.pie { background: #080c1c; border-top: 2px solid var(--acento); }
 .juego small { color: #fb923c; font-size: .78rem; font-weight: 700; }.diapo-trio { width: 390px; border-radius: 8px; }
 @media (max-width: 900px) { .diapo-trio { width: 100%; max-width: 360px; } }
 /* Ofertas de la semana: precio oficial frente a reventa */
-.ofertas-semana { margin: 8px 0 36px; scroll-margin-top: 20px; }
+.ofertas-semana { margin: 8px 0 36px; }
 .ofertas-intro, .ofertas-nota { color: var(--texto-suave); max-width: 820px; }
 .ofertas-nota { font-size: .9rem; margin-top: 16px; }
 .rejilla-ofertas { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }

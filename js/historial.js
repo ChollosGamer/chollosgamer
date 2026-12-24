@@ -66,7 +66,9 @@
   aviso.setAttribute('aria-live', 'polite');
   caja.addEventListener('pointermove', desdeRaton);
   caja.addEventListener('pointerdown', desdeRaton);
-  caja.addEventListener('pointerleave', ocultar);
+  // En pantallas táctiles «pointerleave» llega al levantar el dedo: el detalle se queda hasta tocar fuera
+  caja.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') ocultar(); });
+  document.addEventListener('pointerdown', function (e) { if (!caja.contains(e.target)) ocultar(); });
   caja.addEventListener('focus', function () { if (caja.matches(':focus-visible')) mostrar(total); });
   caja.addEventListener('blur', ocultar);
   caja.addEventListener('keydown', function (e) {

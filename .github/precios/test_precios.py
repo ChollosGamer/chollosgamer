@@ -93,6 +93,16 @@ class Pagina(unittest.TestCase):
         self.assertEqual(len(re.findall(r"<tr><th>", tabla)), 2)
 
 
+class Menu(unittest.TestCase):
+    """El menú de las páginas generadas sale de requisitos/index.html: que no se pierdan las secciones ni la marca de la actual."""
+    def test_enlaza_las_secciones_y_marca_precios(self):
+        t = pagina()
+        menu = t[t.index('<nav aria-label="Menú principal">'):t.index("</nav>")]
+        for ruta in ("/precios/", "/juegos/", "/requisitos/", "/articulos/", "/soluciones/"):
+            self.assertIn(f'<a href="{ruta}"', menu)
+        self.assertEqual(re.findall(r'<a href="([^"]*)" aria-current="page"', menu), ["/precios/"])
+
+
 class Catalogos(unittest.TestCase):
     def leer(self, datos, ofertas_loaded, ofertas_eneba, leida=True):
         class Tienda:

@@ -22,7 +22,9 @@
   var puntos = carrusel.querySelector('.carrusel-puntos');
   var botonPausa = carrusel.querySelector('.carrusel-pausa');
   var actual = 0;
-  var pausado = false;
+  // Con «reducir movimiento» activado empieza parado; el botón ▶ lo pone en marcha si se quiere
+  var pausado = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var conRaton = false, conFoco = false;   // parada temporal: ratón encima o teclado dentro
   var temporizador = null;
   var INTERVALO = 25000;
 
@@ -55,8 +57,9 @@
   function reiniciar() {
     clearInterval(temporizador);
     temporizador = null;
-    if (!pausado) temporizador = setInterval(function () { mostrar(actual + 1); }, INTERVALO);
-    carrusel.querySelector('.diapositivas').setAttribute('aria-live', pausado ? 'polite' : 'off');
+    var parado = pausado || conRaton || conFoco;
+    if (!parado) temporizador = setInterval(function () { mostrar(actual + 1); }, INTERVALO);
+    carrusel.querySelector('.diapositivas').setAttribute('aria-live', parado ? 'polite' : 'off');
   }
 
   function actualizarPausa() {
@@ -68,13 +71,31 @@
   carrusel.querySelector('[data-accion="siguiente"]').addEventListener('click', function () { mostrar(actual + 1); reiniciar(); });
   botonPausa.addEventListener('click', function () { pausado = !pausado; actualizarPausa(); reiniciar(); });
 
-  // Deslizar con el dedo en el móvil
-  var inicioX = null;
-  carrusel.addEventListener('touchstart', function (e) { inicioX = e.touches[0].clientX; }, { passive: true });
+  // No cambiar de diapositiva mientras se lee con el ratón encima o se recorre con el teclado (se perdería el foco)
+  carrusel.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { conRaton = true; reiniciar(); } });
+  carrusel.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { conRaton = false; reiniciar(); } });
+  carrusel.addEventListener('focusin', function (e) {
+    // En los botones de control solo cuenta el foco del teclado: tras un clic, el carrusel sigue
+    conFoco = !controles.contains(e.target) || e.target.matches(':focus-visible');
+    reiniciar();
+  });
+  carrusel.addEventListener('focusout', function (e) {
+    // Si solo se ha cambiado de ventana, el foco sigue dentro (activeElement) y no se reanuda
+    if (!carrusel.contains(e.relatedTarget) && !carrusel.contains(document.activeElement)) { conFoco = false; reiniciar(); }
+  });
+
+  // Deslizar con el dedo en el móvil (solo si el gesto es claramente horizontal: al bajar por la página no cambia)
+  var inicioX = null, inicioY = 0;
+  carrusel.addEventListener('touchstart', function (e) {
+    inicioX = e.touches.length === 1 ? e.touches[0].clientX : null;
+    inicioY = e.touches[0].clientY;
+  }, { passive: true });
+  carrusel.addEventListener('touchcancel', function () { inicioX = null; }, { passive: true });
   carrusel.addEventListener('touchend', function (e) {
     if (inicioX === null) return;
     var dx = e.changedTouches[0].clientX - inicioX;
-    if (Math.abs(dx) > 50) { mostrar(actual + (dx < 0 ? 1 : -1)); reiniciar(); }
+    var dy = e.changedTouches[0].clientY - inicioY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { mostrar(actual + (dx < 0 ? 1 : -1)); reiniciar(); }
     inicioX = null;
   }, { passive: true });
 

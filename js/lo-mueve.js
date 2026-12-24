@@ -79,24 +79,28 @@
     sel.parentNode.insertBefore(input, sel);
     sel.parentNode.insertBefore(dl, sel);
     sel.parentNode.insertBefore(aviso, sel.nextSibling);
+    var sinPieza = false;   // lo escrito no está en la lista: se conserva el texto y no hay pieza elegida
     function elegir(final) {
       var t = normal(input.value);
       var exacta = opciones.filter(function (o) { return normal(o.textContent) === t; })[0];
       var parecidas = t ? opciones.filter(function (o) { return normal(o.textContent).indexOf(t) !== -1; }) : [];
       var o = exacta || (final && parecidas.length === 1 ? parecidas[0] : null);
       if (o) {
+        sinPieza = false;
         if (final) input.value = o.textContent;
         aviso.hidden = true;
         if (sel.value !== o.value) { sel.value = o.value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
       } else if (final) {
         aviso.hidden = !t;
-        if (!t && sel.value) { sel.value = ''; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+        sinPieza = !!t;
+        /* Se vacía también lo elegido antes: si no, el resultado seguiría siendo el de la pieza anterior */
+        if (sel.value) { sel.value = ''; sel.dispatchEvent(new Event('change', { bubbles: true })); }
       }
     }
     input.addEventListener('input', function () { elegir(false); });
     input.addEventListener('change', function (e) { e.stopPropagation(); elegir(true); });
     input.addEventListener('focus', function () { input.select(); });
-    var b = { sincronizar: function () { if (document.activeElement === input) return; var o = sel.options[sel.selectedIndex]; input.value = o && o.value ? o.textContent : ''; aviso.hidden = true; } };
+    var b = { sincronizar: function () { if (document.activeElement === input) return; var o = sel.options[sel.selectedIndex], hay = o && o.value; if (!hay && sinPieza) return; sinPieza = false; input.value = hay ? o.textContent : ''; aviso.hidden = true; } };
     buscadores.push(b);
     return b;
   }
