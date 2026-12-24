@@ -285,6 +285,11 @@ def portada(j):
         return f"/img/juegos/ofertas/{j['steam']}.webp", f"{WEB}/img/juegos/ofertas/{j['steam']}.jpg"
 
 
+def credito(img):
+    """Crédito de la carátula. Las de /img/juegos/ofertas/ salen de Steam; de las demás no consta la tienda."""
+    return "Carátula: Steam. Pertenece a su editora." if "/ofertas/" in img else "Imagen oficial del juego. Pertenece a su editora."
+
+
 def eventos_steam():
     t = open(os.path.join(RAIZ, "articulos", "calendario-rebajas-steam.html"), encoding="utf-8").read()
     m = re.search(r"data-eventos='([^']+)'", t)
@@ -443,12 +448,13 @@ def pagina_juego(j, g, h, hoy):
         if lo and lo["precio"] < precio:
             precio, donde, enlace, plataforma = lo["precio"], "Loaded", lo["enlace"], "Steam"
         rel = "noopener noreferrer" if donde == "Steam" else "sponsored nofollow noopener"
+        marca = "" if donde == "Steam" else ' <span class="marca-afiliado">Enlace de afiliado</span>'
         if en and con_comision(en["precio"]) < precio:
             gana = (f'<p class="pr-gana-texto">Lo más barato hoy: <strong>desde {euros(en["precio"])}</strong> en Eneba, '
                     'una clave de Steam de reventa. Al pagar se suma una comisión que no está incluida: mira el total antes de comprar.</p>'
                     f'<a class="boton boton-principal" href="{esc(en["enlace"])}" target="_blank" rel="sponsored nofollow noopener">Ver en Eneba ↗</a>'
                     '<span class="marca-afiliado">Enlace de afiliado</span>'
-                    f'<p>Si prefieres no comprar en reventa: <a href="{esc(enlace)}" target="_blank" rel="{rel}">{euros(precio)} en {donde}</a>.</p>')
+                    f'<p>Si prefieres no comprar en reventa: <a href="{esc(enlace)}" target="_blank" rel="{rel}">{euros(precio)} en {donde}</a>.{marca}</p>')
         elif donde != "Steam":
             gana = (f'<p class="pr-gana-texto">Lo más barato hoy: <strong>{euros(precio)}</strong> en {donde} '
                     f'(clave de {esc(plataforma)}), {euros(sp["final"] - precio)} menos que en Steam.</p>'
@@ -541,6 +547,7 @@ def pagina_juego(j, g, h, hoy):
         <p class="pr-fecha">Precios comprobados el {cuando} a las {hora}. Pueden cambiar en cualquier momento.</p>
       </div>
     </div>
+    <small class="credito-imagen">{credito(img)}</small>
 
     <section class="ficha-bloque pr-gana" aria-labelledby="titulo-gana">
       <h2 class="titulo-seccion" id="titulo-gana">Lo más barato hoy</h2>
@@ -651,6 +658,7 @@ def pagina_indice(juegos, datos, hoy):
         <button type="button" class="filtro" data-valor="caro">Más de 30 €</button>
       </div>
       <p class="resultado-busqueda" id="resultado-busqueda" data-nombre="juego|juegos" aria-live="polite"></p>
+      <small class="credito-imagen">Carátulas: Steam. Pertenecen a sus editoras.</small>
       <div class="rejilla">
         <span hidden></span>
 {chr(10).join(tarjetas)}
