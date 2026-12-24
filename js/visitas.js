@@ -45,8 +45,10 @@
   }
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href]');
-    if (!a || a.hostname === host || a.protocol.indexOf('http') !== 0) return;
-    var t = tienda(a.hostname), j = juego(a);
+    if (!a || a.protocol.indexOf('http') !== 0) return;
+    var propio = a.hostname === host;
+    if (propio && !a.closest('.recomendado')) return; // de los internos solo se cuentan los del recuadro de las guías
+    var t = propio ? 'Recuadro de la guía' : tienda(a.hostname), j = juego(a);
     var datos = {
       p: 'clic-' + limpio(t) + '-' + limpio(j),
       t: t + ' ← ' + j + (/sponsored/.test(a.rel) ? ' (afiliado)' : ''),
