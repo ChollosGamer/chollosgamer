@@ -44,6 +44,11 @@ TARJETAS = {
         ("xbox-25", "Saldo Xbox de 25 €", "xbox-xbox-live-gift-card-25-eur-xbox-live-key-spain"),
         ("xbox-50", "Saldo Xbox de 50 €", "xbox-xbox-live-gift-card-50-eur-xbox-live-key-spain"),
     ],
+    "roblox": [
+        ("roblox-10", "Tarjeta Roblox de 10 €", "roblox-roblox-card-10-eur-roblox-key-spain"),
+        ("roblox-20", "Tarjeta Roblox de 20 €", "roblox-roblox-card-20-eur-robux-key-europe"),
+        ("robux-800", "800 Robux", "roblox-roblox-800-robux-key-europe"),
+    ],
     "bnet": [
         ("bnet-20", "Saldo Battle.net de 20 €", "blizzard-battle-net-gift-card-20-eur-battle-net-key-europe"),
         ("bnet-50", "Saldo Battle.net de 50 €", "blizzard-battle-net-gift-card-50-eur-battle-net-key-europe"),
