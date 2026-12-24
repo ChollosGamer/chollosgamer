@@ -112,3 +112,13 @@
     if (titulo) titulo.after(aviso);
   });
 })();
+// Buscador de la portada (móvil): lleva a /buscar/. Con JavaScript porque la página no permite enviar formularios.
+(function () {
+  var form = document.querySelector('.portada-busca form');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = form.querySelector('input').value.trim();
+    location.assign('/buscar/' + (q ? '?q=' + encodeURIComponent(q) : ''));
+  });
+})();
