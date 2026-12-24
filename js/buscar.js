@@ -9,12 +9,13 @@
   var datos = null, juegos = [], precios = null, cajaPrecios = document.getElementById('buscar-precios');
   function euros(c) { return (c / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, '.') + ' €'; }
   function dias(f) { return (Date.now() - Date.parse(f + 'T12:00:00Z')) / 864e5; }
-  /* Precios del día: Steam de hoy o ayer; Instant Gaming de hace 3 días como mucho y con stock (igual que en /precios/) */
+  /* Precios del día: Steam y Loaded de hoy o ayer; Instant Gaming de hace 3 días como mucho y con stock (igual que en /precios/) */
   function ofertaDe(id) {
     var g = precios && precios.juegos[id];
     if (!g || !g.steam || dias(g.steam.fecha) > 2.5) return null;
     var ig = g.ig && g.ig.stock && dias(g.ig.fecha) <= 3.5 ? g.ig : null;
-    return { steam: g.steam, ig: ig };
+    var lo = g.loaded && dias(g.loaded.fecha) <= 2.5 ? g.loaded : null;
+    return { steam: g.steam, clave: lo && (!ig || lo.precio < ig.precio) ? lo : ig };
   }
   function buscarJuegos(q) {
     var palabras = normal(q).split(' ').filter(function (p) { return p && !VACIAS[p]; });
@@ -45,10 +46,10 @@
       a.href = '/precios/' + j.id + '/'; a.textContent = j.t;
       li.appendChild(a);
       if (o) {
-        var mejor = o.ig && o.ig.precio < o.steam.final ? o.ig.precio : o.steam.final;
+        var mejor = o.clave && o.clave.precio < o.steam.final ? o.clave.precio : o.steam.final;
         var b = document.createElement('strong'); b.className = 'buscar-precio'; b.textContent = euros(mejor);
         li.appendChild(b);
-        var txt = 'Steam: ' + euros(o.steam.final) + (o.steam.desc ? ' (-' + o.steam.desc + ' %)' : '') + (o.ig ? '. Clave: ' + euros(o.ig.precio) : '') + '.';
+        var txt = 'Steam: ' + euros(o.steam.final) + (o.steam.desc ? ' (-' + o.steam.desc + ' %)' : '') + (o.clave ? '. Clave: ' + euros(o.clave.precio) : '') + '.';
         p.textContent = txt;
       } else p.textContent = 'Mira el precio de hoy y el historial en su página.';
       li.appendChild(p);

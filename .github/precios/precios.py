@@ -7,7 +7,9 @@ Cada día (GitHub Actions, precios.yml):
   3. Lee el precio de cada juego en su ficha de Instant Gaming (meta itemprop="price"),
      despacio y sin saltarse ningún control: si nos bloquean, se deja de pedir y la
      web enseña solo el enlace.
-  4. Guarda los precios de hoy en datos/precios.json y el histórico en datos/historial.json (solo los cambios;
+  4. Lee de una vez los catálogos de afiliados de Loaded y Eneba (.github/motor/tiendas.py; Loaded solo
+     con los secretos IMPACT_SID e IMPACT_TOKEN).
+  5. Guarda los precios de hoy en datos/precios.json y el histórico en datos/historial.json (solo los cambios;
      ver historial.py), y rehace /precios/ y /precios/<juego>/ con su gráfica.
 
 Uso:
@@ -39,6 +41,10 @@ UA = "Mozilla/5.0 (compatible; ChollosGamerPrecios/1.0; +https://chollosgamer.es
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
          "septiembre", "octubre", "noviembre", "diciembre"]
 MAX_DIAS_IG = 3  # un precio de IG más viejo que esto no se enseña
+# Loaded y Eneba salen de sus catálogos de afiliados (.github/motor/tiendas.py).
+MAX_DIAS_CLAVES = 1     # el de hoy o el de ayer: si el catálogo falla dos días, deja de enseñarse
+MINIMO_CLAVE = 0.05     # por debajo del 5 % del precio normal de Steam suele ser otra cosa (como en motor.py)
+COMISION = (100, 0.15)  # Eneba cobra comisión aparte: solo «gana» si mejora en más de 1 € o un 15 % (como en motor.py)
 
 try:
     from zoneinfo import ZoneInfo
@@ -182,6 +188,39 @@ def actualizar(juegos, datos, h, hoy):
     datos["actualizado"] = dt.datetime.now(MADRID).strftime("%Y-%m-%dT%H:%M")
 
 
+def tiendas_motor():
+    """.github/motor/tiendas.py. Se importa aquí dentro porque él importa este módulo."""
+    ruta = os.path.join(RAIZ, ".github", "motor")
+    if ruta not in sys.path:
+        sys.path.append(ruta)
+    import tiendas
+    return tiendas
+
+
+def creible(precio, steam):
+    """Falso si es tan barato frente a su precio normal que seguramente no es este juego."""
+    return not steam or steam.get("gratis") or precio >= steam["inicial"] * MINIMO_CLAVE
+
+
+def actualizar_claves(juegos, datos, hoy):
+    """Loaded y Eneba dan un catálogo con todo: se lee una vez para todos los juegos."""
+    F = tiendas_motor()
+    nombres = {str(j["steam"]): j["nombre"] for j in juegos}
+    loaded, eneba = F.Loaded({}, nombres), F.Eneba(nombres)
+    for clave, tienda, leida in (("loaded", loaded, bool(loaded.catalogo)), ("eneba", eneba, eneba.leida)):
+        if not leida:
+            continue  # sin catálogo de hoy no se toca nada: lo de ayer caduca solo
+        for j in juegos:
+            g = datos["juegos"].setdefault(j["id"], {})
+            o = tienda.oferta(str(j["steam"]))
+            if o and o.get("stock", True) and creible(o["precio"], g.get("steam")):
+                g[clave] = {"precio": o["precio"], "enlace": o["afiliado"], "fecha": hoy}
+                if o.get("region"):
+                    g[clave]["region"] = o["region"]
+            else:
+                g.pop(clave, None)
+
+
 # ---------------------------------------------------------------- plantilla
 def trozos_comunes():
     """Cabecera, pie y meta comunes, copiados del índice de requisitos (así los cambios de menú llegan solos)."""
@@ -274,6 +313,26 @@ def vigente(g, hoy):
     return sp, ip
 
 
+def vigente_claves(g, hoy):
+    """(Loaded, Eneba) que se pueden enseñar. La reventa, solo si es más barata que Steam: si no, no pinta nada."""
+    d0 = dt.date.fromisoformat(hoy)
+    lo, en = (x if x and (d0 - dt.date.fromisoformat(x["fecha"])).days <= MAX_DIAS_CLAVES else None
+              for x in (g.get("loaded"), g.get("eneba")))
+    sp = vigente(g, hoy)[0]
+    if en and not (sp and not sp.get("gratis") and en["precio"] < sp["final"]):
+        en = None
+    return lo, en
+
+
+def clave_barata(ip, lo):
+    """La clave más barata sin comisiones aparte (Instant Gaming o Loaded), o None."""
+    return min((x for x in (ip, lo) if x), key=lambda x: x["precio"], default=None)
+
+
+def con_comision(precio):
+    return precio + max(COMISION[0], precio * COMISION[1])
+
+
 def proximas_rebajas(hoy):
     """(nombre, inicio, ¿ya han empezado?, fin) de las grandes rebajas de Steam más cercanas, o None."""
     for e in eventos_steam():
@@ -325,8 +384,17 @@ def relacionados(j):
     return f'<section class="ficha-bloque"><h2 class="titulo-seccion">Otros juegos que vigilamos</h2><ul>{lis}</ul></section>'
 
 
+def lista_tiendas(tiendas):
+    """«en Steam», «en Steam y en Instant Gaming», «en Steam, Instant Gaming, Loaded y Eneba»."""
+    if len(tiendas) < 3:
+        return "en " + " y en ".join(tiendas)
+    return "en " + ", ".join(tiendas[:-1]) + " y " + tiendas[-1]
+
+
 def pagina_juego(j, g, h, hoy):
     sp, ip = vigente(g, hoy)
+    lo, en = vigente_claves(g, hoy)
+    con_steam = bool(sp) and not sp.get("gratis")
     nombre = j["nombre"]
     url = f"{WEB}/precios/{j['id']}/"
     img, og = portada(j)
@@ -336,39 +404,65 @@ def pagina_juego(j, g, h, hoy):
     hora = datos_globales["actualizado"][11:16]
 
     filas, ofertas = [], []
-    if sp and not sp.get("gratis"):
+    normal = euros(sp["inicial"]) if con_steam else "—"
+
+    def ahorro(precio):
+        if con_steam and sp["inicial"] > precio:
+            return f'<span class="pr-desc">-{round(100 - precio * 100 / sp["inicial"])} %</span>'
+        return "—"
+
+    def fila(tienda, tipo, precio_td, rebaja, url_tienda, clase="lm-enlace", afiliado=True):
+        rel = "sponsored nofollow noopener" if afiliado else "noopener noreferrer"
+        marca = '<span class="marca-afiliado">Enlace de afiliado</span>' if afiliado else ""
+        vacia = ' class="pr-vacio"' if rebaja == "—" else ""  # en el móvil el guion no se enseña
+        filas.append(f"""          <tr><th>{tienda} <span class="pr-tipo">{tipo}</span></th><td class="pr-precio">{precio_td}</td><td class="pr-normal">{normal}</td><td{vacia}>{rebaja}</td>
+            <td class="pr-ir"><a class="{clase}" href="{esc(url_tienda)}" target="_blank" rel="{rel}">Ir a {tienda} ↗</a>{marca}</td></tr>""")
+
+    if con_steam:
         rebaja = f'<span class="pr-desc">-{sp["desc"]} %</span>' if sp["desc"] else "Sin rebaja"
-        filas.append(f"""          <tr><th>Steam <span class="pr-tipo">tienda oficial</span></th><td class="pr-precio">{euros(sp["final"])}</td><td>{euros(sp["inicial"])}</td><td>{rebaja}</td>
-            <td><a class="lm-enlace" href="{steam_url}" target="_blank" rel="noopener noreferrer">Ir a Steam ↗</a></td></tr>""")
+        fila("Steam", "tienda oficial", euros(sp["final"]), rebaja, steam_url, afiliado=False)
         ofertas.append(sp["final"])
     if ig_url:
         if ip:
-            ahorro = ""
-            if sp and not sp.get("gratis") and sp["inicial"] > ip["precio"]:
-                ahorro = f'<span class="pr-desc">-{round(100 - ip["precio"] * 100 / sp["inicial"])} %</span>'
-            precio_td, ahorro_td = euros(ip["precio"]), (ahorro or "—")
+            precio_td, ahorro_td = euros(ip["precio"]), ahorro(ip["precio"])
             ofertas.append(ip["precio"])
         else:
             precio_td, ahorro_td = "Míralo en la tienda", "—"
-        filas.append(f"""          <tr><th>Instant Gaming <span class="pr-tipo">clave de {esc(tienda_ig(j["ig"]))}</span></th><td class="pr-precio">{precio_td}</td><td>{euros(sp["inicial"]) if sp and not sp.get("gratis") else "—"}</td><td>{ahorro_td}</td>
-            <td><a class="lm-enlace lm-enlace-ig" href="{esc(ig_url)}" target="_blank" rel="sponsored nofollow noopener">Ir a Instant Gaming ↗</a><span class="marca-afiliado">Enlace de afiliado</span></td></tr>""")
+        fila("Instant Gaming", f'clave de {esc(tienda_ig(j["ig"]))}', precio_td, ahorro_td, ig_url, "lm-enlace lm-enlace-ig")
+    if lo:
+        fila("Loaded", "clave de Steam", euros(lo["precio"]), ahorro(lo["precio"]), lo["enlace"])
+        ofertas.append(lo["precio"])
+    if en:  # sin comisión de pago: por eso no entra en «ofertas» ni lleva porcentaje de rebaja
+        fila("Eneba", "reventa, clave de Steam", f'desde {euros(en["precio"])} <span class="pr-tipo">+ comisión al pagar</span>', "—", en["enlace"])
 
-    # quién gana
-    if sp and not sp.get("gratis") and ip:
-        if ip["precio"] < sp["final"]:
-            dif = sp["final"] - ip["precio"]
-            gana = (f'<p class="pr-gana-texto">Lo más barato hoy: <strong>{euros(ip["precio"])}</strong> en Instant Gaming '
-                    f'(clave de {esc(tienda_ig(j["ig"]))}), {euros(dif)} menos que en Steam.</p>'
-                    f'<a class="boton boton-principal" href="{esc(ig_url)}" target="_blank" rel="sponsored nofollow noopener">Comprar en Instant Gaming por {euros(ip["precio"])} ↗</a>'
+    # quién gana: de las que no cobran comisión aparte, la más barata (en empate, Steam); la reventa, solo con margen
+    if con_steam:
+        precio, donde, enlace, plataforma = sp["final"], "Steam", steam_url, None
+        if ip and ip["precio"] < precio:
+            precio, donde, enlace, plataforma = ip["precio"], "Instant Gaming", ig_url, tienda_ig(j["ig"])
+        if lo and lo["precio"] < precio:
+            precio, donde, enlace, plataforma = lo["precio"], "Loaded", lo["enlace"], "Steam"
+        rel = "noopener noreferrer" if donde == "Steam" else "sponsored nofollow noopener"
+        if en and con_comision(en["precio"]) < precio:
+            gana = (f'<p class="pr-gana-texto">Lo más barato hoy: <strong>desde {euros(en["precio"])}</strong> en Eneba, '
+                    'una clave de Steam de reventa. Al pagar se suma una comisión que no está incluida: mira el total antes de comprar.</p>'
+                    f'<a class="boton boton-principal" href="{esc(en["enlace"])}" target="_blank" rel="sponsored nofollow noopener">Ver en Eneba ↗</a>'
+                    '<span class="marca-afiliado">Enlace de afiliado</span>'
+                    f'<p>Si prefieres no comprar en reventa: <a href="{esc(enlace)}" target="_blank" rel="{rel}">{euros(precio)} en {donde}</a>.</p>')
+        elif donde != "Steam":
+            gana = (f'<p class="pr-gana-texto">Lo más barato hoy: <strong>{euros(precio)}</strong> en {donde} '
+                    f'(clave de {esc(plataforma)}), {euros(sp["final"] - precio)} menos que en Steam.</p>'
+                    f'<a class="boton boton-principal" href="{esc(enlace)}" target="_blank" rel="{rel}">Comprar en {donde} por {euros(precio)} ↗</a>'
                     '<span class="marca-afiliado">Enlace de afiliado</span>')
-        else:
+        elif ip or lo or en:
+            aviso = " La reventa, con su comisión de pago, no mejora claramente ese precio." if en else " Hoy no compensa comprar la clave."
             gana = (f'<p class="pr-gana-texto">Lo más barato hoy: <strong>{euros(sp["final"])}</strong> en Steam, '
-                    'la tienda oficial. Hoy no compensa comprar la clave.</p>'
+                    f'la tienda oficial.{aviso}</p>'
                     f'<a class="boton boton-principal" href="{steam_url}" target="_blank" rel="noopener noreferrer">Ver en Steam por {euros(sp["final"])} ↗</a>')
-    elif sp and not sp.get("gratis"):
-        gana = (f'<p class="pr-gana-texto">Precio de hoy en Steam: <strong>{euros(sp["final"])}</strong>'
-                + (f' (rebajado un {sp["desc"]} %)' if sp["desc"] else "") + ".</p>"
-                f'<a class="boton boton-principal" href="{steam_url}" target="_blank" rel="noopener noreferrer">Ver en Steam ↗</a>')
+        else:
+            gana = (f'<p class="pr-gana-texto">Precio de hoy en Steam: <strong>{euros(sp["final"])}</strong>'
+                    + (f' (rebajado un {sp["desc"]} %)' if sp["desc"] else "") + ".</p>"
+                    f'<a class="boton boton-principal" href="{steam_url}" target="_blank" rel="noopener noreferrer">Ver en Steam ↗</a>')
     else:
         gana = '<p class="pr-gana-texto">Hoy no hemos podido comprobar el precio. Míralo en la tienda con los botones de abajo.</p>'
 
@@ -376,11 +470,13 @@ def pagina_juego(j, g, h, hoy):
     juicio = []
     ms, mi = historial.minimo(h, j["id"], "steam"), historial.minimo(h, j["id"], "ig")
     desde_st, desde_ig = historial.desde(h, j["id"], "steam"), historial.desde(h, j["id"], "ig")
-    mom = momento(sp, ip, ms, hoy, bool(desde_st and desde_st < hoy))
+    clave = clave_barata(ip, lo)
+    mom = momento(sp, clave, ms, hoy, bool(desde_st and desde_st < hoy))
     momento_html = f'<p class="pr-momento"><strong>{mom[0]}.</strong> {mom[1]}</p>\n      ' if mom else ""
     minimos = [m for m in (ms and (ms[0], ms[1], "Steam"), mi and (mi[0], mi[1], "Instant Gaming")) if m]
     m0 = min(minimos) if minimos else None
-    nota_min = f"Lo más barato que lo hemos visto: <strong>{euros(m0[0])}</strong> en {m0[2]}, el {fecha_corta(m0[1])}. " if m0 else ""
+    visto = "Lo más barato de la gráfica" if lo or en else "Lo más barato que lo hemos visto"  # la gráfica solo lleva Steam e IG
+    nota_min = f"{visto}: <strong>{euros(m0[0])}</strong> en {m0[2]}, el {fecha_corta(m0[1])}. " if m0 else ""
     if sp and not sp.get("gratis"):
         if ms and ms[0] < sp["final"]:
             juicio.append(f"En Steam lo hemos visto más barato: <strong>{euros(ms[0])}</strong> el {fecha_corta(ms[1])}.")
@@ -403,8 +499,8 @@ def pagina_juego(j, g, h, hoy):
     partes = []
     if sp and not sp.get("gratis"):
         partes.append(f"Steam {euros(sp['final'])}" + (f" (-{sp['desc']} %)" if sp["desc"] else ""))
-    if ip:
-        partes.append(f"clave desde {euros(ip['precio'])}")
+    if clave:
+        partes.append(f"clave desde {euros(clave['precio'])}")
     desc = f"Precio de {nombre} para PC hoy" + (": " + " y ".join(partes) if partes else "") + \
         ". Comparamos cada día y te decimos si es buen momento para comprarlo."
     if len(desc) > 160:
@@ -425,6 +521,15 @@ def pagina_juego(j, g, h, hoy):
                                         "lowPrice": f"{min(ofertas) / 100:.2f}", "highPrice": f"{max(ofertas) / 100:.2f}",
                                         "offerCount": len(ofertas)}})
 
+    tiendas = ["Steam"] + (["Instant Gaming"] if ig_url else []) + (["Loaded"] if lo else []) + (["Eneba"] if en else [])
+    verbo = "Comparamos" if len(tiendas) > 1 else "Miramos"
+    nota_tabla = "Precios en euros con IVA para España. La clave se activa en la plataforma que pone debajo de cada tienda."
+    reventa = ""
+    if en:
+        nota_tabla += " En Eneba, al pagar se suma una comisión que no está incluida."
+        reventa = ("\n        <li><strong>En reventa</strong> (Eneba) la clave la vende un tercero: antes de pagar, "
+                   "mira la valoración del vendedor y el total con la comisión.</li>")
+
     cab, pie, *_ = COMUN
     return f"""{cabeza(titulo, desc, url, og, ld, '  <script src="/js/mi-lista.js" defer></script>' + chr(10) + '  <script src="/js/historial.js" defer></script>' + chr(10))}{cab}<main class="contenedor pagina-categoria ficha-requisitos ficha-precios">
     <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <a href="/precios/">Precios</a> › <span>{esc(nombre)}</span></nav>
@@ -432,7 +537,7 @@ def pagina_juego(j, g, h, hoy):
       <img class="ficha-portada" src="{img}" alt="{esc(nombre)}" width="460" height="215">
       <div>
         <h1 class="titulo-categoria">Precio de {esc(nombre)} en PC: ¿dónde es más barato hoy?</h1>
-        <p class="intro-categoria">Comparamos <strong>cada mañana</strong> el precio de {esc(nombre)} en Steam y en Instant Gaming, y guardamos el histórico para decirte si es buen momento para comprarlo.</p>
+        <p class="intro-categoria">{verbo} <strong>cada mañana</strong> el precio de {esc(nombre)} {lista_tiendas(tiendas)}, y guardamos el histórico para decirte si es buen momento para comprarlo.</p>
         <p class="pr-fecha">Precios comprobados el {cuando} a las {hora}. Pueden cambiar en cualquier momento.</p>
       </div>
     </div>
@@ -445,13 +550,13 @@ def pagina_juego(j, g, h, hoy):
 {avisos.bloque_juego(j)}
     <section class="ficha-bloque" aria-labelledby="titulo-tabla">
       <h2 class="titulo-seccion" id="titulo-tabla">Precios de hoy</h2>
-      <div class="tabla-scroll"><table class="pr-tabla">
+      <div class="tabla-scroll"><table class="pr-tabla pr-hoy">
         <thead><tr><th>Tienda</th><th>Precio hoy</th><th>Precio normal</th><th>Rebaja</th><th></th></tr></thead>
         <tbody>
 {chr(10).join(filas)}
         </tbody>
       </table></div>
-      <p class="lm-nota">Precios en euros con IVA para España. La clave se activa en la plataforma que pone entre paréntesis.</p>
+      <p class="lm-nota">{nota_tabla}</p>
     </section>
 
     {historial.seccion(h, j["id"], nombre, hoy, nota_min)}
@@ -466,7 +571,7 @@ def pagina_juego(j, g, h, hoy):
       <h2 class="titulo-seccion" id="titulo-clave">¿Steam o clave? Qué cambia</h2>
       <ul>
         <li><strong>En Steam</strong> pagas a la tienda oficial y tienes su política de devoluciones: si lo has jugado menos de 2 horas y lo compraste hace menos de 14 días, puedes pedir el reembolso. <a href="/articulos/devoluciones-steam.html">Cómo devolver un juego en Steam</a>.</li>
-        <li><strong>Con una clave</strong> pagas menos muchas veces, pero la devolución depende de la tienda donde la compras, no de Steam. Una vez activada, el juego queda en tu biblioteca igual que si lo compraras en Steam.</li>
+        <li><strong>Con una clave</strong> pagas menos muchas veces, pero la devolución depende de la tienda donde la compras, no de Steam. Una vez activada, el juego queda en tu biblioteca igual que si lo compraras en Steam.</li>{reventa}
         <li>Antes de comprar, mira si tu PC lo mueve: <a href="{esc(j["ficha"])}">requisitos de {esc(nombre)}</a>.</li>
       </ul>
     </section>
@@ -488,18 +593,19 @@ def pagina_indice(juegos, datos, hoy):
         sp, ip = vigente(g, hoy)
         if not sp or sp.get("gratis"):
             continue
-        mejor = min([sp["final"]] + ([ip["precio"]] if ip else []))
+        clave = clave_barata(ip, vigente_claves(g, hoy)[0])  # la reventa no cuenta: falta su comisión
+        mejor = min([sp["final"]] + ([clave["precio"]] if clave else []))
         desc = round(100 - mejor * 100 / sp["inicial"]) if sp["inicial"] else 0
-        orden.append((-desc, j["nombre"].lower(), j, sp, ip, mejor, desc))
+        orden.append((-desc, j["nombre"].lower(), j, sp, clave, mejor, desc))
     orden.sort(key=lambda x: (x[0], x[1]))
-    for _, _, j, sp, ip, mejor, desc in orden:
+    for _, _, j, sp, clave, mejor, desc in orden:
         img, _ = portada(j)
         cat = "rebajado" if sp["desc"] else "normal"
         plat = "barato" if mejor < 1000 else ("medio" if mejor < 3000 else "caro")
         busca = re.sub(r"[^a-z0-9 ]", " ", j["nombre"].lower().translate(str.maketrans("áéíóúüñ", "aeiouun")))
         linea = f"Steam: {euros(sp['final'])}" + (f" (-{sp['desc']} %)" if sp["desc"] else "")
-        if ip:
-            linea += f". Clave: {euros(ip['precio'])}"
+        if clave:
+            linea += f". Clave: {euros(clave['precio'])}"
         etq = f'<span class="etiqueta etq-ligero">-{desc} %</span>' if desc else '<span class="etiqueta etq-medio">Precio normal</span>'
         tarjetas.append(f"""        <div class="tarjeta tarjeta-ficha" data-cat="{cat}" data-plat="{plat}" data-busca="{esc(busca)}">
           <a href="/precios/{j["id"]}/"><img src="{img}" alt="{esc(j["nombre"])}" width="460" height="215" loading="lazy"></a>
@@ -511,7 +617,7 @@ def pagina_indice(juegos, datos, hoy):
         </div>""")
     n = len(tarjetas)
     titulo = "Precios de juegos de PC hoy: Steam o clave, ¿dónde es más barato?"
-    desc = f"Precio de hoy de {n} juegos de PC en Steam y en Instant Gaming, comparado cada mañana. Ordenados por rebaja, con el más barato de cada uno."
+    desc = f"Precio de hoy de {n} juegos de PC en Steam y en tiendas de claves, comparado cada mañana. Ordenados por rebaja, con el más barato de cada uno."
     url = WEB + "/precios/"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": titulo, "description": desc, "url": url, "inLanguage": "es-ES", "dateModified": hoy},
@@ -523,7 +629,7 @@ def pagina_indice(juegos, datos, hoy):
     return f"""{cabeza(titulo, desc, url, WEB + "/img/juegos/ofertas/1091500.jpg", ld, '  <script src="/js/soluciones.js" defer></script>' + chr(10))}{cab}<main class="contenedor pagina-categoria">
     <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <span>Precios de juegos de PC</span></nav>
     <h1 class="titulo-categoria">Precios de juegos de PC hoy</h1>
-    <p class="intro-categoria">El precio de <strong>{n} juegos</strong> en Steam y en Instant Gaming, comprobado cada mañana. Arriba, los que más han bajado. Entra en un juego para ver dónde es más barato y si es buen momento para comprarlo. Pulsa <strong>«Avísame cuando baje»</strong> y lo verás en <a href="/mi-lista/">tu lista</a>.</p>
+    <p class="intro-categoria">El precio de <strong>{n} juegos</strong> en Steam y en tiendas de claves, comprobado cada mañana. Arriba, los que más han bajado. Entra en un juego para ver dónde es más barato y si es buen momento para comprarlo. Pulsa <strong>«Avísame cuando baje»</strong> y lo verás en <a href="/mi-lista/">tu lista</a>.</p>
     <p class="pr-fecha">Precios comprobados el {esc(fecha_larga(datos["actualizado"]))} a las {hora}.</p>
     <section class="bloque-articulos" aria-labelledby="lista-precios">
       <h2 class="titulo-seccion" id="lista-precios">Todos los juegos</h2>
@@ -619,6 +725,10 @@ def main():
     hoy = dt.datetime.now(MADRID).date().isoformat()
     if not sin_red:
         actualizar(juegos, datos, h, hoy)
+        try:
+            actualizar_claves(juegos, datos, hoy)
+        except Exception as e:  # un catálogo roto no puede dejar la web sin los precios de Steam e Instant Gaming
+            print("Loaded y Eneba:", type(e).__name__, e)
     datos["desde"] = datos.get("desde") or hoy
     datos_globales = datos
     COMUN = trozos_comunes()
