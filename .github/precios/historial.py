@@ -73,6 +73,22 @@ def desde(h, juego, tienda=None):
     return min(fs) if fs else None
 
 
+def ultimo_cambio(h, juego):
+    """Último día en que cambió algún precio de este juego (Steam o Instant Gaming), o None."""
+    fs = [pts[-1][0] for pts in h["juegos"].get(juego, {}).values() if pts]
+    return max(fs) if fs else None
+
+
+def recorrido(h, juego, tienda, hoy):
+    """Lo que ha hecho el precio desde que lo medimos: {"desde", "dias", "cambios": [(día, de, a)]}, o None si no hay nada.
+    Los días sin precio (sin stock o sin lectura) no cuentan como cambio."""
+    pts = [(f, p) for f, p in h["juegos"].get(juego, {}).get(tienda, []) if p is not None]
+    if not pts:
+        return None
+    cambios = [(b[0], a[1], b[1]) for a, b in zip(pts, pts[1:]) if a[1] != b[1]]
+    return {"desde": pts[0][0], "dias": (dia(hoy) - dia(pts[0][0])).days, "inicio": pts[0][1], "cambios": cambios}
+
+
 # ---------------------------------------------------------------- gráfica
 def tramos(pts, fin):
     """[(día inicio, día fin, precio)] sin huecos inventados."""
@@ -163,6 +179,7 @@ def seccion(h, juego, nombre, fin, nota_minimo=""):
             v = [p for ff, p in g[k] if ff <= f]
             celdas += f"<td>{euros(v[-1]) if v and v[-1] is not None else '—'}</td>"
         filas.append(f"<tr><th scope=\"row\">{corta(f, True)}</th>{celdas}</tr>")
+    corte = " Si la línea se corta, ese día no había stock o no pudimos comprobarlo." if any(p is None for k, _, _, _ in series for _, p in g[k]) else ""
     cols = "".join(f'<th scope="col">{r}</th>' for _, r, _, _ in series)
     return f"""{cab}<ul class="hp-leyenda">{leyenda}</ul>
       <div class="hp-caja" data-hist="{html.escape(json.dumps(datos, ensure_ascii=False, separators=(',', ':')))}">
@@ -170,7 +187,7 @@ def seccion(h, juego, nombre, fin, nota_minimo=""):
         {_svg(series, ini, fin, marcas, 350, 240, "hp-estrecha", aria)}
         <div class="hp-aviso" hidden></div>
       </div>
-      <p class="lm-nota">{nota_minimo}Guardamos el precio cada mañana desde el {corta(ini, True)}. Si la línea se corta, ese día no había stock o no pudimos comprobarlo.</p>
+      <p class="lm-nota">{nota_minimo}Guardamos el precio cada mañana desde el {corta(ini, True)}.{corte}</p>
       <details class="hp-tabla"><summary>Ver los cambios de precio en una tabla</summary>
         <div class="tabla-scroll"><table class="pr-tabla"><thead><tr><th scope="col">Desde el</th>{cols}</tr></thead><tbody>{"".join(filas)}</tbody></table></div>
       </details>

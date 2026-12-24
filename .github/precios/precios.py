@@ -22,11 +22,13 @@ import json
 import os
 import re
 import sys
+import statistics
 import time
 import urllib.request
 import urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # también cuando lo carga intenciones/generar.py
+import comparar
 import historial
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "boletin"))
 import avisos  # formularios de avisos por correo (apagados mientras boletin/config.json no tenga «usuario»)
@@ -40,6 +42,10 @@ IGR = "?igr=gamer-deb35d"
 UA = "Mozilla/5.0 (compatible; ChollosGamerPrecios/1.0; +https://chollosgamer.es/como-comprobamos-los-precios.html)"
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
          "septiembre", "octubre", "noviembre", "diciembre"]
+# Último cambio de plantilla de las fichas de precios. Subirla SOLO al cambiar de verdad su contenido: es la fecha mínima
+# que llevan en el sitemap (la del día, aunque no cambie nada, hace que Google deje de fiarse de ella).
+REVISION = "2026-12-24"
+MAX_TITULO = 65
 MAX_DIAS_IG = 3  # un precio de IG más viejo que esto no se enseña
 # Loaded y Eneba salen de sus catálogos de afiliados (.github/motor/tiendas.py).
 MAX_DIAS_CLAVES = 1     # el de hoy o el de ayer: si el catálogo falla dos días, deja de enseñarse
@@ -301,14 +307,12 @@ def eventos_steam():
     return [e for e in json.loads(m.group(1)) if not e.get("s")] if m else []
 
 
-def texto_rebajas(hoy, rebajado):
+def texto_rebajas(hoy):
     for e in eventos_steam():
         if e["i"] <= hoy <= e["f"]:
-            return (f"Ahora mismo están las <strong>{esc(e['n'])}</strong>, hasta el {fecha_corta(e['f'])}. "
-                    "Es cuando más juegos bajan a la vez.")
+            return f"Las <strong>{esc(e['n'])}</strong> acaban el {fecha_corta(e['f'])}."
         if e["i"] > hoy:
-            return (f"Las próximas grandes rebajas son las <strong>{esc(e['n'])}</strong>: del {fecha_corta(e['i'])} "
-                    f"al {fecha_corta(e['f'])}." + ("" if rebajado else " Hoy no está rebajado: si no tienes prisa, puede merecer la pena esperar."))
+            return f"Próximas grandes rebajas: <strong>{esc(e['n'])}</strong>, del {fecha_corta(e['i'])} al {fecha_corta(e['f'])}."
     return "Steam hace grandes rebajas en invierno, primavera, verano y otoño."
 
 
@@ -376,22 +380,138 @@ def momento(sp, ip, ms, hoy, con_historial):
     return ("Mejor esperar si no tienes prisa", "Hoy está a precio normal, sin rebaja en Steam.")
 
 
-OFFSETS_REL = (1, 13, 41, 97)
-TODOS = []   # lista de juegos (se rellena en main) para el bloque «Juegos parecidos»
+TODOS = []      # juegos con página de precios (se rellena en main)
+MERCADO = {}    # id -> precios de hoy de cada juego (ver mercado)
 
 
-def relacionados(j):
-    """6 enlaces distintos por ficha (reparto circular: cada ficha recibe enlaces de otras)."""
-    ids = [x["id"] for x in TODOS]
-    if j["id"] not in ids:
+def mercado(juegos, datos, hoy):
+    """{id: {"nombre", "sp", "clave", "mejor", "desc"}} de los juegos con precio de hoy, para comparar unos con otros."""
+    out = {}
+    for j in juegos:
+        g = datos["juegos"].get(j["id"], {})
+        sp, ip = vigente(g, hoy)
+        if not sp or sp.get("gratis") or not sp.get("inicial"):
+            continue
+        clave = clave_barata(ip, vigente_claves(g, hoy)[0])
+        mejor = min([sp["final"]] + ([clave["precio"]] if clave else []))
+        out[j["id"]] = {"nombre": j["nombre"], "sp": sp, "clave": clave, "mejor": mejor,
+                        "desc": max(0, round(100 - mejor * 100 / sp["inicial"]))}
+    return out
+
+
+def frases_recorrido(h, juego, hoy):
+    """Qué ha hecho el precio desde que lo medimos, tienda por tienda. Sin cambios, solo se dice si llevamos una semana mirando."""
+    out = []
+    for tienda, rotulo in (("steam", "Steam"), ("ig", "Instant Gaming")):
+        r = historial.recorrido(h, juego, tienda, hoy)
+        if not r:
+            continue
+        if r["cambios"]:
+            f, de, a = r["cambios"][-1]
+            veces = len(r["cambios"])
+            t = f"<strong>En {rotulo}</strong> {'bajó' if a < de else 'subió'} de {euros(de)} a {euros(a)} el {fecha_corta(f)}"
+            if veces > 1:
+                t += f". Es su {veces}.º cambio desde el {fecha_corta(r['desde'])}, cuando costaba {euros(r['inicio'])}"
+            out.append(t + ".")
+        elif r["dias"] >= 7:
+            out.append(f"<strong>En {rotulo}</strong> no se ha movido de {euros(r['inicio'])} en los {r['dias']} días que llevamos mirándolo.")
+    return out
+
+
+def frases_mercado(juego):
+    """Cómo queda el precio de hoy frente al de los demás juegos que vigilamos."""
+    x = MERCADO.get(juego)
+    if not x or len(MERCADO) < 100:
+        return []
+    out, sp = [], x["sp"]
+    rebajas = [y["sp"]["desc"] for y in MERCADO.values() if y["sp"]["desc"]]
+    if sp["desc"] and len(rebajas) >= 30:
+        mas, tipica = sum(d > sp["desc"] for d in rebajas), round(statistics.median(rebajas))
+        if mas <= len(rebajas) * .15:
+            out.append(f"Su -{sp['desc']} % es de las mayores rebajas de Steam hoy: " + (f"solo {mas} de los {len(rebajas)} juegos rebajados que vigilamos "
+                       f"{'baja' if mas == 1 else 'bajan'} más." if mas else f"ninguno de los {len(rebajas)} juegos rebajados que vigilamos baja más."))
+        elif sp["desc"] <= tipica - 10:
+            out.append(f"La rebaja típica de hoy en Steam es del {tipica} %: {mas} juegos de los que vigilamos bajan más que este.")
+        elif sp["desc"] >= tipica + 10:
+            out.append(f"Su -{sp['desc']} % mejora la rebaja típica de hoy en Steam, que es del {tipica} %.")
+    elif not sp["desc"] and len(rebajas) >= len(MERCADO) * .5:
+        out.append(f"Es de los pocos sin rebaja: hoy la tienen en Steam {len(rebajas)} de los {len(MERCADO)} juegos que vigilamos.")
+
+    t = comparar.genero(juego)
+    grupo = [MERCADO[k]["mejor"] for k in comparar.grupos().get(t, ()) if k in MERCADO and k != juego]
+    if t and len(grupo) >= comparar.MIN_GRUPO:
+        de, caros = comparar.GENEROS[t], sum(p > x["mejor"] for p in grupo)
+        if caros >= len(grupo) * .65:
+            out.append(f"Está entre los baratos de su género: {caros} de los otros {len(grupo)} juegos {de} cuestan hoy más.")
+        elif caros <= len(grupo) * .25:
+            out.append(f"Está entre los caros de su género: solo {caros} de los otros {len(grupo)} juegos {de} cuestan hoy más." if caros
+                       else f"Es el más caro hoy de los {len(grupo) + 1} juegos {de} que vigilamos.")
+        else:
+            out.append(f"El precio típico hoy de los juegos {de} es {euros(statistics.median(grupo))}: este está {'por encima' if x['mejor'] > statistics.median(grupo) else 'por debajo'}.")
+
+    if x["clave"]:
+        ahorro = sp["final"] - x["clave"]["precio"]
+        ahorros = [y["sp"]["final"] - y["clave"]["precio"] for y in MERCADO.values() if y["clave"]]
+        mejores = sum(a > ahorro for a in ahorros)
+        if ahorro >= 300 and mejores <= len(ahorros) * .2:
+            out.append(f"Es de los juegos en los que más se nota comprar la clave: te ahorras {euros(ahorro)} frente a Steam"
+                       + (f", y solo {mejores} de los {len(ahorros)} con clave ahorran más." if mejores else ", más que en ningún otro."))
+        elif ahorro < 0:
+            out.append(f"Aquí la clave no compensa: cuesta {euros(-ahorro)} más que en Steam. Pasa hoy en {sum(a < 0 for a in ahorros)} de los {len(ahorros)} juegos con clave.")
+    return out
+
+
+def frase_pc(j):
+    """Qué PC necesita, con enlace a su ficha de requisitos."""
+    x = comparar.juegos().get(j["id"])
+    enlace = f'<a href="{esc(j["ficha"])}">requisitos de {esc(j["nombre"])}</a>'
+    if not x:
+        return f"Antes de comprar, mira si tu PC lo mueve: {enlace}."
+    n = comparar.nivel_ficha
+    altas = [g for g, clave, _ in sorted(comparar.GRAFICAS, key=lambda g: comparar.puntos()[g[1]]) if n(x, comparar.puntos()[clave]) >= 3]
+    if len(altas) == len(comparar.GRAFICAS):
+        t = f"va en alto hasta con la {altas[0]}, la gráfica integrada de muchos portátiles"
+    elif altas:
+        t = f"para jugarlo en alto a 1080p, calcula desde una {altas[0]}"
+    else:
+        t = "es muy exigente: ninguna de las gráficas de nuestras comparativas lo mueve en alto"
+    minimo = esc(comparar.minimo(x))
+    return f"<strong>Tu PC:</strong> pide como mínimo {minimo} y {comparar.gb(x['min']['ram'])} de RAM; {t}. Compruébalo en los {enlace}."
+
+
+def parecidos(j):
+    """Tabla con juegos del mismo tipo y su precio de hoy. Si hay bastantes más baratos, solo esos."""
+    x = MERCADO.get(j["id"])
+    todos = [k for k in comparar.parecidos(j["id"]) if k in MERCADO] if x else []
+    if len(todos) < 3:
         return ""
-    i, n, res = ids.index(j["id"]), len(ids), []
-    for o in OFFSETS_REL:
-        for k in ((i + o) % n, (i - o) % n):
-            if k != i and k not in res and len(res) < 6:
-                res.append(k)
-    lis = "".join(f'<li><a href="/precios/{TODOS[k]["id"]}/">Precio de {esc(TODOS[k]["nombre"])}</a></li>' for k in res)
-    return f'<section class="ficha-bloque"><h2 class="titulo-seccion">Otros juegos que vigilamos</h2><ul>{lis}</ul></section>'
+    baratos = [k for k in todos if MERCADO[k]["mejor"] <= x["mejor"] * .8]
+    if len(baratos) >= 4:
+        sel, titulo = comparar.elegir(baratos, 6), f"Parecidos a {esc(j['nombre'])} por menos dinero"
+    else:
+        sel, titulo = comparar.elegir(todos, 6), f"Juegos parecidos a {esc(j['nombre'])}, a precio de hoy"
+    este, filas = comparar.juegos()[j["id"]], ""
+    for k in sel:
+        y = MERCADO[k]
+        rebaja = f' <span class="pr-desc">-{y["desc"]} %</span>' if y["desc"] else ""
+        filas += (f'<tr><th scope="row"><a href="/precios/{k}/">{esc(y["nombre"])}</a></th><td>{euros(y["mejor"])}{rebaja}</td>'
+                  f"<td>{comparar.frente(este, comparar.juegos()[k])}</td></tr>")
+    comun = comparar.en_comun(j["id"], sel)
+    intro = f"<p>Tienen en común: {comun}.</p>\n      " if comun else ""
+    return f"""
+    <section class="ficha-bloque" aria-labelledby="titulo-parecidos">
+      <h2 class="titulo-seccion" id="titulo-parecidos">{titulo}</h2>
+      {intro}<div class="tabla-scroll"><table class="tabla-comparar"><thead><tr><th scope="col">Juego</th><th scope="col">Desde</th><th scope="col">PC</th></tr></thead><tbody>{filas}</tbody></table></div>
+      <p class="pr-enlaces"><a class="lm-enlace" href="/precios/">Precios de todos los juegos</a></p>
+    </section>"""
+
+
+def titulo_ficha(nombre):
+    """Título de hasta 65 caracteres sin cortar palabras."""
+    for t in (f"Precio de {nombre} en PC hoy: dónde es más barato", f"Precio de {nombre} en PC hoy", f"Precio de {nombre} hoy", f"Precio de {nombre}"):
+        if len(t) <= MAX_TITULO:
+            return t
+    return t[:MAX_TITULO].rsplit(" ", 1)[0].rstrip(" ,:;-–|&") + "…"
 
 
 def lista_tiendas(tiendas):
@@ -399,6 +519,11 @@ def lista_tiendas(tiendas):
     if len(tiendas) < 3:
         return "en " + " y en ".join(tiendas)
     return "en " + ", ".join(tiendas[:-1]) + " y " + tiendas[-1]
+
+
+def modificada(h, juego):
+    """Fecha que lleva la ficha en el sitemap: la del último cambio de precio, no la del día."""
+    return max(REVISION, historial.ultimo_cambio(h, juego) or REVISION)
 
 
 def pagina_juego(j, g, h, hoy):
@@ -477,10 +602,9 @@ def pagina_juego(j, g, h, hoy):
     else:
         gana = '<p class="pr-gana-texto">Hoy no hemos podido comprobar el precio. Míralo en la tienda con los botones de abajo.</p>'
 
-    # ¿es buen precio?
-    juicio = []
+    # ¿es buen momento? El consejo va en grande; debajo, los datos que lo explican
     ms, mi = historial.minimo(h, j["id"], "steam"), historial.minimo(h, j["id"], "ig")
-    desde_st, desde_ig = historial.desde(h, j["id"], "steam"), historial.desde(h, j["id"], "ig")
+    desde_st = historial.desde(h, j["id"], "steam")
     clave = clave_barata(ip, lo)
     mom = momento(sp, clave, ms, hoy, bool(desde_st and desde_st < hoy))
     momento_html = f'<p class="pr-momento"><strong>{mom[0]}.</strong> {mom[1]}</p>\n      ' if mom else ""
@@ -488,25 +612,10 @@ def pagina_juego(j, g, h, hoy):
     m0 = min(minimos) if minimos else None
     visto = "Lo más barato de la gráfica" if lo or en else "Lo más barato que lo hemos visto"  # la gráfica solo lleva Steam e IG
     nota_min = f"{visto}: <strong>{euros(m0[0])}</strong> en {m0[2]}, el {fecha_corta(m0[1])}. " if m0 else ""
-    if sp and not sp.get("gratis"):
-        if ms and ms[0] < sp["final"]:
-            juicio.append(f"En Steam lo hemos visto más barato: <strong>{euros(ms[0])}</strong> el {fecha_corta(ms[1])}.")
-        elif sp["desc"] and desde_st and desde_st < hoy:
-            juicio.append(f"En Steam está al precio más bajo que hemos visto desde que lo seguimos ({fecha_corta(desde_st)}).")
-        elif not sp["desc"]:
-            juicio.append("En Steam está a su precio normal, sin rebaja.")
-    if ip:
-        if mi and mi[0] < ip["precio"]:
-            juicio.append(f"En Instant Gaming lo hemos visto a <strong>{euros(mi[0])}</strong> el {fecha_corta(mi[1])}.")
-        elif desde_ig and desde_ig < hoy:
-            juicio.append(f"En Instant Gaming está al precio más bajo que hemos visto desde el {fecha_corta(desde_ig)}.")
-    juicio_html = " ".join(juicio) or "Acabamos de empezar a seguir este juego: aún no tenemos precios guardados con los que compararlo."
+    datos_html = "".join(f"<li>{f}</li>" for f in frases_recorrido(h, j["id"], hoy) + frases_mercado(j["id"]))
+    datos_html = f"<ul>{datos_html}</ul>\n      " if datos_html else ""
 
-    titulo = f"Precio de {nombre} en PC hoy: dónde es más barato"
-    if len(titulo) > 65:
-        titulo = f"Precio de {nombre} en PC hoy"
-    if len(titulo) > 65:
-        titulo = f"{nombre}: precio hoy"[:65]
+    titulo = titulo_ficha(nombre)
     partes = []
     if sp and not sp.get("gratis"):
         partes.append(f"Steam {euros(sp['final'])}" + (f" (-{sp['desc']} %)" if sp["desc"] else ""))
@@ -521,17 +630,20 @@ def pagina_juego(j, g, h, hoy):
 
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": titulo, "description": desc, "url": url, "inLanguage": "es-ES",
-         "dateModified": hoy, "isPartOf": {"@type": "WebSite", "name": "ChollosGamer", "url": WEB + "/"}},
+         "dateModified": modificada(h, j["id"]), "isPartOf": {"@type": "WebSite", "name": "ChollosGamer", "url": WEB + "/"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Inicio", "item": WEB + "/"},
             {"@type": "ListItem", "position": 2, "name": "Precios de juegos de PC", "item": WEB + "/precios/"},
             {"@type": "ListItem", "position": 3, "name": f"Precio de {nombre}", "item": url}]}]}
     if ofertas:
-        ld["@graph"].append({"@type": "Product", "name": f"{nombre} (PC)", "image": og, "category": "Videojuegos",
+        ld["@graph"].append({"@type": "Product", "name": f"{nombre} (PC)", "image": og, "url": url, "description": desc, "category": "Videojuegos",
                              "offers": {"@type": "AggregateOffer", "priceCurrency": "EUR",
                                         "lowPrice": f"{min(ofertas) / 100:.2f}", "highPrice": f"{max(ofertas) / 100:.2f}",
                                         "offerCount": len(ofertas)}})
 
+    devolucion = 'en Steam tienes 14 días si has jugado <a href="/articulos/devoluciones-steam.html">menos de 2 horas</a>.'
+    if ig_url or lo or en:
+        devolucion += " Con una clave depende de la tienda donde la compras."
     tiendas = ["Steam"] + (["Instant Gaming"] if ig_url else []) + (["Loaded"] if lo else []) + (["Eneba"] if en else [])
     verbo = "Comparamos" if len(tiendas) > 1 else "Miramos"
     nota_tabla = "Precios en euros con IVA para España. La clave se activa en la plataforma que pone debajo de cada tienda."
@@ -549,7 +661,7 @@ def pagina_juego(j, g, h, hoy):
       <img class="ficha-portada" src="{img}" alt="{esc(nombre)}" width="460" height="215">
       <div>
         <h1 class="titulo-categoria">Precio de {esc(nombre)} en PC: ¿dónde es más barato hoy?</h1>
-        <p class="intro-categoria">{verbo} <strong>cada mañana</strong> el precio de {esc(nombre)} {lista_tiendas(tiendas)}, y guardamos el histórico para decirte si es buen momento para comprarlo.</p>
+        <p class="intro-categoria">{verbo} <strong>cada mañana</strong> el precio de {esc(nombre)} {lista_tiendas(tiendas)}, con su histórico y si es buen momento para comprarlo.</p>
         <p class="pr-fecha">Precios comprobados el {cuando} a las {hora}. Pueden cambiar en cualquier momento.</p>
       </div>
     </div>
@@ -576,29 +688,22 @@ def pagina_juego(j, g, h, hoy):
 
     <section class="ficha-bloque lm-explica" aria-labelledby="titulo-bueno">
       <h2 class="titulo-seccion" id="titulo-bueno">¿Es buen momento para comprar {esc(nombre)}?</h2>
-      {momento_html}<p>{juicio_html}</p>
-      <p>{texto_rebajas(hoy, bool(sp and sp.get("desc")))} <a href="/articulos/calendario-rebajas-steam.html">Ver el calendario de rebajas</a>.</p>
+      {momento_html}{datos_html}<p>{texto_rebajas(hoy)} <a href="/articulos/calendario-rebajas-steam.html">Calendario de rebajas</a>.</p>
     </section>
 
-    <section class="ficha-bloque lm-explica" aria-labelledby="titulo-clave">
-      <h2 class="titulo-seccion" id="titulo-clave">¿Steam o clave? Qué cambia</h2>
+    <section class="ficha-bloque lm-explica" aria-labelledby="titulo-antes">
+      <h2 class="titulo-seccion" id="titulo-antes">Antes de comprarlo</h2>
       <ul>
-        <li><strong>En Steam</strong> pagas a la tienda oficial y tienes su política de devoluciones: si lo has jugado menos de 2 horas y lo compraste hace menos de 14 días, puedes pedir el reembolso. <a href="/articulos/devoluciones-steam.html">Cómo devolver un juego en Steam</a>.</li>
-        <li><strong>Con una clave</strong> pagas menos muchas veces, pero la devolución depende de la tienda donde la compras, no de Steam. Una vez activada, el juego queda en tu biblioteca igual que si lo compraras en Steam.</li>{reventa}
-        <li>Antes de comprar, mira si tu PC lo mueve: <a href="{esc(j["ficha"])}">requisitos de {esc(nombre)}</a>.</li>
+        <li>{frase_pc(j)}</li>
+        <li><strong>Devolución:</strong> {devolucion}</li>{reventa}
       </ul>
     </section>
-
-    <section class="ficha-bloque" aria-labelledby="titulo-mas">
-      <h2 class="titulo-seccion" id="titulo-mas">Más para ahorrar</h2>
-      <p class="pr-enlaces"><a class="lm-enlace" href="/precios/">Precios de todos los juegos</a> <a class="lm-enlace" href="/pc/#ofertas">Ofertas de PC de esta semana</a> <a class="lm-enlace" href="/minimos-historicos/">Mínimos históricos</a></p>
-    </section>
-    {relacionados(j)}
+{parecidos(j)}
   </main>
 {pie}"""
 
 
-def pagina_indice(juegos, datos, hoy):
+def pagina_indice(juegos, datos, hoy, fecha):
     tarjetas = []
     orden = []
     for j in juegos:
@@ -633,7 +738,7 @@ def pagina_indice(juegos, datos, hoy):
     desc = f"Precio de hoy de {n} juegos de PC en Steam y en tiendas de claves, comparado cada mañana. Ordenados por rebaja, con el más barato de cada uno."
     url = WEB + "/precios/"
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "name": titulo, "description": desc, "url": url, "inLanguage": "es-ES", "dateModified": hoy},
+        {"@type": "CollectionPage", "name": titulo, "description": desc, "url": url, "inLanguage": "es-ES", "dateModified": fecha},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Inicio", "item": WEB + "/"},
             {"@type": "ListItem", "position": 2, "name": "Precios de juegos de PC", "item": url}]}]}
@@ -716,18 +821,16 @@ def enlazar_ficha(j):
     return True
 
 
-def sitemap(juegos, hoy):
+def sitemap(fechas):
+    """fechas: {dirección: fecha}. None = no ha cambiado: se deja la que tenía."""
     f = os.path.join(RAIZ, "sitemap.xml")
     t = open(f, encoding="utf-8").read()
-    urls = [WEB + "/precios/", WEB + "/mi-lista/"] + [f"{WEB}/precios/{j['id']}/" for j in juegos]
-    for u in urls:
-        linea = f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod></url>"
-        pat = re.compile(r"  <url><loc>" + re.escape(u) + r"</loc><lastmod>[^<]*</lastmod></url>")
-        if pat.search(t):
-            t = pat.sub(linea, t)
-        else:
-            t = t.replace("</urlset>", linea + "\n</urlset>")
+    viejas = dict(re.findall(r"<loc>([^<]*)</loc><lastmod>([^<]*)</lastmod>", t))
+    nuevas = {u: d or viejas.get(u) or REVISION for u, d in fechas.items()}
+    t = re.sub(r"(<loc>([^<]*)</loc><lastmod>)[^<]*", lambda m: m.group(1) + nuevas.get(m.group(2), viejas[m.group(2)]), t)
+    t = t.replace("</urlset>", "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in nuevas.items() if u not in viejas) + "</urlset>")
     open(f, "w", encoding="utf-8").write(t)
+    return viejas
 
 
 def main():
@@ -756,7 +859,10 @@ def main():
     def tiene_pagina(x):
         sp0 = datos["juegos"].get(x["id"], {}).get("steam")
         return bool(sp0) and not sp0.get("gratis")
+    comparar.comprobar()
     TODOS[:] = [x for x in juegos if tiene_pagina(x)]
+    MERCADO.clear()
+    MERCADO.update(mercado(TODOS, datos, hoy_datos))
     # Lista de nombres para el buscador de /buscar/ (los precios los lee del navegador en datos/precios.json)
     os.makedirs(os.path.join(RAIZ, "buscar"), exist_ok=True)
     with open(os.path.join(RAIZ, "buscar", "juegos.json"), "w", encoding="utf-8") as fh:
@@ -771,15 +877,16 @@ def main():
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(pagina_juego(j, g, h, hoy_datos))
         enlazar_ficha(j)
         con_pagina.append(j)
-    open(os.path.join(RAIZ, "precios", "index.html"), "w", encoding="utf-8").write(pagina_indice(juegos, datos, hoy_datos))
+    open(os.path.join(RAIZ, "precios", "index.html"), "w", encoding="utf-8").write(pagina_indice(juegos, datos, hoy_datos, max((modificada(h, x["id"]) for x in con_pagina), default=hoy_datos)))
     os.makedirs(os.path.join(RAIZ, "mi-lista"), exist_ok=True)
     open(os.path.join(RAIZ, "mi-lista", "index.html"), "w", encoding="utf-8").write(pagina_mi_lista())
     if avisos.activo():
         os.makedirs(os.path.join(RAIZ, "avisos"), exist_ok=True)
         open(os.path.join(RAIZ, "avisos", "index.html"), "w", encoding="utf-8").write(avisos.pagina_avisos(cabeza, COMUN))
     avisos.aplicar_legal()
-    sitemap(con_pagina, hoy_datos)
-    avisos.sitemap(hoy_datos)
+    fechas = {f"{WEB}/precios/{x['id']}/": modificada(h, x["id"]) for x in con_pagina}
+    viejas = sitemap({WEB + "/precios/": max(fechas.values(), default=hoy_datos), WEB + "/mi-lista/": None, **fechas})
+    avisos.sitemap(viejas.get(WEB + "/avisos/", hoy_datos))  # página fija: conserva su fecha
     print(f"Páginas de precios: {len(con_pagina)}")
 
 

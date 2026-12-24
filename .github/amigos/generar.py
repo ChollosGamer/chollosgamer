@@ -49,6 +49,7 @@ out = f'''{head}<title>{titulo}</title>
       <h2 class="titulo-seccion" id="titulo-ofertas">Ofertas multijugador de esta semana</h2>
       <p class="ofertas-intro"><strong>Cooperativo</strong>: juegas con tus amigos contra el juego. <strong>Online</strong>: partidas con otros jugadores por internet. <strong>Sofá</strong>: varios jugadores en la misma pantalla. Precio en la tienda oficial frente al más barato en Instant Gaming y tiendas de reventa; el <span class="sello-chollazo">Chollazo</span> solo sale cuando está en su mínimo histórico o con un 50 % de descuento o más. Mira siempre el total final antes de pagar. <a href="/como-comprobamos-los-precios.html">Cómo comprobamos los precios</a>.</p>
       <p class="ofertas-nota aviso-comision"><strong>Ojo con la reventa:</strong> las tiendas de claves suelen sumar una comisión de pago al final de la compra. Debajo de cada precio de reventa verás el total pagando con tarjeta.</p>
+      <small class="credito-imagen">Carátulas: Steam. Pertenecen a sus editoras.</small>
       <div class="rejilla-ofertas rejilla-alineada">
 {"".join(tarjetas).strip(chr(10))}
       </div>
@@ -57,6 +58,13 @@ out = f'''{head}<title>{titulo}</title>
     </section>
   {pie}'''
 out = out.replace('<link rel="stylesheet" href="../css/estilo.css">', '<link rel="stylesheet" href="../css/estilo.css">')
+# si las ofertas son las mismas, conserva la fecha que tenía (también en el sitemap)
+viejo = open("juegos-multijugador/index.html", encoding="utf8").read()
+rejilla = lambda t: t[t.index('<div class="rejilla-ofertas'):t.index('<p class="vacio-ofertas"')]
+fecha = re.search(r'"dateModified":"([^"]*)"', viejo)
+if fecha and rejilla(viejo) == rejilla(out):
+    out = out.replace(f'"dateModified":"{hoy}"', fecha.group(0))
+    hoy = fecha.group(1)
 open("juegos-multijugador/index.html", "w", encoding="utf8").write(out)
 # sitemap
 s = open("sitemap.xml", encoding="utf8").read()

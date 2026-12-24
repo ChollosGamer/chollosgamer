@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Genera 3 artículos a partir de los requisitos oficiales de js/lo-mueve-datos.js (RAM, disco).
-Uso (raíz del repo, con node): python3 .github/seo/articulos_datos.py
+Uso (raíz del repo): python3 .github/seo/articulos_datos.py
 Los datos son los que ya publican las fichas /requisitos/; si se añaden juegos, vuelve a ejecutarlo."""
-import json, subprocess, html, re, datetime
-J = json.loads(subprocess.check_output(["node", "-e", 'global.window={};eval(require("fs").readFileSync("js/lo-mueve-datos.js","utf8"));console.log(JSON.stringify(window.LO_MUEVE.juegos))'], text=True))
-HOY = "2026-12-19"; FECHA = "19 de diciembre de 2026"
+import json, html, os, re, sys, datetime
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "precios"))
+import comparar
+J = list(comparar.juegos().values())
+PUBLICADO = "2026-12-19"
+_d = datetime.date.today()
+MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+HOY, FECHA = _d.isoformat(), f"{_d.day} de {MESES[_d.month - 1]} de {_d.year}"
 e = lambda s: html.escape(s, quote=True)
 cab = open("articulos/juegos-pc-portatil-flojo.html", encoding="utf8").read()
 HEAD_NAV = cab[cab.index('<body>'):cab.index('<article')]
@@ -13,7 +18,7 @@ CSS_TABLA = ""
 
 def fila(g):
     gr = g["min"]["txt"][-1] if g["min"].get("txt") else "—"
-    return f'<tr><td><a href="{g["ficha"]}">{e(g["nombre"])}</a></td><td>{g["disco"]} GB</td><td>{g["min"]["ram"]} GB</td><td>{e(gr)}</td></tr>'
+    return f'<tr><td><a href="{g["ficha"]}">{e(g["nombre"])}</a></td><td>{comparar.gb(g["disco"]) if g["disco"] else "No lo indica"}</td><td>{comparar.gb(g["min"]["ram"])}</td><td>{e(gr)}</td></tr>'
 
 def tabla(lista):
     return ('<div class="tabla-scroll"><table class="tabla-comparar"><thead><tr><th>Juego</th><th>Disco</th><th>RAM mínima</th><th>Gráfica mínima (oficial)</th></tr></thead><tbody>'
@@ -22,7 +27,7 @@ def tabla(lista):
 def articulo(slug, titulo, desc, h1, intro, extra_antes, lista, extra_despues, faq):
     url = f"https://chollosgamer.es/articulos/{slug}.html"
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": titulo, "description": desc,
-          "image": "https://chollosgamer.es/img/compartir.png", "dateModified": HOY, "datePublished": HOY, "inLanguage": "es-ES",
+          "image": "https://chollosgamer.es/img/compartir.png", "dateModified": HOY, "datePublished": PUBLICADO, "inLanguage": "es-ES",
           "mainEntityOfPage": url, "author": {"@type": "Organization", "name": "ChollosGamer", "url": "https://chollosgamer.es/"},
           "publisher": {"@type": "Organization", "name": "ChollosGamer", "logo": {"@type": "ImageObject", "url": "https://chollosgamer.es/img/icono-180.png"}}}
     ldf = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
@@ -69,7 +74,7 @@ def articulo(slug, titulo, desc, h1, intro, extra_antes, lista, extra_despues, f
     {extra_despues}
     <h2>Preguntas frecuentes</h2>
     {faqh}
-    <p class="meta">Los datos son los requisitos que publica cada juego en su tienda oficial, comprobados el 9 y 10 de diciembre de 2026. Los requisitos pueden cambiar con los parches: pulsa en cada juego para ver su ficha completa y comprobar si tu PC lo mueve.</p>
+    <p class="meta">Los datos son los requisitos que publica cada juego en su tienda oficial, comprobados en diciembre de 2026. Los requisitos pueden cambiar con los parches: pulsa en cada juego para ver su ficha completa y comprobar si tu PC lo mueve.</p>
     <aside class="relacionados">
       <h2>Sigue leyendo</h2>
       <ul>
@@ -127,10 +132,19 @@ for slug, t, d in res:
 open("sitemap.xml", "w", encoding="utf8").write(s)
 # buscador
 b = json.load(open("buscar/indice.json", encoding="utf8"))
-have = {x["u"] for x in b}
+have = {x["u"]: x for x in b}
 for slug, t, d in res:
     u = f"/articulos/{slug}.html"
+    if u in have:
+        have[u].update(t=t, d=d)
     if u not in have:
         b.append({"t": t, "u": u, "d": d, "k": "Guía", "b": "juegos pc requisitos ram disco espacio gb"})
 json.dump(b, open("buscar/indice.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+# títulos en el índice de guías y en los enlaces de otras guías (llevan el número de juegos)
+for f in ("articulos/index.html", "articulos/como-saber-que-pc-tengo.html"):
+    a = open(f, encoding="utf8").read()
+    for slug, t, d in res:
+        a = re.sub(rf'(<a href="{slug}\.html">)[^<]+(</a>)', lambda m: m.group(1) + e(t) + m.group(2), a)
+        a = re.sub(rf'(/articulos/{slug}\.html","name":")[^"]*', lambda m: m.group(1) + t, a)
+    open(f, "w", encoding="utf8").write(a)
 print([r[0] for r in res], len(ram4), len(disco10), len(pesados))

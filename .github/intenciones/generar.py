@@ -338,6 +338,12 @@ def tarjeta(x, tienda=None):
         </div>"""
 
 
+def credito(sel):
+    """Crédito de las carátulas de la lista (casi todas salen de Steam; de alguna no consta la tienda)."""
+    de_steam = all("/ofertas/" in P.portada(x["j"])[0] for x in sel)
+    return "Carátulas: Steam. Pertenecen a sus editoras." if de_steam else "Carátulas: Steam y webs oficiales de los juegos. Pertenecen a sus editoras."
+
+
 def precio_tienda(x, tienda):
     return ig_precio(x) if tienda == "ig" else x["sp"]["final"] if tienda == "steam" else x["mejor"]
 
@@ -409,6 +415,7 @@ def html_pagina(p, publicadas):
     <p class="pr-fecha">Precios comprobados el {esc(P.fecha_larga(datos["actualizado"]))} a las {datos["actualizado"][11:16]}. Se actualizan solos cada mañana.</p>
     <section class="bloque-articulos" aria-labelledby="lista-juegos">
       <h2 class="titulo-seccion" id="lista-juegos">{p["subtitulo"]}</h2>
+      <small class="credito-imagen">{credito(sel)}</small>
       <div class="rejilla">
         <span hidden></span>
 {chr(10).join(tarjeta(x, p.get("tienda")) for x in sel)}
@@ -483,11 +490,25 @@ def enlazar(publicadas):
         poner(ruta, bloque)  # sin listas, se quita el bloque que hubiera
 
 
-def sitemap(slugs):
+def contenido(t):
+    """Los juegos y precios de una lista: lo que decide si ha cambiado (la hora de la comprobación no cuenta)."""
+    m = re.search(r'<div class="rejilla">.*?</section>', t, re.S)
+    return re.sub(r"\s+", " ", m.group(0)) if m else "".join(re.findall(r'<ul>.*?</ul>', t[t.index("<main"):], re.S))
+
+
+def fechar(nuevo, viejo, vieja_fecha):
+    """(página, fecha): si la lista es la misma que ayer, conserva la fecha que tenía."""
+    if not viejo or not vieja_fecha or contenido(viejo) != contenido(nuevo):
+        return nuevo, HOY
+    return nuevo.replace(f'"dateModified": "{HOY}"', f'"dateModified": "{vieja_fecha}"').replace(f'"dateModified":"{HOY}"', f'"dateModified":"{vieja_fecha}"'), vieja_fecha
+
+
+def sitemap(fechas):
+    """fechas: {dirección dentro de /juegos/: fecha}."""
     f = os.path.join(RAIZ, "sitemap.xml")
     t = open(f, encoding="utf-8").read()
     t = re.sub(r"  <url><loc>" + re.escape(WEB) + r"/juegos/[^<]*</loc><lastmod>[^<]*</lastmod></url>\n", "", t)
-    nuevas = "".join(f"  <url><loc>{WEB}/juegos/{s}</loc><lastmod>{HOY}</lastmod></url>\n" for s in [""] + [x + "/" for x in slugs])
+    nuevas = "".join(f"  <url><loc>{WEB}/juegos/{s}</loc><lastmod>{d}</lastmod></url>\n" for s, d in fechas.items())
     t = t.replace("</urlset>", nuevas + "</urlset>")
     open(f, "w", encoding="utf-8").write(t)
 
@@ -511,16 +532,22 @@ def main():
         if len(slugs) > 1:
             print(f"AVISO listas repetidas (enseñan los mismos juegos): {', '.join(slugs)}", file=sys.stderr)
     raiz = os.path.join(RAIZ, "juegos")
+    mapa = dict(re.findall(re.escape(WEB) + r"/juegos/([^<]*)</loc><lastmod>([^<]*)<", open(os.path.join(RAIZ, "sitemap.xml"), encoding="utf-8").read()))
+    viejas = {}
+    for s in mapa:
+        ruta = os.path.join(raiz, *s.split("/"), "index.html") if s else os.path.join(raiz, "index.html")
+        if os.path.exists(ruta):
+            viejas[s] = open(ruta, encoding="utf-8").read()
     if os.path.isdir(raiz):
         shutil.rmtree(raiz)
     os.makedirs(raiz)
-    for p in publicadas:
-        d = os.path.join(raiz, p["slug"])
-        os.makedirs(d)
-        open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(html_pagina(p, publicadas))
-    open(os.path.join(raiz, "index.html"), "w", encoding="utf-8").write(html_indice(publicadas))
+    fechas = {}
+    for s, t in [("", html_indice(publicadas))] + [(p["slug"] + "/", html_pagina(p, publicadas)) for p in publicadas]:
+        t, fechas[s] = fechar(t, viejas.get(s), mapa.get(s))
+        os.makedirs(os.path.join(raiz, s), exist_ok=True)
+        open(os.path.join(raiz, s, "index.html"), "w", encoding="utf-8").write(t)
     enlazar(publicadas)
-    sitemap([p["slug"] for p in publicadas])
+    sitemap(fechas)
     print(f"Páginas por intención publicadas: {len(publicadas)}")
     if descartadas:
         print("Sin publicar (menos de %d juegos): %s" % (MIN_JUEGOS, ", ".join(f"{s} ({n})" for s, n in descartadas)))
