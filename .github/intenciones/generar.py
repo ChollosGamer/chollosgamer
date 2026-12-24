@@ -116,6 +116,18 @@ BARATOS = {  # género -> tope en céntimos
 }
 PRECIOS = [500, 1000, 2000]
 
+
+def tramos(topes):
+    """[(desde, hasta)] sin solaparse: si cada lista empezara en 0 €, todas enseñarían los mismos juegos de céntimos."""
+    return list(zip([0] + topes, topes))
+
+
+def en_tramo(desde, hasta):
+    """Texto que se añade al título: «: de 5 a 10 €» (nada en el primer tramo)."""
+    return f": de {desde // 100} a {hasta // 100} €" if desde else ""
+
+
+
 ARTICULOS = {  # etiqueta -> (url, texto) de artículos que ya existen
     "terror": ("/articulos/juegos-terror-oferta.html", "Guía de juegos de terror en oferta"),
     "cooperativo": ("/juegos-multijugador/", "Juegos para jugar con amigos"),
@@ -123,10 +135,14 @@ ARTICULOS = {  # etiqueta -> (url, texto) de artículos que ya existen
 }
 
 
-def pagina(slug, h1, titulo, desc, filtro, orden, intro, etiqueta=None, extra="", tienda=None):
+BARATO, REBAJA, DIFERENCIA = "Los más baratos primero", "Mayor rebaja primero", "Mayor diferencia de precio primero"
+
+
+def pagina(slug, h1, titulo, desc, filtro, orden, intro, etiqueta=None, extra=None, tienda=None, subtitulo=BARATO):
+    """extra: (slug, texto) de otra lista que se enlaza en la introducción si hoy está publicada."""
     sel = sorted([x for x in LISTA if filtro(x)], key=orden)
     h1, titulo, desc = (s.replace("Steam Deck para PC", "Steam Deck") for s in (h1, titulo, desc))
-    return {"slug": slug, "h1": h1, "titulo": titulo, "desc": desc, "sel": sel, "intro": intro, "etq": etiqueta, "extra": extra, "tienda": tienda}
+    return {"slug": slug, "h1": h1, "titulo": titulo, "desc": desc, "sel": sel, "intro": intro, "etq": etiqueta, "extra": extra, "tienda": tienda, "subtitulo": subtitulo}
 
 
 def ordenar_precio(x):
@@ -137,14 +153,26 @@ def ordenar_desc(x):
     return (-x["desc"], x["mejor"], x["nombre"].lower())
 
 
+def cuanto(desde, hasta):
+    return f"entre {desde // 100} y {hasta // 100} €" if desde else f"menos de {hasta // 100} €"
+
+
+def mas_baratos(prefijo, desde):
+    """Enlace al tramo de precio anterior."""
+    return (f"{prefijo}menos-de-{desde // 100}-euros", f"Ver los de menos de {desde // 100} €") if desde else None
+
+
 def construir():
     paginas = []
     for tag, (plural, de, texto) in GENEROS.items():
+        # los géneros con lista «-baratos» van por rebaja: por precio, las dos enseñarían lo mismo
+        rebaja = tag in BARATOS
         paginas.append(pagina(
             tag, f"{plural} para PC: precios de hoy",
             f"{plural} para PC: precios de hoy",
-            f"Juegos {de} para PC ordenados por precio de hoy, con Steam e Instant Gaming comparados. Los más baratos primero y la rebaja de cada uno.",
-            lambda x, t=tag: t in x["etq"], ordenar_precio, texto, tag))
+            f"Juegos {de} para PC con el precio de hoy en Steam e Instant Gaming comparado. {REBAJA if rebaja else BARATO}.",
+            lambda x, t=tag: t in x["etq"], ordenar_desc if rebaja else ordenar_precio, texto, tag,
+            subtitulo=REBAJA if rebaja else BARATO))
     for tag, tope in BARATOS.items():
         plural, de, _ = GENEROS[tag]
         e = tope // 100
@@ -152,42 +180,47 @@ def construir():
             f"{tag}-baratos", f"{plural} baratos: por menos de {e} €",
             f"{plural} baratos: por menos de {e} € hoy",
             f"Juegos {de} para PC por menos de {e} € hoy, con el precio más bajo entre Steam e Instant Gaming. Lista que se actualiza cada mañana.",
-            lambda x, t=tag, m=tope: t in x["etq"] and x["mejor"] <= m, ordenar_precio,
-            f"Solo entran juegos {de} que hoy cuestan {e} € o menos pagando lo mínimo entre Steam e Instant Gaming. Si no ves el que buscas, es que hoy está por encima de ese precio: míralo en la lista completa de {plural.lower()}.",
-            tag, f'<a href="/juegos/{tag}/">Ver todos los {plural.lower()}</a>'))
-    for tope in PRECIOS:
-        e = tope // 100
+            lambda x, t=tag, m=tope: t in x["etq"] and x["mejor"] < m, ordenar_precio,
+            f"Solo entran juegos {de} que hoy cuestan menos de {e} € pagando lo mínimo entre Steam e Instant Gaming. Si no ves el que buscas, puede que hoy cueste más o que no esté entre los primeros: búscalo en «Precios de todos los juegos», al final de esta página.",
+            tag, (tag, f"Ver todos los {plural.lower()}")))
+    for desde, tope in tramos(PRECIOS):
+        e, rango = tope // 100, en_tramo(desde, tope)
         paginas.append(pagina(
-            f"menos-de-{e}-euros", f"Juegos de PC por menos de {e} € hoy",
-            f"Juegos de PC por menos de {e} €: ofertas de hoy",
-            f"Los juegos de PC que hoy cuestan menos de {e} €, comparando Steam e Instant Gaming. Ordenados por precio y actualizados cada mañana.",
-            lambda x, m=tope: x["mejor"] < m, ordenar_precio,
-            f"Todos los juegos de nuestro catálogo que hoy se pueden comprar por menos de {e} €, mirando el precio más bajo entre Steam e Instant Gaming. Cambia a diario: lo que ves aquí es lo que cuesta hoy, no un precio de hace semanas."))
+            f"menos-de-{e}-euros", f"Juegos de PC por menos de {e} € hoy{rango}",
+            f"Juegos de PC por menos de {e} € hoy{rango}" if desde else f"Juegos de PC por menos de {e} €: ofertas de hoy",
+            f"Los juegos de PC que hoy cuestan {cuanto(desde, tope)}, comparando Steam e Instant Gaming. Ordenados por precio y actualizados cada mañana.",
+            lambda x, d=desde, m=tope: d <= x["mejor"] < m, ordenar_precio,
+            f"Juegos de nuestro catálogo que hoy cuestan {cuanto(desde, tope)}, mirando el precio más bajo entre Steam e Instant Gaming. Cambia a diario: lo que ves aquí es lo que cuesta hoy, no un precio de hace semanas.",
+            extra=mas_baratos("", desde)))
     paginas.append(pagina(
-        "mitad-de-precio", "Juegos de PC a mitad de precio o menos hoy",
-        "Juegos de PC a mitad de precio o más barato: ofertas de hoy",
-        "Juegos de PC con un 50 % de descuento o más sobre el precio oficial de Steam, mirando también Instant Gaming. Ordenados por la mayor rebaja.",
-        lambda x: x["desc"] >= 50, ordenar_desc,
-        "Juegos que hoy cuestan la mitad o menos que su precio oficial en Steam, contando la clave más barata de Instant Gaming cuando mejora a Steam. Ojo: un 50 % no siempre es un chollo si el juego ya estaba rebajado por costumbre; mira el mínimo histórico en la ficha de cada uno."))
+        "mitad-de-precio", "Juegos de PC a mitad de precio hoy: rebajas del 50 al 74 %",
+        "Juegos de PC a mitad de precio hoy: rebajas del 50 al 74 %",
+        "Juegos de PC con entre un 50 y un 74 % de descuento sobre el precio oficial de Steam, mirando también Instant Gaming. Ordenados por la mayor rebaja.",
+        lambda x: 50 <= x["desc"] < 75, ordenar_desc,
+        "Juegos que hoy cuestan entre la mitad y la cuarta parte de su precio oficial en Steam, contando la clave más barata de Instant Gaming cuando mejora a Steam. Ojo: un 50 % no siempre es un chollo si el juego ya estaba rebajado por costumbre; mira el mínimo histórico en la ficha de cada uno.",
+        extra=("steam-ofertas-del-75", "Ver las rebajas de Steam del 75 % o más"), subtitulo=REBAJA))
     paginas.append(pagina(
         "rebajados-hoy", "Juegos de PC rebajados hoy en Steam",
         "Juegos de PC rebajados hoy en Steam: lista actualizada",
         "Juegos de PC con rebaja hoy en Steam, ordenados por el mayor descuento, con el precio de Instant Gaming al lado para comparar.",
-        lambda x: x["sp"]["desc"] > 0, ordenar_desc,
-        "Los juegos de nuestro catálogo que hoy tienen una rebaja activa en Steam, de mayor a menor descuento. Comprobamos precios cada mañana a las 7:41, hora de Madrid."))
+        lambda x: x["sp"]["desc"] > 0, lambda x: (-x["sp"]["desc"],) + ordenar_steam(x),
+        "Los juegos de nuestro catálogo que hoy tienen una rebaja activa en Steam, de mayor a menor descuento. Comprobamos precios cada mañana a las 7:41, hora de Madrid.",
+        tienda="steam", subtitulo=REBAJA))
     paginas.append(pagina(
         "mas-baratos-en-instant-gaming", "Juegos que hoy salen más baratos en Instant Gaming que en Steam",
         "Juegos más baratos en Instant Gaming que en Steam hoy",
         "Juegos de PC que hoy cuestan al menos 1 € menos en Instant Gaming que en Steam, con la diferencia exacta. Se comprueba cada mañana.",
         lambda x: x["ip"] and x["ip"]["precio"] <= x["sp"]["final"] - 100,
         lambda x: (-(x["sp"]["final"] - x["ip"]["precio"]), x["nombre"].lower()),
-        "Aquí solo salen los juegos en los que la clave de Instant Gaming (enlace de afiliado) mejora a Steam por 1 € o más. Es una clave de activación: si prefieres la devolución de Steam, mira la tienda oficial. En cada ficha explicamos las diferencias."))
+        "Aquí solo salen los juegos en los que la clave de Instant Gaming (enlace de afiliado) mejora a Steam por 1 € o más. Es una clave de activación: si prefieres la devolución de Steam, mira la tienda oficial. En cada ficha explicamos las diferencias.",
+        subtitulo=DIFERENCIA))
     paginas.append(pagina(
         "para-pc-flojo", "Juegos baratos para PC de pocos recursos",
         "Juegos baratos para PC flojo o portátil antiguo: precios hoy",
         "Juegos de PC baratos que se mueven con una gráfica modesta (nivel GTX 1060 o menos), con el precio de hoy. Mira la ficha para comprobar tu equipo.",
-        lambda x: x["g"] is not None and x["g"] <= 65 and x["mejor"] <= 3000, ordenar_precio,
-        "Juegos cuya gráfica mínima oficial es de nivel GTX 1060 o inferior, y que hoy cuestan 30 € o menos. En cada uno puedes pulsar «¿Lo mueve mi PC?» para comprobar tu equipo concreto antes de pagar. Nada de adivinar: usamos los requisitos oficiales de la tienda."))
+        lambda x: x["g"] is not None and x["g"] <= 65 and x["mejor"] <= 3000, lambda x: (x["g"],) + ordenar_precio(x),
+        "Juegos cuya gráfica mínima oficial es de nivel GTX 1060 o inferior, y que hoy cuestan 30 € o menos. En cada uno puedes pulsar «¿Lo mueve mi PC?» para comprobar tu equipo concreto antes de pagar. Nada de adivinar: usamos los requisitos oficiales de la tienda.",
+        subtitulo="Los que menos gráfica piden primero"))
     paginas += por_tienda()
     return paginas
 
@@ -215,22 +248,22 @@ def por_tienda():
     """Listas por tienda: cada una ordena y enseña el precio de ESA tienda (Steam o Instant Gaming)."""
     out = []
     nota_ig = " Son claves de activación para Steam: se canjean en tu cuenta y el juego se instala igual. Si prefieres la devolución de Steam, compra en la tienda oficial."
-    for tope in PRECIOS + [3000]:
-        e = tope // 100
+    for desde, tope in tramos(PRECIOS + [3000]):
+        e, rango = tope // 100, en_tramo(desde, tope)
         out.append(pagina(
-            f"instant-gaming-menos-de-{e}-euros", f"Juegos en Instant Gaming por menos de {e} €",
-            f"Juegos en Instant Gaming por menos de {e} € hoy",
-            f"Juegos de PC que hoy cuestan menos de {e} € en Instant Gaming, ordenados por precio y con el precio de Steam al lado para comparar.",
-            lambda x, m=tope: x["ip"] and ig_precio(x) < m, ordenar_ig,
-            f"Todos los juegos de nuestro catálogo que hoy tienen clave en Instant Gaming por menos de {e} €, con stock comprobado esta mañana.{nota_ig}",
-            tienda="ig"))
+            f"instant-gaming-menos-de-{e}-euros", f"Juegos en Instant Gaming por menos de {e} €{rango}",
+            f"Juegos en Instant Gaming por menos de {e} € hoy{rango}",
+            f"Juegos de PC que hoy cuestan {cuanto(desde, tope)} en Instant Gaming, ordenados por precio y con el precio de Steam al lado para comparar.",
+            lambda x, d=desde, m=tope: x["ip"] and d <= ig_precio(x) < m, ordenar_ig,
+            f"Juegos de nuestro catálogo que hoy tienen clave en Instant Gaming y cuestan {cuanto(desde, tope)}, con stock comprobado esta mañana.{nota_ig}",
+            extra=mas_baratos("instant-gaming-", desde), tienda="ig"))
     out.append(pagina(
         "instant-gaming-mayores-descuentos", "Instant Gaming: los juegos con más descuento hoy",
         "Instant Gaming: juegos con más descuento hoy (vs Steam)",
         "Los juegos de PC que más baratos salen en Instant Gaming respecto al precio oficial de Steam, ordenados por el mayor descuento.",
         lambda x: x["ip"] and desc_ig(x) >= 50, lambda x: (-desc_ig(x), ig_precio(x), x["nombre"].lower()),
         "Descuento calculado sobre el precio oficial de lanzamiento en Steam, sin rebaja. Un 70 % aquí puede ser solo 10 puntos más que la rebaja de Steam: mira siempre los dos precios que enseñamos en cada tarjeta." + nota_ig,
-        tienda="ig"))
+        tienda="ig", subtitulo=REBAJA))
     for tag in IG_GENEROS:
         plural, de, _ = GENEROS[tag]
         out.append(pagina(
@@ -240,15 +273,15 @@ def por_tienda():
             lambda x, t=tag: x["ip"] and t in x["etq"], ordenar_ig,
             f"Juegos {de} con clave de Instant Gaming en stock hoy.{nota_ig}",
             tag, tienda="ig"))
-    for tope in PRECIOS + [3000]:
-        e = tope // 100
+    for desde, tope in tramos(PRECIOS + [3000]):
+        e, rango = tope // 100, en_tramo(desde, tope)
         out.append(pagina(
-            f"steam-menos-de-{e}-euros", f"Juegos en Steam por menos de {e} €",
-            f"Juegos en Steam por menos de {e} € hoy",
-            f"Juegos de PC que hoy cuestan menos de {e} € en la tienda oficial de Steam, ordenados por precio, con su rebaja y el precio de Instant Gaming.",
-            lambda x, m=tope: x["sp"]["final"] < m, ordenar_steam,
-            f"Todos los juegos de nuestro catálogo que hoy cuestan menos de {e} € en Steam, la tienda oficial. Es el precio de la tienda: tiene devolución y sin intermediarios. Si hay clave más barata en Instant Gaming, la verás en cada tarjeta.",
-            tienda="steam"))
+            f"steam-menos-de-{e}-euros", f"Juegos en Steam por menos de {e} €{rango}",
+            f"Juegos en Steam por menos de {e} € hoy{rango}",
+            f"Juegos de PC que hoy cuestan {cuanto(desde, tope)} en la tienda oficial de Steam, ordenados por precio, con su rebaja y el precio de Instant Gaming.",
+            lambda x, d=desde, m=tope: d <= x["sp"]["final"] < m, ordenar_steam,
+            f"Juegos de nuestro catálogo que hoy cuestan {cuanto(desde, tope)} en Steam, la tienda oficial. Es el precio de la tienda: tiene devolución y sin intermediarios. Si hay clave más barata en Instant Gaming, la verás en cada tarjeta.",
+            extra=mas_baratos("steam-", desde), tienda="steam"))
     out.append(pagina(
         "steam-ofertas-del-75", "Steam: juegos con 75 % de descuento o más hoy",
         "Steam: juegos con 75 % de descuento o más hoy",
@@ -262,7 +295,7 @@ def por_tienda():
         "Juegos de PC en los que hoy compensa más comprar en Steam que en Instant Gaming, con la diferencia exacta de precio.",
         lambda x: x["ip"] and x["sp"]["final"] < ig_precio(x), lambda x: (-(ig_precio(x) - x["sp"]["final"]), x["nombre"].lower()),
         "Cuando Steam rebaja más que las tiendas de claves, la tienda oficial gana: mejor precio y con devolución. Por eso esta lista existe: no todo lo de Instant Gaming es más barato.",
-        tienda="steam"))
+        tienda="steam", subtitulo=DIFERENCIA))
     return out
 
 
@@ -285,6 +318,7 @@ def tarjeta(x, tienda=None):
           </div>
         </div>"""
     if tienda == "steam":
+        etq = f'<span class="etiqueta etq-ligero">-{sp["desc"]} %</span>' if sp["desc"] else '<span class="etiqueta etq-medio">Precio normal</span>'
         p_ig = f". Instant Gaming: {euros(ip['precio'])}" if ip else ""
         return f"""        <div class="tarjeta tarjeta-ficha">
           <a href="/precios/{x["id"]}/"><img src="{img}" alt="{esc(x["nombre"])}" width="460" height="215" loading="lazy"></a>
@@ -308,18 +342,27 @@ def precio_tienda(x, tienda):
     return ig_precio(x) if tienda == "ig" else x["sp"]["final"] if tienda == "steam" else x["mejor"]
 
 
+def desc_tienda(x, tienda):
+    return desc_ig(x) if tienda == "ig" else x["sp"]["desc"] if tienda == "steam" else x["desc"]
+
+
+def visibles(p):
+    """Los juegos que de verdad se ven en la página de la lista."""
+    return p["sel"][:MAX_TARJETAS]
+
+
 def datos_curiosos(sel, tienda=None):
     n = len(sel)
     barato = min(sel, key={"ig": ordenar_ig, "steam": ordenar_steam}.get(tienda, ordenar_precio))
-    mayor = max(sel, key=lambda x: (x["desc"], -x["mejor"]))
-    bajo10 = sum(1 for x in sel if x["mejor"] < 1000)
+    mayor = max(sel, key=lambda x: (desc_tienda(x, tienda), -precio_tienda(x, tienda)))
+    bajo10 = sum(1 for x in sel if precio_tienda(x, tienda) < 1000)
     rebaj = sum(1 for x in sel if x["sp"]["desc"] > 0)
-    t = (f"Hoy hay <strong>{n} juegos</strong> en esta lista. El más barato es "
+    t = (f"Hoy hay <strong>{n} juegos</strong> que cumplen esta búsqueda{f'; aquí ves los {MAX_TARJETAS} primeros' if n > MAX_TARJETAS else ''}. El más barato es "
          f"<a href=\"/precios/{barato['id']}/\">{esc(barato['nombre'])}</a> a {euros(precio_tienda(barato, tienda))}")
-    if mayor["desc"] >= 20:
-        t += f" y la mayor rebaja es la de <a href=\"/precios/{mayor['id']}/\">{esc(mayor['nombre'])}</a> (-{mayor['desc']} % sobre el precio oficial)"
+    if desc_tienda(mayor, tienda) >= 20:
+        t += f" y la mayor rebaja es la de <a href=\"/precios/{mayor['id']}/\">{esc(mayor['nombre'])}</a> (-{desc_tienda(mayor, tienda)} % sobre el precio oficial)"
     t += f". {rebaj} de ellos tienen rebaja activa en Steam"
-    if bajo10:
+    if 0 < bajo10 < n:
         t += f" y {bajo10} cuestan menos de 10 €"
     return t + "."
 
@@ -340,7 +383,7 @@ def relacionadas(p, publicadas, n=10):
 def html_pagina(p, publicadas):
     cab, pie, *_ = P.COMUN
     url = f"{WEB}/juegos/{p['slug']}/"
-    sel = p["sel"][:MAX_TARJETAS]
+    sel = visibles(p)
     og = P.portada(p["sel"][0]["j"])[1]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": p["titulo"], "description": p["desc"], "url": url, "inLanguage": "es-ES", "dateModified": HOY,
@@ -354,7 +397,9 @@ def html_pagina(p, publicadas):
     if p["etq"] in ARTICULOS:
         u, t = ARTICULOS[p["etq"]]
         art = f'<li><a href="{u}">{esc(t)}</a></li>'
-    extra = f" {p['extra']}." if p["extra"] else ""
+    extra = ""
+    if p["extra"] and any(q["slug"] == p["extra"][0] for q in publicadas):
+        extra = f' <a href="/juegos/{p["extra"][0]}/">{esc(p["extra"][1])}</a>.'
     return f"""{P.cabeza(p["titulo"], p["desc"], url, og, ld)}{cab}<main class="contenedor pagina-categoria">
     <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <a href="/juegos/">Juegos de PC por búsqueda</a> › <span>{esc(p["h1"])}</span></nav>
     <h1 class="titulo-categoria">{esc(p["h1"])}</h1>
@@ -362,7 +407,7 @@ def html_pagina(p, publicadas):
     <p class="intro-categoria">{esc(p["intro"])}{extra}</p>
     <p class="pr-fecha">Precios comprobados el {esc(P.fecha_larga(datos["actualizado"]))} a las {datos["actualizado"][11:16]}. Se actualizan solos cada mañana.</p>
     <section class="bloque-articulos" aria-labelledby="lista-juegos">
-      <h2 class="titulo-seccion" id="lista-juegos">Los más baratos primero</h2>
+      <h2 class="titulo-seccion" id="lista-juegos">{p["subtitulo"]}</h2>
       <div class="rejilla">
         <span hidden></span>
 {chr(10).join(tarjeta(x, p.get("tienda")) for x in sel)}
@@ -408,29 +453,32 @@ def html_indice(publicadas):
 
 # ------------------------------------------------------------------ enlaces desde otras páginas y sitemap
 def enlazar(publicadas):
-    por_slug = {p["slug"]: p for p in publicadas}
     marca_i, marca_f = "<!-- intenciones -->", "<!-- /intenciones -->"
     def poner(ruta, bloque):
         t = open(ruta, encoding="utf-8").read()
         t = re.sub(re.escape(marca_i) + r".*?" + re.escape(marca_f) + r"\n?", "", t, flags=re.S)
-        k = t.rfind("</main>")
-        t = t[:k] + marca_i + bloque + marca_f + "\n  " + t[k:]
+        if bloque:
+            k = t.rfind("</main>")
+            t = t[:k] + marca_i + bloque + marca_f + "\n  " + t[k:]
         open(ruta, "w", encoding="utf-8").write(t)
     # /precios/: lista completa de temas
     lis = "".join(f'<li><a href="/juegos/{p["slug"]}/">{esc(p["h1"])}</a></li>' for p in publicadas[:12])
     poner(os.path.join(RAIZ, "precios", "index.html"),
           f'<section class="ficha-bloque"><h2 class="titulo-seccion">Busca por tipo de juego</h2><ul>{lis}</ul><p><a href="/juegos/">Ver todas las listas</a></p></section>')
-    # cada ficha de precios: hasta 4 listas donde sale el juego
+    # cada ficha de precios: hasta 4 listas donde se ve el juego (no basta con que cumpla: tiene que estar entre los mostrados)
+    vistos = {p["slug"]: {y["id"] for y in visibles(p)} for p in publicadas}
     for x in LISTA:
         ruta = os.path.join(RAIZ, "precios", x["id"], "index.html")
         if not os.path.exists(ruta):
             continue
-        dentro = [p for p in publicadas if any(y["id"] == x["id"] for y in p["sel"])]
+        dentro = [p for p in publicadas if x["id"] in vistos[p["slug"]]]
         dentro.sort(key=lambda p: (len(p["sel"]), p["slug"]))
         dentro = dentro[:4]
+        bloque = ""
         if dentro:
             lis = "".join(f'<li><a href="/juegos/{p["slug"]}/">{esc(p["h1"])}</a></li>' for p in dentro)
-            poner(ruta, f'<section class="ficha-bloque"><h2 class="titulo-seccion">Listas donde sale este juego</h2><ul>{lis}</ul></section>')
+            bloque = (f'<section class="ficha-bloque"><h2 class="titulo-seccion">Listas donde sale este juego</h2><ul>{lis}</ul></section>')
+        poner(ruta, bloque)  # sin listas, se quita el bloque que hubiera
 
 
 def sitemap(slugs):
@@ -454,6 +502,12 @@ def main():
         if len(p["titulo"]) > 65 or len(p["desc"]) > 160:
             print(f"AVISO SEO {p['slug']}: título {len(p['titulo'])} / descripción {len(p['desc'])}", file=sys.stderr)
         publicadas.append(p)
+    iguales = {}
+    for p in publicadas:
+        iguales.setdefault(frozenset(x["id"] for x in visibles(p)), []).append(p["slug"])
+    for slugs in iguales.values():
+        if len(slugs) > 1:
+            print(f"AVISO listas repetidas (enseñan los mismos juegos): {', '.join(slugs)}", file=sys.stderr)
     raiz = os.path.join(RAIZ, "juegos")
     if os.path.isdir(raiz):
         shutil.rmtree(raiz)
