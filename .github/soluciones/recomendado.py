@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pone en cada guía de errores (/soluciones/) el recuadro de ofertas y los enlaces a los códigos más buscados.
 
-Según la guía enseña saldo de la plataforma (LoL y Valorant, PS5, Switch, Xbox, Battle.net) o, en las de PC,
+Según la guía enseña saldo de la plataforma (LoL y Valorant, PS5, Switch, Xbox, Battle.net, Roblox) o, en las de PC,
 rebajas del día (las pone js/recomendado.js). Se puede ejecutar todas las veces que haga falta: rehace el
 recuadro que ya haya. Ejecutarlo después de añadir guías nuevas.
 """
@@ -20,13 +20,15 @@ INICIO, FIN = "<!-- recomendado -->", "<!-- /recomendado -->"
 CAJA_FINAL = '<aside class="caja-lomueve"'
 
 # (principio del nombre del archivo, tipo). Lo que no case es una guía de PC.
-TIPOS = (("vanguard-", "riot"), ("ps5-", "psn"), ("switch-", "eshop"), ("app-xbox-", "xbox"), ("battle-net-", "bnet"))
+TIPOS = (("vanguard-", "riot"), ("ps5-", "psn"), ("switch-", "eshop"), ("app-xbox-", "xbox"), ("battle-net-", "bnet"),
+         ("roblox-", "roblox"))
 
 TEXTOS = {
     "riot": ("Recarga para Valorant y LoL", "Tarjetas de Riot para cargar puntos VP o RP:"),
     "psn": ("Saldo para la PS Store", "Con saldo puedes comprar juegos o pagar PS Plus. Para cuentas de España:"),
     "eshop": ("Saldo para la Nintendo eShop", "Con saldo compras juegos y contenido en la eShop. Para cuentas de España:"),
     "xbox": ("Saldo para Xbox y Microsoft Store", "Con saldo compras juegos y contenido. Para cuentas de España:"),
+    "roblox": ("Saldo para Roblox", "Con una tarjeta cargas saldo o compras Robux:"),
     "bnet": ("Saldo para Battle.net", "Con saldo compras juegos y contenido en la tienda de Blizzard:"),
 }
 
@@ -67,6 +69,7 @@ CODIGOS = {
     "vanguard-error-van-": ("57", "193", "59", "menos-83", "9101"),
     "ps5-error-": ("ce-100022-5", "ce-108262-9", "su-101193-5", "ce-100096-6", "ce-100095-5", "ce-112987-8"),
     "switch-error-": ("2811-1006", "2002-0001", "2016-0641", "2110-1118", "2160-8006"),
+    "roblox-error-": ("279", "277", "267", "403", "280", "524"),
 }
 
 
