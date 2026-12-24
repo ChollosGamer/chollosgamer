@@ -50,7 +50,16 @@
     </div>
   </header>
 
-  <main class="contenedor">
+  <main class="contenedor portada-principal">
+    <!-- Solo en el móvil: buscador y, justo debajo, las ofertas; el resto va después (el orden lo pone el CSS). -->
+    <section class="portada-busca" aria-label="Buscar un juego">
+      <p class="portada-busca-titulo">Ofertas de videojuegos</p>
+      <p>Busca un juego y mira dónde es más barato hoy.</p>
+      <form class="buscador-general" role="search">
+        <input name="q" type="search" placeholder="Elden Ring, GTA…" aria-label="Busca un juego">
+        <button type="submit" class="boton boton-principal">Buscar</button>
+      </form>
+    </section>
     <!-- Carrusel de la portada. Cada diapositiva con data-caduca desaparece sola a partir de esa fecha y hora (hora de Madrid).
          Para añadir una: copiar un bloque <div class="portada diapo ...">, cambiar textos, enlaces y data-caduca. -->
     <section class="carrusel" aria-roledescription="carrusel" aria-label="Destacados de hoy">
