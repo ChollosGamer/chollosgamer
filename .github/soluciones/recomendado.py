@@ -3,7 +3,8 @@
 
 Según la guía enseña saldo de la plataforma (LoL y Valorant, PS5, Switch, Xbox, Battle.net, Roblox) o, en las de PC,
 rebajas del día (las pone js/recomendado.js). Se puede ejecutar todas las veces que haga falta: rehace el
-recuadro que ya haya. Ejecutarlo después de añadir guías nuevas.
+recuadro que ya haya. Ejecutarlo después de añadir guías nuevas. Las páginas que solo redirigen a otra guía
+(códigos unidos el 24 dic 2026) se dejan como están.
 """
 import collections
 import glob
@@ -112,6 +113,8 @@ def main():
             continue
         with open(ruta, encoding="utf-8") as f:
             antes = f.read()
+        if 'http-equiv="refresh"' in antes:  # guía unida a otra: solo redirige
+            continue
         t = tipo(nombre)
         despues = codigos(poner(antes, t), nombre)
         cuantas[t] += 1

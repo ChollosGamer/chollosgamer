@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1533"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+<radialGradient id="luz" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5eead4" stop-opacity=".75"/><stop offset=".55" stop-color="#5eead4" stop-opacity=".22"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+<radialGradient id="vin" cx="0.5" cy="0.45" r="0.75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+<linearGradient id="brillo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="brilloR" cx=".35" cy=".25" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".7" stop-color="#cbd5e1" stop-opacity=".0"/><stop offset="1" stop-color="#94a3b8" stop-opacity=".45"/></radialGradient>
+<linearGradient id="oro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#facc15"/><stop offset="1" stop-color="#ca8a04"/></linearGradient>
+<linearGradient id="naranja" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdba74"/><stop offset=".45" stop-color="#f97316"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+<linearGradient id="verde" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+<linearGradient id="rojo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+<linearGradient id="blanco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dbe3ef"/></linearGradient>
+<pattern id="puntos" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" opacity=".09"/></pattern>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".38"/></filter>
+<filter id="tsh" x="-10%" y="-30%" width="120%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<rect width="640" height="360" fill="url(#bg)"/>
+<rect width="640" height="360" fill="url(#puntos)"/>
+<polygon points="300,0 420,0 250,360 130,360" fill="#fff" opacity=".045"/>
+<polygon points="440,0 470,0 300,360 270,360" fill="#fff" opacity=".04"/>
+<circle cx="478" cy="180" r="220" fill="url(#luz)"/>
+<circle cx="478" cy="180" r="150" fill="none" stroke="#fff" stroke-width="2" opacity=".12"/>
+<circle cx="478" cy="180" r="196" fill="none" stroke="#fff" stroke-width="1.5" opacity=".07" stroke-dasharray="6 10"/>
+<rect width="640" height="360" fill="url(#vin)"/>
+<g font-family="'Segoe UI', Roboto, Arial, sans-serif">
+<g filter="url(#tsh)"><rect x="36" y="70" width="159" height="34" rx="17" fill="#5eead4"/>
+<text x="115.5" y="93" font-size="17" font-weight="900" fill="#0b1533" text-anchor="middle" letter-spacing=".5">PASO A PASO</text></g>
+<g filter="url(#tsh)" font-weight="900">
+<text x="34" y="170" font-size="50" fill="#fff">¿LA CLAVE</text>
+<text x="34" y="214" font-size="38" fill="#5eead4">NO FUNCIONA?</text></g>
+<rect x="36" y="235" width="64" height="6" rx="3" fill="#5eead4"/>
+<text x="36" y="326" font-size="15" font-weight="800" fill="#fff" opacity=".6" letter-spacing="1">CHOLLOS<tspan fill="#5eead4">GAMER</tspan></text>
+<g transform="rotate(-6 480 170)" filter="url(#sh)"><rect x="350" y="110" width="260" height="120" rx="16" fill="url(#blanco)"/><rect x="350" y="110" width="260" height="36" rx="16" fill="#1b2838"/><rect x="350" y="130" width="260" height="16" fill="#1b2838"/><text x="372" y="135" font-size="16" font-weight="900" fill="#fff" letter-spacing="2">CLAVE DE PRODUCTO</text><text x="480" y="196" font-family="Consolas, monospace" font-size="24" font-weight="700" fill="#0b1533" text-anchor="middle">XXXXX-XXXXX-XXXXX</text></g><g filter="url(#sh)"><circle cx="560" cy="246" r="42" fill="url(#rojo)" stroke="#fff" stroke-width="4"/></g><path d="M544 230 L576 262 M576 230 L544 262" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+</g>
+</svg>
