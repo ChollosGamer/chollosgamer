@@ -216,7 +216,7 @@ def en_comun(i, otros):
     for o in otros:
         ts = ts & etiquetas().get(o, frozenset())
     ts = sorted((t for t in ts if t in GENEROS), key=lambda t: (t in GENERICOS, len(grupos()[t]), t))[:2]
-    return " y ".join(re.sub(r"^de ", "", GENEROS[t]) for t in ts)
+    return " y ".join(re.sub(r"^de ", "", GENEROS[t]) for t in ts).replace(" y indie", " e indie")
 
 
 def frente(j, o):
