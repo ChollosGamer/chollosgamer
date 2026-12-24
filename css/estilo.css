@@ -849,3 +849,17 @@ footer.pie a.boton-whatsapp:hover, footer.pie a.boton-whatsapp:focus-visible { b
 /* Tarjetas de guías cuya rebaja ya ha terminado */
 .aviso-terminada { margin: 0; font-weight: 700; color: #fb923c; }
 .oferta.terminada .precio-fila { opacity: .5; }
+
+/* Recuadro de ofertas en las guías de errores */
+.recomendado { margin: 28px 0 0; padding: 14px 18px; border: 1px solid var(--borde); border-radius: 10px; background: var(--panel); }
+.recomendado p { margin: 6px 0; }
+.recomendado .recomendado-titulo { font-size: 1.1rem; font-weight: 800; }
+.recomendado ul { list-style: none; margin: 10px 0; padding: 0; }
+.recomendado ul:empty { display: none; }
+.recomendado li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; padding: 9px 0; border-top: 1px solid var(--borde); }
+.recomendado li strong { flex: 1 1 14rem; }
+.recomendado-precio { font-weight: 700; white-space: nowrap; }
+.recomendado-precio s { font-weight: 400; color: var(--texto-suave); }
+.recomendado .recomendado-nota { font-size: .75rem; color: var(--texto-suave); }
+.codigos { margin: 10px 0 0; font-size: .9rem; line-height: 2; }
+.codigos a { white-space: nowrap; }

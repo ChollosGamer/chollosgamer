@@ -40,6 +40,11 @@ jobs:
         continue-on-error: true
         run: python3 .github/comprobador/ofertas.py
 
+      # Precio de las tarjetas de saldo que salen en las guías de errores (datos/tarjetas.json).
+      - name: Precios de las tarjetas de saldo
+        continue-on-error: true
+        run: python3 .github/precios/tarjetas.py
+
       - name: Resumen de la prueba
         if: ${{ github.ref != 'refs/heads/main' }}
         run: |
