@@ -107,8 +107,9 @@ jobs:
       # Avisos de bajada de precio por correo (Buttondown). Solo hace algo si .github/boletin/config.json
       # tiene «usuario» y existe el secreto BUTTONDOWN_API_KEY. Crea BORRADORES hasta que Alex ponga
       # BOLETIN_ESTADO=programado (variable del repositorio) para que se envíen solos.
+      # Solo en la ejecución programada: al lanzarlo a mano (o repetirlo) el mismo día se crearían otra vez los mismos correos.
       - name: Avisos de bajada de precio
-        if: ${{ github.ref == 'refs/heads/main' }}
+        if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'schedule' && github.run_attempt == 1 }}
         continue-on-error: true
         env:
           BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
