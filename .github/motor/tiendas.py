@@ -138,6 +138,18 @@ LOADED_REGIONES = {"-pc-steam": "Clave de Steam.", "-pc-steam-eu": "Clave de Ste
                    "-pc-steam-ww": "Clave de Steam, válida en todo el mundo."}
 
 
+# A veces la dirección es la del juego pero lo que se vende es un trozo (el episodio 1, un pase, monedas…).
+LOADED_TROZOS = ("episode", "chapter", "season pass", "dlc", "expansion", "upgrade", "soundtrack", "artbook",
+                 "coins", "points", "credits")
+LOADED_OTRA_COSA = {"https://www.loaded.com/resident-evil-revelations-2-pc-steam-ww"}  # es solo el episodio 1
+
+
+def es_trozo(o, juego):
+    """Verdadero si el producto de Loaded no es el juego entero."""
+    suyo, pedido = f" {limpio(o.get('articulo', ''))} ", f" {limpio(juego)} "
+    return o["url"] in LOADED_OTRA_COSA or any(f" {t} " in suyo and f" {t} " not in pedido for t in LOADED_TROZOS)
+
+
 def leer_articulo_loaded(x):
     """Un producto del catálogo, o None si no es una clave de Steam para PC, en euros y válida en España."""
     url = url_loaded(x.get("Url"))
@@ -151,7 +163,8 @@ def leer_articulo_loaded(x):
     if precio <= 0:
         return None
     return {"tienda": "Loaded", "precio": precio, "stock": x.get("StockAvailability") == "InStock", "url": url,
-            "afiliado": LOADED_ENLACE + urllib.parse.quote(url, safe=""), "detalle": LOADED_REGIONES[region.group()]}
+            "afiliado": LOADED_ENLACE + urllib.parse.quote(url, safe=""), "detalle": LOADED_REGIONES[region.group()],
+            "articulo": x.get("Name") or ""}
 
 
 class Loaded:
@@ -159,7 +172,7 @@ class Loaded:
 
     def __init__(self, urls, nombres):
         """urls: {appid: URL ya comprobada a mano}; nombres: {appid: nombre} para el resto."""
-        self.urls, self.nombres, self.catalogo = urls, nombres, {}
+        self.urls, self.nombres, self.catalogo, self.trozos = urls, nombres, {}, set()
         sid, token = os.environ.get("IMPACT_SID"), os.environ.get("IMPACT_TOKEN")
         self.activa = bool(sid and token)
         if self.activa:
@@ -171,6 +184,8 @@ class Loaded:
                      for a in nombres if (o := self.oferta(a))]
             print(f"Loaded: {len(self.catalogo)} claves de Steam en el catálogo, {len(suyas)} de {len(nombres)} juegos:")
             print("; ".join(suyas))
+            if self.trozos:
+                print("Loaded, descartados por no ser el juego entero:", "; ".join(sorted(self.trozos)))
 
     @staticmethod
     def _bajar(sid, token):
@@ -197,7 +212,13 @@ class Loaded:
         # «Marvel's» es marvel-s en sus direcciones casi siempre, y marvels en alguna.
         slugs = {limpio(n).replace(" ", "-") for n in (nombre, re.sub("['’]", " ", nombre))} - {""}
         ofertas = [self.catalogo.get(f"https://www.loaded.com/{s}{r}") for s in slugs for r in LOADED_REGIONES]
-        return min((o for o in ofertas if o and o["stock"]), key=lambda o: o["precio"], default=None)
+        enteros = []
+        for o in ofertas:
+            if o and es_trozo(o, nombre):
+                self.trozos.add(f"{nombre} ({o.get('articulo') or o['url'].rsplit('/', 1)[-1]})")
+            elif o and o["stock"]:
+                enteros.append(o)
+        return min(enteros, key=lambda o: o["precio"], default=None)
 
 
 # ---------------------------------------------------------------- Eneba (catálogo CSV de afiliados)
