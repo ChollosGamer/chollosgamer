@@ -682,6 +682,11 @@ def pagina_mi_lista():
     url = WEB + "/mi-lista/"
     ld = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "description": desc, "url": url, "inLanguage": "es-ES"}
     cab, pie, *_ = COMUN
+    correo = avisos.bloque_mi_lista()
+    bloque = f"""    <section class="ficha-bloque lm-explica" aria-labelledby="titulo-avisos">
+      <h2 class="titulo-seccion" id="titulo-avisos">¿Quieres el aviso en el móvil?</h2>{correo}
+    </section>
+""" if correo else ""
     return f"""{cabeza(titulo, desc, url, WEB + "/img/juegos/ofertas/1091500.jpg", ld, '  <script src="/js/mi-lista.js" defer></script>' + chr(10))}{cab}<main class="contenedor pagina-categoria">
     <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <a href="/precios/">Precios</a> › <span>Mi lista</span></nav>
     <h1 class="titulo-categoria">Mi lista: avísame cuando baje</h1>
@@ -689,10 +694,7 @@ def pagina_mi_lista():
     <p class="ml-resumen" id="ml-resumen" aria-live="polite" hidden></p>
     <div class="ml-lista" id="ml-lista"></div>
     <p id="ml-vacia" hidden>Tu lista está vacía. Entra en <a href="/precios/">los precios de cualquier juego</a> y pulsa «Avísame cuando baje».</p>
-    <section class="ficha-bloque lm-explica" aria-labelledby="titulo-avisos">
-      <h2 class="titulo-seccion" id="titulo-avisos">¿Quieres el aviso en el móvil?</h2>{avisos.bloque_mi_lista()}
-    </section>
-  </main>
+{bloque}  </main>
 {pie}"""
 
 
@@ -774,9 +776,10 @@ def main():
     open(os.path.join(RAIZ, "precios", "index.html"), "w", encoding="utf-8").write(pagina_indice(juegos, datos, hoy_datos))
     os.makedirs(os.path.join(RAIZ, "mi-lista"), exist_ok=True)
     open(os.path.join(RAIZ, "mi-lista", "index.html"), "w", encoding="utf-8").write(pagina_mi_lista())
-    if avisos.activo():
+    if avisos.configurado():
         os.makedirs(os.path.join(RAIZ, "avisos"), exist_ok=True)
-        open(os.path.join(RAIZ, "avisos", "index.html"), "w", encoding="utf-8").write(avisos.pagina_avisos(cabeza, COMUN))
+        pagina = avisos.pagina_avisos if avisos.activo() else avisos.pagina_pausa
+        open(os.path.join(RAIZ, "avisos", "index.html"), "w", encoding="utf-8").write(pagina(cabeza, COMUN))
     avisos.aplicar_legal()
     sitemap(con_pagina, hoy_datos)
     avisos.sitemap(hoy_datos)

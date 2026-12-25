@@ -42,8 +42,17 @@ def usuario():
     return u if re.fullmatch(r"[A-Za-z0-9_-]{1,60}", u) else ""
 
 
-def activo():
+def configurado():
+    """Hay cuenta de Buttondown: se mantienen los envíos y el texto de privacidad de quien ya esté apuntado."""
     return bool(usuario())
+
+
+def activo():
+    """Se enseñan los formularios: hay cuenta y config.json no tiene «mostrar»: false."""
+    try:
+        return configurado() and json.load(open(CONFIG, encoding="utf-8")).get("mostrar", True) is not False
+    except Exception:
+        return False
 
 
 def esc(t):
@@ -65,7 +74,7 @@ def csp(texto):
 def formulario(tag, boton, id_=""):
     """Formulario de suscripción. tag = etiqueta de Buttondown (precio-<juego> o boletin)."""
     u = usuario()
-    if not u:
+    if not activo():
         return ""
     i = f"av-{id_ or tag}"
     return f"""<form class="av-form" action="https://buttondown.com/api/emails/embed-subscribe/{u}" method="post" target="_blank" rel="noopener">
@@ -100,6 +109,25 @@ def bloque_mi_lista():
       <p>Tu lista vive solo en este navegador. Si quieres recibir en el correo las mejores ofertas de la semana, apúntate al boletín (uno por semana, nada más).</p>
       {f}
       <p class="lm-nota"><a href="/avisos/">Más información sobre los avisos y el boletín</a></p>"""
+
+
+def pagina_pausa(cabeza, comun):
+    """/avisos/ mientras los formularios están escondidos: hay enlaces antiguos a esta dirección. No se indexa."""
+    titulo = "Avisos y boletín por correo: en pausa"
+    desc = "Los avisos de precio y el boletín por correo están en pausa. Mientras tanto, guarda tus juegos en Mi lista."
+    url = WEB + "/avisos/"
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": titulo, "description": desc, "url": url, "inLanguage": "es-ES"}
+    cab, pie = comun[0], comun[1]
+    cabecera = re.sub(r'<meta name="robots"[^>]*>', '<meta name="robots" content="noindex, follow">', cabeza(titulo, desc, url, WEB + "/img/juegos/ofertas/1091500.jpg", ld))
+    if 'content="noindex' not in cabecera:
+        cabecera = cabecera.replace("</title>", '</title>\n  <meta name="robots" content="noindex, follow">', 1)
+    return f"""{cabecera}{cab}<main class="contenedor pagina-categoria">
+    <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <span>Avisos y boletín</span></nav>
+    <h1 class="titulo-categoria">Los avisos por correo están en pausa</h1>
+    <p class="intro-categoria">Ahora mismo no se puede pedir el aviso de bajada de un juego ni el boletín semanal por correo. Mientras tanto, entra en <a href="/precios/">los precios de cualquier juego</a>, pulsa «Avísame cuando baje» y mira en <a href="/mi-lista/">Mi lista</a> cuáles han bajado.</p>
+    <p class="lm-nota">¿Ya estabas apuntado? Puedes darte de baja con el enlace de cualquier correo. Más detalles en la <a href="/legal/privacidad.html#avisos-correo">política de privacidad</a>.</p>
+  </main>
+{pie}"""
 
 
 def pagina_avisos(cabeza, comun):
@@ -147,6 +175,7 @@ BLOQUE_PRIV = """<!-- avisos-correo -->
 FRASE_VIEJA = "Esta web no tiene formularios, ni registro de usuarios, ni publicidad que te rastree."
 FRASE_NUEVA = ("Esta web no tiene registro de usuarios ni publicidad que te rastree. El único formulario es el de los avisos de precio y el boletín por correo, "
                "que es opcional (lo explicamos más abajo).")
+PAUSA = "    <p>Ahora mismo no admitimos altas nuevas. Lo que sigue se aplica a quien ya se apuntó.</p>\n"
 
 
 def aplicar_legal():
@@ -158,7 +187,9 @@ def aplicar_legal():
     n = n.replace(FRASE_NUEVA, FRASE_VIEJA)
     if activo():
         n = n.replace(FRASE_VIEJA, FRASE_NUEVA)
-        n = n.replace("    <h2>Tus derechos</h2>", "    " + BLOQUE_PRIV + "<h2>Tus derechos</h2>", 1)
+    if configurado():
+        bloque = BLOQUE_PRIV if activo() else BLOQUE_PRIV.replace("</h2>\n", "</h2>\n" + PAUSA, 1)
+        n = n.replace("    <h2>Tus derechos</h2>", "    " + bloque + "<h2>Tus derechos</h2>", 1)
     if n != t:
         open(f, "w", encoding="utf-8").write(n)
         print("legal/privacidad.html actualizado")
@@ -395,7 +426,7 @@ def main():
         print(__doc__)
         return 1
     enviar = "--enviar" in sys.argv
-    if not activo():
+    if not configurado():
         print("config.json sin «usuario»: función apagada.")
         return 0
     datos, juegos = cargar()
