@@ -55,6 +55,41 @@ class Niveles(unittest.TestCase):
         self.assertEqual(C.nivel_ficha(j, 70), 1)
         self.assertIn("rinde un poco menos", C.gtx1650(j))
 
+    def test_la_grafica_que_nombra_el_minimo_no_da_no_llega(self):
+        j = juego(110, 200)
+        j["min"]["citaG"] = ["RX 5500 XT"]
+        def nv(g):
+            return C.nivel(j, C.puntos()[g], g)
+        self.assertEqual(nv("RX 5500 XT"), 1)
+        self.assertEqual(C.nivel(j, C.puntos()["RX 5500 XT"]), 0)  # sin nombre, solo cuenta la nota
+        self.assertEqual(nv("RX 580"), 1)  # misma marca y más potente
+        self.assertEqual(nv("GTX 1060 3 GB"), 0)  # otra marca: la cita no le vale
+        self.assertEqual(nv("RTX 4060"), C.nivel(j, C.puntos()["RTX 4060"]))  # al resto no le cambia nada
+
+
+class FrasePC(unittest.TestCase):
+    def frase(self, i):
+        return P.frase_pc({"id": i, "nombre": i, "ficha": f"/requisitos/{i}/"})
+
+    def test_sin_grafica_publicada_no_se_inventa(self):
+        sin = [i for i, j in C.juegos().items() if not C.se_sabe(j)]
+        self.assertTrue({"megabonk", "hunger"} <= set(sin))
+        for i in sin:
+            f = self.frase(i)
+            self.assertIn("no publica qué gráfica necesita", f, i)
+            self.assertNotRegex(f, "(?i)gráfica básica|va en alto|integrada", i)
+        self.assertNotIn("en alto", self.frase("megabonk"))
+        self.assertIn("calcula desde una Arc B580", self.frase("hunger"))  # llega a la recomendada, que sí publica
+
+    def test_si_no_nombra_grafica_se_dice(self):
+        for i, j in C.juegos().items():
+            f = self.frase(i)
+            if j["min"].get("aprox"):
+                self.assertNotRegex(f, "(?i)gráfica básica", i)
+                self.assertIn("según nuestra estimación", f, i)
+            elif C.se_sabe(j):
+                self.assertIn(P.esc(C.minimo(j)), f, i)
+
 
 class Parecidos(unittest.TestCase):
     def test_una_etiqueta_generica_no_basta(self):

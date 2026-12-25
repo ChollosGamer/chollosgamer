@@ -145,17 +145,33 @@
     /* Si el juego no publica recomendados, usamos el doble del mínimo (se avisa en el resultado) */
     return j.rec || { g: j.min.g * 2, c: j.min.c * 2, ram: Math.max(j.min.ram, 8), estimado: true };
   }
+  /* Piezas por su nombre: potencia y marca. Las gráficas integradas no tienen marca: solo valen si el juego las nombra */
+  function fichero(grupos) {
+    var f = {};
+    Object.keys(grupos).forEach(function (g) { grupos[g].forEach(function (p) { f[p[0]] = { p: p[1], marca: (g.match(/^(NVIDIA|AMD|Intel)/) || [''])[0] }; }); });
+    return f;
+  }
+  var PIEZAS = { g: fichero(D.graficas), c: fichero(D.procesadores) };
+  /* ¿El mínimo del juego nombra esta pieza, o una más floja de su misma marca? */
+  function citada(j, k, nombre) {
+    var yo = PIEZAS[k][nombre];
+    return !!yo && ((k === 'g' ? j.min.citaG : j.min.citaC) || []).some(function (n) {
+      var o = PIEZAS[k][n];
+      return n === nombre || (!!yo.marca && yo.marca === o.marca && yo.p >= o.p);
+    });
+  }
   function publicaRec(j, k) { return !!j.rec && (j.rec.nose || '').indexOf(k) === -1; }
   /* null = no se sabe: el juego no dice qué pieza pide como mínimo. Solo se contesta si se llega a la recomendada, que sí publica */
-  function nivelConocido(j, k, x, corte) {
+  function nivelConocido(j, k, x, corte, nombre) {
     var hayRec = publicaRec(j, k);
     if ((j.min.nose || '').indexOf(k) !== -1 && !(hayRec && x >= j.rec[k] * 0.95)) return null;
-    return nivelPieza(x, j.min[k], hayRec ? j.rec[k] : j.min[k] * 2, corte);
+    /* Una pieza que el propio juego acepta como mínima no puede quedarse en «No llega», aunque puntúe menos que la otra que cita */
+    return nivelPieza(x, j.min[k], hayRec ? j.rec[k] : j.min[k] * 2, corte) || (citada(j, k, nombre) ? 1 : 0);
   }
   function evaluar(j, c, g, r) {
     var n = {
-      gpu: nivelConocido(j, 'g', g, 0.5),
-      cpu: nivelConocido(j, 'c', c, 0.3),
+      gpu: nivelConocido(j, 'g', g, 0.5, selGpu.value),
+      cpu: nivelConocido(j, 'c', c, 0.3, selCpu.value),
       ram: nivelRam(r, j.min.ram, requisitosRec(j).ram)
     };
     var niveles = [n.gpu, n.cpu, n.ram];
@@ -164,9 +180,10 @@
     return n;
   }
   /* Lo que se cuenta de cada pieza: [clase, texto] */
-  function estado(j, k, lv, x) {
+  function estado(j, k, lv, x, nombre) {
     if (lv === null) return ['', k === 'c' ? 'No lo sabemos: el juego no da un procesador comparable' : 'No lo sabemos: el juego no dice qué gráfica pide'];
     if (lv === 0) return ['mal', 'Por debajo del mínimo'];
+    if (x < j.min[k] && k !== 'ram' && citada(j, k, nombre)) return ['justo', 'Justo en el mínimo que publica el juego'];
     if (x < j.min[k]) return ['justo', 'Un poco por debajo del mínimo'];
     if (!publicaRec(j, k)) return [lv <= 2 ? 'justo' : 'bien', (lv <= 2 || k === 'ram' ? 'Cumple el mínimo' : 'Supera de sobra el mínimo') + ' (no publica el recomendado)'];
     return lv <= 2 ? ['justo', 'Entre el mínimo y el recomendado'] : ['bien', 'Cumple el recomendado'];
@@ -211,7 +228,7 @@
 
     var ul = el('ul', 'lm-piezas');
     [['gpu', 'Gráfica', selGpu.value, 'g', g], ['cpu', 'Procesador', selCpu.value, 'c', c], ['ram', 'RAM', r + ' GB', 'ram', r]].forEach(function (f) {
-      var est = estado(j, f[3], n[f[0]], f[4]);
+      var est = estado(j, f[3], n[f[0]], f[4], f[2]);
       var li = el('li', ('lm-pieza ' + est[0]).trim());
       li.appendChild(el('span', 'lm-pieza-nombre', f[1] + ': ' + f[2]));
       li.appendChild(el('span', 'lm-pieza-estado', est[1]));

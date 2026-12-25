@@ -467,16 +467,22 @@ def frase_pc(j):
     enlace = f'<a href="{esc(j["ficha"])}">requisitos de {esc(j["nombre"])}</a>'
     if not x:
         return f"Antes de comprar, mira si tu PC lo mueve: {enlace}."
-    n = comparar.nivel_ficha
-    altas = [g for g, clave, _ in sorted(comparar.GRAFICAS, key=lambda g: comparar.puntos()[g[1]]) if n(x, comparar.puntos()[clave]) >= 3]
+    n, p = comparar.nivel_ficha, comparar.puntos()
+    altas = [g for g, clave, _ in sorted(comparar.GRAFICAS, key=lambda g: p[g[1]]) if comparar.se_sabe(x, p[clave]) and n(x, p[clave], clave) >= 3]
+    ram = f"{comparar.gb(x['min']['ram'])} de RAM"
+    if not comparar.se_sabe(x):  # sin gráfica mínima publicada solo se habla de las que llegan a la recomendada
+        t = f" Para jugarlo en alto a 1080p, calcula desde una {altas[0]}." if altas and x.get("rec") else ""
+        return f"<strong>Tu PC:</strong> pide como mínimo {ram}, pero no publica qué gráfica necesita.{t} Mira los {enlace}."
     if len(altas) == len(comparar.GRAFICAS):
         t = f"va en alto hasta con la {altas[0]}, la gráfica integrada de muchos portátiles"
     elif altas:
         t = f"para jugarlo en alto a 1080p, calcula desde una {altas[0]}"
     else:
         t = "es muy exigente: ninguna de las gráficas de nuestras comparativas lo mueve en alto"
+    if x["min"].get("aprox"):  # solo da la memoria o la versión de DirectX: el nivel es una estimación
+        return f"<strong>Tu PC:</strong> pide como mínimo {ram} y no nombra ningún modelo de gráfica; según nuestra estimación, {t}. Compruébalo en los {enlace}."
     minimo = esc(comparar.minimo(x))
-    return f"<strong>Tu PC:</strong> pide como mínimo {minimo} y {comparar.gb(x['min']['ram'])} de RAM; {t}. Compruébalo en los {enlace}."
+    return f"<strong>Tu PC:</strong> pide como mínimo {minimo} y {ram}; {t}. Compruébalo en los {enlace}."
 
 
 def parecidos(j):

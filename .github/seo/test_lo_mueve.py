@@ -11,7 +11,9 @@ import unittest
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [AQUI, os.path.join(AQUI, "..", "precios")]
+import citadas as K  # noqa: E402
 import comparar as C  # noqa: E402
+import comparativas as V  # noqa: E402
 import fichas_requisitos as F  # noqa: E402
 
 CPU = "De prueba"  # lo añade lo_mueve_node.js: nunca frena, así manda la gráfica
@@ -98,7 +100,7 @@ class Herramienta(unittest.TestCase):
             for i, j in C.juegos().items():
                 if "c" in j["min"].get("nose", ""):
                     continue  # el procesador no se puede juzgar: ver test_lo_que_no_se_publica
-                self.assertEqual(res[i], str(C.nivel_ficha(j, p)) if C.se_sabe(j, p) else "nd", (g, i))
+                self.assertEqual(res[i], str(C.nivel_ficha(j, p, g)) if C.se_sabe(j, p) else "nd", (g, i))
 
     def test_por_debajo_del_minimo_nunca_pasa_de_justito(self):
         for g, res in self.todo.items():
@@ -109,8 +111,36 @@ class Herramienta(unittest.TestCase):
     def test_mas_grafica_nunca_empeora(self):
         orden = sorted(self.graficas, key=C.puntos().get)
         for i in C.juegos():
-            niveles = [int(self.todo[g][i]) for g in orden if self.todo[g][i] != "nd"]
-            self.assertEqual(niveles, sorted(niveles), i)
+            for marca in ("NVIDIA", "AMD", "Intel", ""):  # entre marcas no: la que nombra el mínimo pasa de «No llega» a «justito»
+                niveles = [int(self.todo[g][i]) for g in orden if C.marca(g) == marca and self.todo[g][i] != "nd"]
+                self.assertEqual(niveles, sorted(niveles), (i, marca))
+            sin_cita = [max(1, int(self.todo[g][i])) for g in orden if self.todo[g][i] != "nd"]
+            self.assertEqual(sin_cita, sorted(sin_cita), i)
+
+    def test_lo_que_nombra_el_minimo_no_da_no_llega(self):
+        """Las gráficas y los procesadores que cita la tabla oficial de la ficha dan como mucho «justito», nunca «No llega»."""
+        self.assertGreater(sum("citaG" in j["min"] for j in C.juegos().values()), 30)
+        casos = []
+        for i, j in C.juegos().items():
+            g, c = K.citadas(j)
+            self.assertEqual((j["min"].get("citaG", []), j["min"].get("citaC", [])), (g, c), f"{i}: ejecuta .github/seo/citadas.py")
+            casos += [(i, x, CPU) for x in g] + [(i, POTENTE, x) for x in c]
+        for (i, g, c), d in zip(casos, preguntar(detalles=[[c, g, 64, i, True] for i, g, c in casos])["detalles"]):
+            self.assertIn("nivel-1", d["clase"], (i, g, c))
+            self.assertNotIn("Por debajo del mínimo", d["texto"], (i, g, c))
+
+    def test_la_cita_no_beneficia_a_otras_marcas(self):
+        self.assertIn("nivel-1", detalle("pragmata", "RX 5500 XT")["clase"])
+        self.assertIn("nivel-0", detalle("pragmata", "GTX 1060 3 GB")["clase"])
+        self.assertIn("nivel-0", detalle("pragmata", "AMD Radeon 780M")["clase"])
+        self.assertIn("nivel-1", detalle("borderlands-4", POTENTE, cpu="Ryzen 7 2700X")["clase"])
+        self.assertIn("nivel-0", detalle("borderlands-4", POTENTE, cpu="Ryzen 5 1600 / 1600X")["clase"])
+
+    def test_comparativas_al_dia(self):
+        self.assertEqual(len(V.paginas()), 12)
+        for ruta in V.paginas():
+            t = F.leer(ruta)
+            self.assertEqual(V.comparativa(t), t, f"{ruta}: ejecuta .github/seo/comparativas.py")
 
     def test_lo_que_no_se_publica(self):
         for i in ("megabonk", "oneshot", "scrap-mechanic", "hunger"):

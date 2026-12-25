@@ -200,7 +200,7 @@ def grafica(t, nombre, clave, url):
     por = {k: [] for k in range(6)}
     for j in C.juegos().values():
         if C.se_sabe(j, p):
-            por[C.nivel(j, p)].append(j)
+            por[C.nivel(j, p, clave)].append(j)
     total = sum(map(len, por.values()))  # los que no publican qué gráfica piden no cuentan
     for k, js in por.items():
         js.sort(key=lambda j: j["nombre"].lower())
