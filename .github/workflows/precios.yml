@@ -46,6 +46,11 @@ jobs:
       - name: Rehacer listas por tipo de búsqueda
         run: python3 .github/intenciones/generar.py
 
+      # La herramienta «¿Lo mueve mi PC?» y las fichas tienen que decir lo mismo. Si falla, los precios se publican igual.
+      - name: Probar «¿Lo mueve mi PC?»
+        continue-on-error: true
+        run: python3 .github/seo/test_lo_mueve.py
+
       # Fichas de /requisitos/: comparaciones con los requisitos de js/lo-mueve-datos.js. Sin red y sin precios: los días en que
       # no se añade ni cambia ningún juego, no toca nada. Lo calcula todo antes de escribir; si falla, los precios se publican igual.
       - name: Rehacer las comparaciones de las fichas de requisitos
