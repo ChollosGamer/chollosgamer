@@ -3,8 +3,9 @@
 
 Se ejecutan después de .github/precios/precios.py (workflow precios.yml), con los precios de hoy
 (datos/precios.json), las etiquetas de .github/intenciones/etiquetas.txt y los requisitos de
-js/lo-mueve-datos.js. Solo se publica una página si tiene al menos MIN_JUEGOS juegos vigentes;
-si un día baja de ese número, la página se retira sola (y sale del sitemap).
+js/lo-mueve-datos.js. Una lista se estrena cuando tiene al menos MIN_JUEGOS juegos vigentes. Desde entonces conserva su
+dirección para siempre (Google y otras webs ya la enlazan): si un día se queda con pocos o ninguno (por ejemplo, sin rebajas
+en Steam), lo dice y enlaza a listas que sí tienen; cuando vuelve a haber juegos, sale como siempre.
 
 Uso (desde la raíz del repo): python3 .github/intenciones/generar.py
 """
@@ -53,16 +54,22 @@ src = open(os.path.join(RAIZ, "js", "lo-mueve-datos.js"), encoding="utf-8").read
 for m in re.finditer(r'\{\s*id: "([^"]+)".*?min: \{\s*g: (\d+)', src, re.S):
     MING.setdefault(m.group(1), int(m.group(2)))
 
-LISTA = []
-for j in juegos:
-    g = datos["juegos"].get(j["id"], {})
-    sp, ip = P.vigente(g, HOY)
-    if not sp or sp.get("gratis") or not sp.get("inicial"):
-        continue
-    mejor = min([sp["final"]] + ([ip["precio"]] if ip else []))
-    LISTA.append({"j": j, "id": j["id"], "nombre": j["nombre"], "sp": sp, "ip": ip, "mejor": mejor,
-                  "desc": max(0, round(100 - mejor * 100 / sp["inicial"])),
-                  "etq": ETQ.get(j["id"], set()), "g": MING.get(j["id"])})
+def con_precio(datos):
+    """Los juegos con precio vigente en Steam, que son los que pueden salir en las listas."""
+    out = []
+    for j in juegos:
+        g = datos["juegos"].get(j["id"], {})
+        sp, ip = P.vigente(g, HOY)
+        if not sp or sp.get("gratis") or not sp.get("inicial"):
+            continue
+        mejor = min([sp["final"]] + ([ip["precio"]] if ip else []))
+        out.append({"j": j, "id": j["id"], "nombre": j["nombre"], "sp": sp, "ip": ip, "mejor": mejor,
+                    "desc": max(0, round(100 - mejor * 100 / sp["inicial"])),
+                    "etq": ETQ.get(j["id"], set()), "g": MING.get(j["id"])})
+    return out
+
+
+LISTA = con_precio(datos)
 for x in LISTA:
     P.TODOS.append(x["j"])
 
@@ -359,6 +366,11 @@ def visibles(p):
 
 def datos_curiosos(sel, tienda=None):
     n = len(sel)
+    if n == 1:
+        x = sel[0]
+        rebaja = f" (-{desc_tienda(x, tienda)} % sobre el precio oficial)" if desc_tienda(x, tienda) else ""
+        return (f"Hoy solo hay <strong>1 juego</strong> que cumple esta búsqueda: <a href=\"/precios/{x['id']}/\">{esc(x['nombre'])}</a>, "
+                f"a {euros(precio_tienda(x, tienda))}{rebaja}.")
     barato = min(sel, key={"ig": ordenar_ig, "steam": ordenar_steam}.get(tienda, ordenar_precio))
     mayor = max(sel, key=lambda x: (desc_tienda(x, tienda), -precio_tienda(x, tienda)))
     bajo10 = sum(1 for x in sel if precio_tienda(x, tienda) < 1000)
@@ -367,14 +379,69 @@ def datos_curiosos(sel, tienda=None):
          f"<a href=\"/precios/{barato['id']}/\">{esc(barato['nombre'])}</a> a {euros(precio_tienda(barato, tienda))}")
     if desc_tienda(mayor, tienda) >= 20:
         t += f" y la mayor rebaja es la de <a href=\"/precios/{mayor['id']}/\">{esc(mayor['nombre'])}</a> (-{desc_tienda(mayor, tienda)} % sobre el precio oficial)"
-    t += f". {rebaj} de ellos tienen rebaja activa en Steam"
+    t += ". Ninguno tiene rebaja activa en Steam" if not rebaj else f". {rebaj} de ellos {'tiene' if rebaj == 1 else 'tienen'} rebaja activa en Steam"
     if 0 < bajo10 < n:
-        t += f" y {bajo10} cuestan menos de 10 €"
+        t += f" y {bajo10} {'cuesta' if bajo10 == 1 else 'cuestan'} menos de 10 €"
     return t + "."
 
 
+# ------------------------------------------------------------------ listas con pocos juegos o ninguno
+DE_REBAJAS = ("rebajados-hoy", "steam-ofertas-del-75", "steam-mas-baratos-que-instant-gaming", "mitad-de-precio")  # dependen de las rebajas de Steam
+COMPARAN_IG = ("mas-baratos-en-instant-gaming", "steam-mas-baratos-que-instant-gaming")
+RECAMBIOS = ("mitad-de-precio", "mas-baratos-en-instant-gaming", "menos-de-5-euros", "menos-de-10-euros", "menos-de-20-euros")
+
+
+def llena(p):
+    """¿Tiene juegos de sobra hoy? Solo a estas se manda gente desde otras páginas."""
+    return len(p["sel"]) >= MIN_JUEGOS
+
+
+def alternativas(p, publicadas, n=5):
+    """Listas con juegos para quien llega a una que no los tiene: del mismo género, las de recambio y de la misma tienda."""
+    otras = [q for q in publicadas if llena(q) and q["slug"] != p["slug"]]
+    grupos = [[q for q in otras if p["etq"] and q["etq"] == p["etq"]][:3],
+              sorted((q for q in otras if q["slug"] in RECAMBIOS), key=lambda q: RECAMBIOS.index(q["slug"])),
+              [q for q in otras if p["tienda"] and q["tienda"] == p["tienda"]], otras]
+    sel = []
+    for q in (q for g in grupos for q in g):
+        if q not in sel:
+            sel.append(q)
+    return sel[:n]
+
+
+def aviso_pocos(p, publicadas):
+    """Bloque que sale cuando la lista tiene pocos juegos o ninguno. Solo dice lo que se sabe con los datos de hoy."""
+    if p["sel"]:
+        titulo, texto = "Hoy hay pocos juegos en esta lista", "Son todos los que la cumplen hoy: no rellenamos con otros."
+    elif (p["tienda"] == "ig" or p["slug"] in COMPARAN_IG) and not any(x["ip"] for x in LISTA):
+        titulo, texto = "Ahora mismo no podemos rellenar esta lista", "Hoy no tenemos precios recientes de Instant Gaming, así que no sabemos qué juegos la cumplen."
+    else:
+        titulo = "Ahora mismo no hay ningún juego en esta lista"
+        texto = f"Hemos mirado los {len(LISTA)} juegos con precio reciente en Steam que vigilamos y ninguno la cumple."
+    texto += " Lo comprobamos cada mañana y, en cuanto haya más, saldrán aquí."
+    reb = P.proximas_rebajas(HOY) if p["slug"] in DE_REBAJAS else None
+    if reb and not reb[2]:
+        texto += (f' Las próximas grandes rebajas de Steam empiezan el {P.fecha_corta(reb[1])}: '
+                  'mira el <a href="/articulos/calendario-rebajas-steam.html">calendario de rebajas</a>.')
+    lis = "".join(f'<li><a href="/juegos/{q["slug"]}/">{esc(q["h1"])}</a> ({len(q["sel"])} juegos)</li>' for q in alternativas(p, publicadas))
+    otras = f"\n      <p>Mientras tanto, estas listas sí tienen juegos hoy:</p>\n      <ul>{lis}</ul>" if lis else ""
+    return f"""    <section class="ficha-bloque" aria-labelledby="{"pocos-juegos" if p["sel"] else "sin-juegos"}">
+      <h2 class="titulo-seccion" id="{"pocos-juegos" if p["sel"] else "sin-juegos"}">{titulo}</h2>
+      <p>{texto}</p>{otras}
+    </section>
+"""
+
+
+def descripcion(p):
+    if p["sel"]:
+        return p["desc"]
+    d = f"{p['h1']}: ahora mismo no hay ninguno."
+    cola = " Lo comprobamos cada mañana; mientras, mira otras listas con precios de hoy."
+    return d + cola if len(d + cola) <= 160 else d
+
+
 def relacionadas(p, publicadas, n=10):
-    otras = [q for q in publicadas if q["slug"] != p["slug"]]
+    otras = [q for q in publicadas if q["slug"] != p["slug"] and llena(q)]
     prio = []
     if p["etq"]:
         prio = [q for q in otras if q["etq"] == p["etq"]]
@@ -391,43 +458,59 @@ def html_pagina(p, publicadas):
     cab = P.marcar_menu(cab, "/juegos/")
     url = f"{WEB}/juegos/{p['slug']}/"
     sel = visibles(p)
-    og = P.portada(p["sel"][0]["j"])[1]
+    og = P.portada(sel[0]["j"])[1] if sel else WEB + "/img/juegos/ofertas/1091500.jpg"
+    desc = descripcion(p)
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "name": p["titulo"], "description": p["desc"], "url": url, "inLanguage": "es-ES", "dateModified": HOY,
+        {"@type": "CollectionPage", "name": p["titulo"], "description": desc, "url": url, "inLanguage": "es-ES", "dateModified": HOY,
          "mainEntity": {"@type": "ItemList", "numberOfItems": len(sel),
                         "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": x["nombre"], "url": f"{WEB}/precios/{x['id']}/"} for i, x in enumerate(sel[:20])]}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Inicio", "item": WEB + "/"},
             {"@type": "ListItem", "position": 2, "name": "Juegos de PC por búsqueda", "item": WEB + "/juegos/"},
             {"@type": "ListItem", "position": 3, "name": p["h1"], "item": url}]}]}
+    if not sel:
+        del ld["@graph"][0]["mainEntity"]
     art = ""
     if p["etq"] in ARTICULOS:
         u, t = ARTICULOS[p["etq"]]
         art = f'<li><a href="{u}">{esc(t)}</a></li>'
     extra = ""
-    if p["extra"] and any(q["slug"] == p["extra"][0] for q in publicadas):
+    if p["extra"] and any(q["slug"] == p["extra"][0] and llena(q) for q in publicadas):
         extra = f' <a href="/juegos/{p["extra"][0]}/">{esc(p["extra"][1])}</a>.'
-    return f"""{P.cabeza(p["titulo"], p["desc"], url, og, ld)}{cab}<main class="contenedor pagina-categoria">
-    <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <a href="/juegos/">Juegos de PC por búsqueda</a> › <span>{esc(p["h1"])}</span></nav>
-    <h1 class="titulo-categoria">{esc(p["h1"])}</h1>
-    <p class="intro-categoria">{datos_curiosos(p["sel"], p.get("tienda"))}</p>
-    <p class="intro-categoria">{esc(p["intro"])}{extra}</p>
-    <p class="pr-fecha">Precios comprobados el {esc(P.fecha_larga(datos["actualizado"]))} a las {datos["actualizado"][11:16]}. Se actualizan solos cada mañana.</p>
-    <section class="bloque-articulos" aria-labelledby="lista-juegos">
+    intro = f"{esc(p['intro'])}{extra}"
+    if sel:
+        intro = f"""    <p class="intro-categoria">{datos_curiosos(p["sel"], p["tienda"])}</p>
+    <p class="intro-categoria">{intro}</p>"""
+        rejilla = f"""    <section class="bloque-articulos" aria-labelledby="lista-juegos">
       <h2 class="titulo-seccion" id="lista-juegos">{p["subtitulo"]}</h2>
       <small class="credito-imagen">{credito(sel)}</small>
       <div class="rejilla">
         <span hidden></span>
-{chr(10).join(tarjeta(x, p.get("tienda")) for x in sel)}
+{chr(10).join(tarjeta(x, p["tienda"]) for x in sel)}
       </div>
     </section>
-    <section class="ficha-bloque" aria-labelledby="otras-busquedas">
+"""
+    else:
+        intro, rejilla = f'    <p class="intro-categoria"><strong>Qué sale en esta lista cuando hay juegos:</strong> {intro}</p>', ""
+    if not llena(p):
+        rejilla += aviso_pocos(p, publicadas)
+    return f"""{P.cabeza(p["titulo"], desc, url, og, ld)}{cab}<main class="contenedor pagina-categoria">
+    <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <a href="/juegos/">Juegos de PC por búsqueda</a> › <span>{esc(p["h1"])}</span></nav>
+    <h1 class="titulo-categoria">{esc(p["h1"])}</h1>
+{intro}
+    <p class="pr-fecha">Precios comprobados el {esc(P.fecha_larga(datos["actualizado"]))} a las {datos["actualizado"][11:16]}. Se actualizan solos cada mañana.</p>
+{rejilla}    <section class="ficha-bloque" aria-labelledby="otras-busquedas">
       <h2 class="titulo-seccion" id="otras-busquedas">Otras listas que te pueden interesar</h2>
       <ul>{art}{relacionadas(p, publicadas)}</ul>
       <p class="pr-enlaces"><a class="lm-enlace" href="/precios/">Precios de todos los juegos</a> <a class="lm-enlace" href="/pc/#ofertas">Ofertas de PC de esta semana</a> <a class="lm-enlace" href="/lo-mueve-mi-pc/">¿Lo mueve mi PC?</a></p>
     </section>
   </main>
 {pie}"""
+
+
+def cuantos(p):
+    n = len(p["sel"])
+    return "ahora mismo, ninguno" if not n else "1 juego" if n == 1 else f"{n} juegos"
 
 
 def html_indice(publicadas):
@@ -445,7 +528,7 @@ def html_indice(publicadas):
     bloques = ""
     for t, ps in grupos:
         if ps:
-            lis = "".join(f'<li><a href="/juegos/{q["slug"]}/">{esc(q["h1"])}</a> ({len(q["sel"])} juegos)</li>' for q in ps)
+            lis = "".join(f'<li><a href="/juegos/{q["slug"]}/">{esc(q["h1"])}</a> ({cuantos(q)})</li>' for q in ps)
             bloques += f'    <section class="ficha-bloque"><h2 class="titulo-seccion">{t}</h2><ul>{lis}</ul></section>\n'
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "name": titulo, "description": desc, "url": url, "inLanguage": "es-ES", "dateModified": HOY},
@@ -455,7 +538,7 @@ def html_indice(publicadas):
     return f"""{P.cabeza(titulo, desc, url, WEB + "/img/juegos/ofertas/1091500.jpg", ld)}{cab}<main class="contenedor pagina-categoria">
     <nav class="migas" aria-label="Estás en"><a href="/">Inicio</a> › <span>Juegos de PC por búsqueda</span></nav>
     <h1 class="titulo-categoria">Juegos de PC por tipo de búsqueda</h1>
-    <p class="intro-categoria">Listas de los {n} juegos que vigilamos, agrupadas como se buscan: por género, por lo que quieres gastar o por lo que aguanta tu PC. Se rehacen solas cada mañana con el precio más bajo entre Steam e Instant Gaming, y solo se muestran las listas que tienen juegos suficientes ese día.</p>
+    <p class="intro-categoria">Listas de los {n} juegos que vigilamos, agrupadas como se buscan: por género, por lo que quieres gastar o por lo que aguanta tu PC. Se rehacen solas cada mañana con el precio más bajo entre Steam e Instant Gaming, y al lado de cada una pone cuántos juegos tiene hoy.</p>
 {bloques}  </main>
 {pie}"""
 
@@ -471,7 +554,7 @@ def enlazar(publicadas):
             t = t[:k] + marca_i + bloque + marca_f + "\n  " + t[k:]
         open(ruta, "w", encoding="utf-8").write(t)
     # /precios/: lista completa de temas
-    lis = "".join(f'<li><a href="/juegos/{p["slug"]}/">{esc(p["h1"])}</a></li>' for p in publicadas[:12])
+    lis = "".join(f'<li><a href="/juegos/{p["slug"]}/">{esc(p["h1"])}</a></li>' for p in [q for q in publicadas if llena(q)][:12])
     poner(os.path.join(RAIZ, "precios", "index.html"),
           f'<section class="ficha-bloque"><h2 class="titulo-seccion">Busca por tipo de juego</h2><ul>{lis}</ul><p><a href="/juegos/">Ver todas las listas</a></p></section>')
     # cada ficha de precios: hasta 4 listas donde se ve el juego (no basta con que cumpla: tiene que estar entre los mostrados)
@@ -492,6 +575,8 @@ def enlazar(publicadas):
 
 def contenido(t):
     """Los juegos y precios de una lista: lo que decide si ha cambiado (la hora de la comprobación no cuenta)."""
+    if 'id="sin-juegos"' in t:
+        return "sin juegos"  # que cambien las listas de recambio no es un cambio de esta
     m = re.search(r'<div class="rejilla">.*?</section>', t, re.S)
     return re.sub(r"\s+", " ", m.group(0)) if m else "".join(re.findall(r'<ul>.*?</ul>', t[t.index("<main"):], re.S))
 
@@ -513,42 +598,59 @@ def sitemap(fechas):
     open(f, "w", encoding="utf-8").write(t)
 
 
+def ya_publicadas(raiz, mapa):
+    """Listas que ya tienen dirección: las del sitemap y las que están en la carpeta."""
+    en_disco = {d for d in os.listdir(raiz) if os.path.exists(os.path.join(raiz, d, "index.html"))} if os.path.isdir(raiz) else set()
+    return en_disco | {s.strip("/") for s in mapa if s}
+
+
 def main():
+    if not LISTA:  # sin ningún precio vigente no se sabe nada: decir «hoy no hay rebajas» sería mentira
+        print("::warning title=Listas sin rehacer::Ningún juego tiene precio vigente de Steam: /juegos/ se queda como estaba")
+        return
     P.COMUN = P.trozos_comunes()
     P.datos_globales = datos
     paginas = construir()
+    raiz = os.path.join(RAIZ, "juegos")
+    mapa = dict(re.findall(re.escape(WEB) + r"/juegos/([^<]*)</loc><lastmod>([^<]*)<", open(os.path.join(RAIZ, "sitemap.xml"), encoding="utf-8").read()))
+    fijas = ya_publicadas(raiz, mapa)
     publicadas, descartadas = [], []
     for p in paginas:
-        if len(p["sel"]) < MIN_JUEGOS:
+        if not llena(p) and p["slug"] not in fijas:
             descartadas.append((p["slug"], len(p["sel"])))
             continue
-        if len(p["titulo"]) > 65 or len(p["desc"]) > 160:
-            print(f"AVISO SEO {p['slug']}: título {len(p['titulo'])} / descripción {len(p['desc'])}", file=sys.stderr)
+        if len(p["titulo"]) > 65 or len(descripcion(p)) > 160:
+            print(f"AVISO SEO {p['slug']}: título {len(p['titulo'])} / descripción {len(descripcion(p))}", file=sys.stderr)
         publicadas.append(p)
+    perdidas = fijas - {p["slug"] for p in paginas}
+    if perdidas:  # solo pasa si alguien quita o renombra una lista en este archivo
+        print(f"::warning title=Listas que desaparecen::Estaban publicadas y ya no se generan (darán 404): {', '.join(sorted(perdidas))}")
     iguales = {}
-    for p in publicadas:
+    for p in (p for p in publicadas if p["sel"]):
         iguales.setdefault(frozenset(x["id"] for x in visibles(p)), []).append(p["slug"])
     for slugs in iguales.values():
         if len(slugs) > 1:
             print(f"AVISO listas repetidas (enseñan los mismos juegos): {', '.join(slugs)}", file=sys.stderr)
-    raiz = os.path.join(RAIZ, "juegos")
-    mapa = dict(re.findall(re.escape(WEB) + r"/juegos/([^<]*)</loc><lastmod>([^<]*)<", open(os.path.join(RAIZ, "sitemap.xml"), encoding="utf-8").read()))
     viejas = {}
     for s in mapa:
         ruta = os.path.join(raiz, *s.split("/"), "index.html") if s else os.path.join(raiz, "index.html")
         if os.path.exists(ruta):
             viejas[s] = open(ruta, encoding="utf-8").read()
+    nuevas = [("", html_indice(publicadas))] + [(p["slug"] + "/", html_pagina(p, publicadas)) for p in publicadas]
     if os.path.isdir(raiz):
         shutil.rmtree(raiz)
     os.makedirs(raiz)
     fechas = {}
-    for s, t in [("", html_indice(publicadas))] + [(p["slug"] + "/", html_pagina(p, publicadas)) for p in publicadas]:
+    for s, t in nuevas:
         t, fechas[s] = fechar(t, viejas.get(s), mapa.get(s))
         os.makedirs(os.path.join(raiz, s), exist_ok=True)
         open(os.path.join(raiz, s, "index.html"), "w", encoding="utf-8").write(t)
     enlazar(publicadas)
     sitemap(fechas)
     print(f"Páginas por intención publicadas: {len(publicadas)}")
+    cortas = [f"{p['slug']} ({len(p['sel'])})" for p in publicadas if not llena(p)]
+    if cortas:
+        print("Con pocos juegos o ninguno, conservan su dirección: " + ", ".join(cortas))
     if descartadas:
         print("Sin publicar (menos de %d juegos): %s" % (MIN_JUEGOS, ", ".join(f"{s} ({n})" for s, n in descartadas)))
 
