@@ -164,9 +164,9 @@ def ficha(t, i, gratis):
     t = re.sub(re.escape(INI) + ".*?" + re.escape(FIN) + r"\n?", "", t, flags=re.S)
     k = t.index('    <section class="ficha-bloque" aria-labelledby="titulo-errores">')
     t = t[:k] + bloque(i) + "\n" + t[k:]
-    # final: los parecidos ya van en su tabla; a los gratis, que no tienen géneros puestos, se les enlazan otros gratis
+    # final: los parecidos ya van en su tabla (de pago casi todos); a los gratis se les enlazan además otros gratis
     lis = ""
-    if i in gratis and not C.parecidos(i):
+    if i in gratis:
         p = gratis.index(i)
         lis = '<li class="rel-sep"><strong>Más juegos gratis</strong></li>' + "".join(
             f'<li><a href="{o["ficha"]}">Requisitos de {esc(o["nombre"])}</a></li>'

@@ -1000,3 +1000,52 @@ warhammer-40-000-space-marine-anniversary-edition: shooter accion
 magicka: accion rol cooperativo
 travellers-rest: gestion aventura rol simulacion indie cooperativo online
 orion-prelude: shooter accion aventura rol indie cooperativo online
+
+# Juegos sin página de precios (gratis o fuera de juegos.json): no salen en /juegos/; sus etiquetas sirven para las comparaciones de /requisitos/
+# Sin etiquetar a propósito: vrchat (es una plataforma social, ningún género de la lista lo describe bien)
+aion-2: rol online
+apex-legends: shooter accion online
+arena-breakout-infinite: shooter accion online
+black-desert: rol mundo-abierto accion online
+call-of-duty-warzone: shooter accion online
+content-warning: terror indie cooperativo online
+counter-strike-2: shooter accion online
+delta-force: shooter accion online
+destiny-2: shooter rol accion cooperativo online
+dota-2: estrategia accion online
+efootball: deportes online
+epic-seven: rol
+eternal-return: estrategia accion online
+final-fantasy-xiv-online: rol cooperativo online
+fortnite: shooter accion online
+genshin-impact: mundo-abierto rol accion aventura cooperativo
+league-of-legends: estrategia accion online
+lies-of-p: soulslike rol accion
+limbus-company: rol
+los-sims-4: simulacion
+lost-ark: rol accion cooperativo online
+magic-the-gathering-arena: estrategia online
+maplestory: rol online
+marvel-rivals: shooter accion online
+minecraft: supervivencia mundo-abierto cooperativo online
+naraka-bladepoint: accion online
+once-human: supervivencia mundo-abierto shooter cooperativo online
+overwatch: shooter accion online
+path-of-exile: rol accion cooperativo online
+path-of-exile-2: rol accion cooperativo online
+persona-5-the-phantom-x: rol
+pubg-battlegrounds: shooter accion online
+rainbow-six-siege: shooter accion online
+rocket-league: deportes carreras online
+seven-deadly-sins-origin: mundo-abierto rol accion
+the-elder-scrolls-online: rol mundo-abierto cooperativo online
+the-finals: shooter accion online
+the-first-descendant: shooter rol accion cooperativo online
+valorant: shooter accion online
+war-thunder: simulacion accion online
+warframe: shooter accion cooperativo online
+where-winds-meet: mundo-abierto rol accion cooperativo online
+world-of-tanks: accion online
+world-of-warships: accion online
+yu-gi-oh-master-duel: estrategia online
+zenless-zone-zero: rol accion

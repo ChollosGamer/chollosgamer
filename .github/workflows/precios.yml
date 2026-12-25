@@ -33,6 +33,7 @@ jobs:
           python3 .github/precios/test_precios.py
           python3 .github/precios/test_guias.py
           python3 .github/precios/test_comparar.py
+          python3 .github/intenciones/test_listas.py
           python3 .github/boletin/test_avisos.py
 
       - name: Descargar precios y rehacer páginas
