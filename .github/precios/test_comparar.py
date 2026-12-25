@@ -51,7 +51,7 @@ class Niveles(unittest.TestCase):
 
     def test_por_debajo_del_minimo_nunca_va_en_alto(self):
         j = juego(75, 75)
-        self.assertEqual(C.nivel(j, 70), 3)
+        self.assertEqual(C.nivel(j, 70), 1)
         self.assertEqual(C.nivel_ficha(j, 70), 1)
         self.assertIn("rinde un poco menos", C.gtx1650(j))
 

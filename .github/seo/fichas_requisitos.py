@@ -40,7 +40,8 @@ def descripcion(j):
     n, m, r = j["nombre"], j["min"], j.get("rec")
     disco = f" y {C.gb(j['disco'])} libres" if (j.get("disco") or 0) > 1 else ""
     coma = "," if disco else " y"
-    partes = [f"{n} en PC pide como mínimo {C.minimo(j)}{coma} {C.gb(m['ram'])} de RAM{disco}."]
+    primera = f"{n} en PC pide {C.gb(m['ram'])} de RAM{disco}, pero no publica qué gráfica necesita." if not C.se_sabe(j) else None
+    partes = [primera or f"{n} en PC pide como mínimo {C.minimo(j)}{coma} {C.gb(m['ram'])} de RAM{disco}."]
     if r and (r["txt"][1], r["ram"]) != (m["txt"][1], m["ram"]):
         partes.append(f" Recomendado: {C.minimo(j, 'rec')} y {C.gb(r['ram'])}.")
     partes.append(" Comprueba si tu PC lo mueve.")
@@ -53,6 +54,10 @@ def descripcion(j):
 def tabla_graficas(j):
     """Desde qué gráfica de las comparativas se llega a cada nivel. Solo los niveles en los que alguna se queda."""
     niveles, n = C.niveles(j), esc(j["nombre"])
+    if not C.se_sabe(j):
+        rec = f" Lo que sí recomienda es una {esc(C.minimo(j, 'rec'))}." if j.get("rec") else ""
+        return (f'    <section class="ficha-bloque" aria-labelledby="titulo-graficas">\n      <h2 class="titulo-seccion" id="titulo-graficas">'
+                f'Con qué gráfica va bien {n}</h2>\n      <p>No lo sabemos: el juego no publica qué gráfica necesita como mínimo.{rec}</p>\n    </section>\n')
 
     def nombres(k):  # las más modestas de ese nivel; dos si rinden igual
         con = [(g, u) for g, u, x in niveles if x == k]
@@ -74,7 +79,8 @@ def tabla_graficas(j):
             filas = f'<tr><th scope="row">{C.NIVELES[3]}</th><td>Ninguna de las {len(niveles)} que comparamos: hace falta una más potente que la {niveles[-1][0]}</td></tr>' + filas
         cuerpo = f'<div class="tabla-scroll"><table class="tabla-comparar"><tbody>{filas}</tbody></table></div>'
     nota = ('<p class="lm-nota">Estimación nuestra a partir de los requisitos oficiales, con procesador y RAM a la altura.'
-            + ("" if j.get("rec") else " El juego no publica recomendados: usamos el doble del mínimo.") + "</p>")
+            + ("" if j.get("rec") else " El juego no publica recomendados: usamos el doble del mínimo.")
+            + (" El juego no nombra ninguna gráfica, solo memoria o versión de DirectX u OpenGL: tómalo como orientativo." if j["min"].get("aprox") else "") + "</p>")
     return (f'    <section class="ficha-bloque" aria-labelledby="titulo-graficas">\n      <h2 class="titulo-seccion" id="titulo-graficas">'
             f'Con qué gráfica va bien {n}</h2>\n      {cuerpo}\n      {nota}\n    </section>\n')
 
@@ -152,6 +158,14 @@ def ficha(t, i, gratis):
     t = re.sub(r"      <p>Es una estimación nuestra a partir de los requisitos oficiales\.[^\n]*</p>\n", "", t)
     t = re.sub(r'        <p class="lm-oferta-texto">Ahora mismo [^\n]* no está en nuestras ofertas de la semana\.[^\n]*</p>\n', "", t)
     t = re.sub(r"      <p>Estos son los fallos más típicos con juegos como [^\n]*</p>\n", "", t)
+    # «En sencillo»: frases de plantilla que daban por publicados unos recomendados que no existen, o por buena cualquier
+    # gráfica cuando el juego no dice cuál pide
+    if not j.get("rec"):
+        t = re.sub(r"        <li><strong>Para ir fluido:</strong> con una <strong>[^<]*</strong> y [^<]* de RAM vas de sobra\.</li>\r?\n", "", t)
+        t = re.sub(r"        <li><strong>Para ir bien en alto a 1080p:</strong> (?:lo recomendado es|<strong>vale casi cualquier gráfica)[^\n]*</li>\r?\n", "", t)
+    if not C.se_sabe(j):
+        t = re.sub(r"(<li><strong>Para jugar en bajo:</strong> )<strong>vale casi cualquier gráfica</strong>, también muchas integradas, con",
+                   r"\1el juego no dice qué gráfica necesita; de memoria,", t)
     # preguntas frecuentes
     respuestas = {}
     for pregunta, texto in ((P1650.format(j["nombre"]), C.gtx1650(j)), (PINTEGRADA, C.integradas(j))):
@@ -182,10 +196,12 @@ def ficha(t, i, gratis):
 
 # ---------------------------------------------------------------- fichas de gráfica
 def grafica(t, nombre, clave, url):
-    antes, p, total = t, C.puntos()[clave], len(C.juegos())
+    antes, p = t, C.puntos()[clave]
     por = {k: [] for k in range(6)}
     for j in C.juegos().values():
-        por[C.nivel(j, p)].append(j)
+        if C.se_sabe(j, p):
+            por[C.nivel(j, p)].append(j)
+    total = sum(map(len, por.values()))  # los que no publican qué gráfica piden no cuentan
     for k, js in por.items():
         js.sort(key=lambda j: j["nombre"].lower())
         lis = "".join(f'<li><a href="{j["ficha"]}">{esc(j["nombre"])}</a></li>' for j in js)

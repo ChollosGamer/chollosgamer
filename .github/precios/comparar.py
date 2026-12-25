@@ -124,6 +124,8 @@ def nivel(j, p):
     rec = j["rec"]["g"] if j.get("rec") else mn * 2
     if p < mn * .9:
         return 0
+    if p < mn:  # un poco por debajo del mínimo: justito como mucho, aunque el recomendado sea igual que el mínimo
+        return 1
     if rec <= mn:
         return 3 if p < rec * 1.6 else 4 if p < rec * 2.4 else 5
     if p < rec * .95:
@@ -132,10 +134,16 @@ def nivel(j, p):
 
 
 def nivel_ficha(j, p):
-    """Como nivel(), pero sin pasar de «justito» si la gráfica rinde algo menos que la mínima (nivel() perdona un 10 %
-    y, cuando mínimo y recomendado son iguales, la daría por buena en alto)."""
-    n = nivel(j, p)
-    return min(n, 1) if p < j["min"]["g"] else n
+    """El nombre que usa precios.py. Ya es lo mismo que nivel(): la herramienta y las fichas cuentan igual."""
+    return nivel(j, p)
+
+
+def se_sabe(j, p=None):
+    """Falso si el juego no dice qué gráfica pide como mínimo («nose» en los datos) y la gráfica p no llega a la recomendada.
+    Lo mismo que nivelConocido() en js/lo-mueve.js: ahí no se afirma nada."""
+    if "g" not in j["min"].get("nose", ""):
+        return True
+    return bool(p and j.get("rec") and p >= j["rec"]["g"] * .95)
 
 
 def niveles(j):
@@ -242,6 +250,11 @@ def por_encima(i, valor, ids=None):
 def frases_requisitos(i, anos=None):
     """Lo que tiene de particular lo que pide este juego. Solo las frases que digan algo. anos: {id: año de salida en PC}."""
     j, out, total = juegos()[i], [], len(juegos())
+    if not se_sabe(j):
+        out.append("<strong>No publica qué gráfica necesita</strong> como mínimo, así que no lo comparamos con los demás juegos.")
+        if j["min"]["ram"] >= 12:
+            out.append(f"Ojo a la memoria: pide {gb(j['min']['ram'])} de RAM como mínimo.")
+        return out
     menos, mas, n = por_encima(i, lambda x: x["min"]["g"])
     pct = round(menos * 100 / n)
     if mas == 0:
@@ -289,7 +302,9 @@ def frases_requisitos(i, anos=None):
 
     mc, _, nc = por_encima(i, lambda x: x["min"]["c"])
     pc = round(mc * 100 / nc)
-    if pc - pct >= 25:
+    if "c" in j["min"].get("nose", ""):
+        pass  # sin procesador publicado no hay nada que comparar
+    elif pc - pct >= 25:
         out.append(f"Aprieta más al procesador que a la gráfica: pide más procesador que el {pc} % de los juegos, pero más gráfica que solo el {pct} %.")
     elif pct - pc >= 25:
         out.append(f"Aprieta más a la gráfica que al procesador: pide más gráfica que el {pct} % de los juegos, pero más procesador que solo el {pc} %.")
@@ -318,6 +333,8 @@ def lista_y(xs):
 
 def integradas(j):
     """Respuesta a «¿funciona en un portátil sin gráfica dedicada?» con las integradas de la herramienta."""
+    if not se_sabe(j):
+        return "No lo sabemos: el juego no publica qué gráfica necesita como mínimo."
     uhd, iris, amd = (nivel_ficha(j, puntos()[k]) for k in ("Intel UHD 620 / 630", "Intel Iris Xe", "AMD Radeon 780M"))
     if uhd >= 3:
         return f"Sí: hasta con una Intel UHD 620, de las más flojas, {VA[uhd]} a 1080p."
@@ -332,7 +349,11 @@ def integradas(j):
 
 def gtx1650(j):
     """Respuesta a «¿va en una GTX 1650?», con lo que pide el juego."""
+    if not se_sabe(j, puntos()["GTX 1650"]):
+        return "No lo sabemos: el juego no publica qué gráfica necesita como mínimo."
     n, mn = nivel_ficha(j, puntos()["GTX 1650"]), minimo(j)
+    if not j.get("rec") and n and puntos()["GTX 1650"] >= j["min"]["g"]:
+        return (f"Llega al mínimo ({mn}). El juego no publica recomendados; según nuestra estimación, {VA[n]} a 1080p.")
     rec = minimo(j, "rec") if j.get("rec") else None
     if n == 0:
         return f"No llega al mínimo oficial ({mn}). Puede que arranque, pero irá a tirones."
