@@ -6,7 +6,7 @@
   <title>Mi lista: avísame cuando bajen mis juegos</title>
   <meta name="description" content="Guarda los juegos de PC que quieres y mira de un vistazo cuáles han bajado de precio desde que los guardaste. Sin registrarte.">
   <!-- meta-comun -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://chollosgamer.goatcounter.com; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action https://buttondown.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://chollosgamer.goatcounter.com; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#0b1533">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -57,19 +57,6 @@
     <p class="ml-resumen" id="ml-resumen" aria-live="polite" hidden></p>
     <div class="ml-lista" id="ml-lista"></div>
     <p id="ml-vacia" hidden>Tu lista está vacía. Entra en <a href="/precios/">los precios de cualquier juego</a> y pulsa «Avísame cuando baje».</p>
-    <section class="ficha-bloque lm-explica" aria-labelledby="titulo-avisos">
-      <h2 class="titulo-seccion" id="titulo-avisos">¿Quieres el aviso en el móvil?</h2>
-      <p>Tu lista vive solo en este navegador. Si quieres recibir en el correo las mejores ofertas de la semana, apúntate al boletín (uno por semana, nada más).</p>
-      <form class="av-form" action="https://buttondown.com/api/emails/embed-subscribe/chollosgamer" method="post" target="_blank" rel="noopener">
-        <label for="av-lista-mail">Tu correo electrónico</label>
-        <input type="email" id="av-lista-mail" name="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com">
-        <input type="hidden" name="tag" value="boletin">
-        <label class="av-ok"><input type="checkbox" required> <span>Acepto recibir estos correos y la <a href="/legal/privacidad.html#avisos-correo">política de privacidad</a>. Puedo darme de baja en cualquier momento.</span></label>
-        <button type="submit" class="ml-boton">Quiero el boletín</button>
-        <p class="lm-nota">Te enviaremos un correo para confirmar tu dirección. Sin confirmar, no te escribimos.</p>
-      </form>
-      <p class="lm-nota"><a href="/avisos/">Más información sobre los avisos y el boletín</a></p>
-    </section>
   </main>
 
 
