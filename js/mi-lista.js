@@ -65,7 +65,7 @@
         else { estado = 'Sigue igual: ' + euros(f.ahora) + ' en ' + f.donde + '.'; }
       }
       var a = document.createElement('a'); a.href = '/precios/' + f.id + '/'; a.textContent = f.j.nombre;
-      var h = document.createElement('h3'); h.appendChild(a);
+      var h = document.createElement('h2'); h.appendChild(a);
       var p1 = document.createElement('p'); p1.className = clase; p1.textContent = estado;
       var p2 = document.createElement('p'); p2.className = 'ml-desde';
       p2.textContent = 'Cuando lo guardaste (' + f.j.fecha.split('-').reverse().join('/') + '): ' + euros(f.j.precio) + (f.rebaja ? '. Hoy Steam lo tiene al -' + f.rebaja + ' %.' : '.');

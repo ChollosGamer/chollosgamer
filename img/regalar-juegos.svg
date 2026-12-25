@@ -24,7 +24,7 @@
 <rect width="640" height="360" fill="url(#vin)"/>
 <g font-family="'Segoe UI', Roboto, Arial, sans-serif">
 <g filter="url(#tsh)"><rect x="36" y="70" width="113" height="34" rx="17" fill="#fde047"/>
-<text x="92" y="93" font-size="17" font-weight="900" fill="#0b1533" text-anchor="middle" letter-spacing=".5">NAVIDAD</text></g>
+<text x="92" y="93" font-size="17" font-weight="900" fill="#0b1533" text-anchor="middle" letter-spacing=".5">DIGITAL</text></g>
 <g filter="url(#tsh)" font-weight="900">
 <text x="34" y="175" font-size="62" fill="#fff">REGALA</text>
 <text x="34" y="238" font-size="62" fill="#fde047">JUEGOS</text></g>

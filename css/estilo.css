@@ -115,16 +115,15 @@ h1, h2, .titulo-seccion { letter-spacing: -.015em; }
 .categoria:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(30, 40, 80, .18); }
 .categoria .icono { font-size: 1.8rem; line-height: 1.2; }
 .categoria strong { font-size: 1.05rem; }
-.categoria small { opacity: .9; }
 .cat-precios { background: linear-gradient(135deg, #047857, #0f766e); }
 .cat-juegos { background: linear-gradient(135deg, #7c3aed, #4338ca); }
 .cat-requisitos { background: linear-gradient(135deg, #334155, #1e40af); }
-.cat-pc { background: linear-gradient(135deg, #1e3a8a, #0ea5e9); }
-.cat-gratis { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
-.cat-rebajas { background: linear-gradient(135deg, #f97316, #e11d48); }
-.cat-guias { background: linear-gradient(135deg, #16a34a, #0d9488); }
+.cat-pc { background: linear-gradient(135deg, #1e3a8a, #0369a1); }
+.cat-gratis { background: linear-gradient(135deg, #be185d, #7c3aed); }
+.cat-rebajas { background: linear-gradient(135deg, #c2410c, #be123c); }
+.cat-guias { background: linear-gradient(135deg, #15803d, #0f766e); }
 .cat-ps5 { background: linear-gradient(135deg, #1d4ed8, #312e81); }
-.cat-switch { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+.cat-switch { background: linear-gradient(135deg, #dc2626, #991b1b); }
 
 .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .filtro {
@@ -421,7 +420,7 @@ footer.pie { background: #080c1c; border-top: 2px solid var(--acento); }
 .precio-fila { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 8px; background: #0f1630; }
 .precio-tipo { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--texto-suave); }
 .precio { font-size: .95rem; color: var(--texto-suave); }
-.precio s { opacity: .8; }
+.precio s { opacity: .9; }
 .precio strong { font-size: 1.35rem; color: #fff; }
 .precio em { font-style: normal; font-weight: 800; color: #0b1533; background: #4ade80; padding: 1px 6px; border-radius: 4px; margin-left: 4px; }
 .precio-fila small { flex-basis: 100%; font-size: .8rem; color: var(--texto-suave); line-height: 1.45; }
@@ -847,7 +846,7 @@ footer.pie a.boton-whatsapp:hover, footer.pie a.boton-whatsapp:focus-visible { b
 /* Filtro «Para jugar con amigos» y etiqueta de multijugador en las ofertas */
 .filtro-amigos { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 16px; }
 .boton-amigos { background: var(--panel); color: var(--texto); border: 1px solid var(--borde); border-radius: 999px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; }
-.boton-amigos.activo { background: var(--acento, #ff7a1a); color: #fff; border-color: transparent; }
+.boton-amigos.activo { background: var(--acento, #ff7a1a); color: #0b1533; border-color: transparent; }
 .oferta.fuera-amigos { display: none !important; }
 .oferta-portada { position: relative; }
 .etiqueta-amigos { position: absolute; z-index: 3; left: 8px; bottom: 8px; background: rgba(10, 20, 35, .88); color: #fff; font-size: .78rem; font-weight: 600; padding: 4px 9px; border-radius: 999px; }
@@ -861,7 +860,7 @@ footer.pie a.boton-whatsapp:hover, footer.pie a.boton-whatsapp:focus-visible { b
 
 /* Tarjetas de guías cuya rebaja ya ha terminado */
 .aviso-terminada { margin: 0; font-weight: 700; color: #fb923c; }
-.oferta.terminada .precio-fila { opacity: .5; }
+.oferta.terminada .precio-fila { opacity: .8; }
 
 /* Recuadro de ofertas en las guías de errores */
 .recomendado { margin: 28px 0 0; padding: 14px 18px; border: 1px solid var(--borde); border-radius: 10px; background: var(--panel); }
@@ -891,3 +890,15 @@ footer.pie a.boton-whatsapp:hover, footer.pie a.boton-whatsapp:focus-visible { b
   .portada-busca .buscador-general { flex-wrap: nowrap; margin: 10px 0 6px; }
   .portada-busca .buscador-general input { flex: 1 1 0; min-width: 0; }
 }
+
+/* Accesibilidad: texto de ejemplo legible y foco visible en botones y campos.
+   clip-path y overflow: hidden recortan el contorno exterior: en esas formas va por dentro. */
+::placeholder { color: var(--texto-suave); opacity: 1; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #fb923c; outline-offset: 2px; }
+.boton:focus-visible { outline-color: #0b1533; outline-offset: -5px; }
+.boton-secundario:focus-visible { outline-color: #fb923c; }
+.tarjeta > a:focus-visible { outline-offset: -3px; }
+.categoria:focus-visible { outline-color: #fff; outline-offset: -6px; }
+.cabecera nav a.nav-destacado:focus-visible { outline-color: #0b1533; outline-offset: -4px; }
+/* Buscador y mi lista: los resultados llegan después; así el pie no salta al pintarlos */
+main:has(> #buscar-resultados), main:has(> #ml-lista) { min-height: 100vh; }

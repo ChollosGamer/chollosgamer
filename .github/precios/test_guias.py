@@ -356,5 +356,17 @@ class GuiasReales(unittest.TestCase):
                 self.assertEqual(re.findall(r"[^.]*(?:hasta el 4 de enero|ya están en marcha|terminan el 4 de enero|amigo invisible)[^.]*", visible), [])
 
 
+    def test_pasado_reyes_nada_se_presenta_como_navideno(self):
+        """Ni las guías ni las tarjetas que las enlazan conservan etiquetas o títulos de Navidad después del 6 de enero."""
+        for cuando in (ahora("2027-01-07"), ahora("2027-02-01")):
+            uno = self.rehacer(self.textos, self.sin_rebajas(cuando.date().isoformat()), cuando)[0]
+            for pagina, s in uno.items():
+                with self.subTest(pagina, cuando=cuando):
+                    cabeza = " ".join(re.findall(r'<title>.*?</title>|<h1.*?</h1>|<p class="meta">.*?</p>', s, re.S))
+                    tarjetas = " ".join(re.findall(r'<div class="tarjeta".*?</h2>', s, re.S))
+                    visible = re.sub(r"<[^>]+>", " ", cabeza + tarjetas)
+                    self.assertEqual(re.findall(r"[^\n]*(?:Navidad|Rebajas · Terror)[^\n]*", visible), [])
+
+
 if __name__ == "__main__":
     unittest.main()

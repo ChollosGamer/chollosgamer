@@ -2,7 +2,7 @@
  "_nota": [
   "Frases de la web que cambian solas al llegar una fecha: las aplica guias.py cada mañana, después de bajar los precios.",
   "pagina «*» = todas las guías, la portada, /pc/, /ps5/ y /switch/. {n} = un número cualquiera, que se conserva.",
-  "El texto viejo tiene que estar en la página letra por letra, y el nuevo no puede contener el viejo. test_guias.py lo comprueba."
+  "El texto viejo tiene que estar en la página letra por letra, y el nuevo no puede contener el viejo. Los cambios de una misma lista van en orden: primero el más concreto. test_guias.py lo comprueba."
  ],
  "cambios": [
   {
@@ -552,6 +552,102 @@
     [
      "PS Plus de diciembre, tarjetas",
      "PS Plus, tarjetas"
+    ]
+   ]
+  },
+  {
+   "pagina": "index.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "<span class=\"etiqueta etq-rebajas\">Rebajas · Terror</span>",
+     "<span class=\"etiqueta etq-guias\">Guía · Terror</span>"
+    ]
+   ]
+  },
+  {
+   "pagina": "pc/index.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "<span class=\"etiqueta etq-rebajas\">Rebajas · Terror</span>",
+     "<span class=\"etiqueta etq-guias\">Guía · Terror</span>"
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/index.html",
+   "desde": "2027-01-04T19:00:00+01:00",
+   "cambios": [
+    [
+     "<span class=\"etiqueta etq-rebajas\">Rebajas · Terror</span>",
+     "<span class=\"etiqueta etq-guias\">Guía · Terror</span>"
+    ]
+   ]
+  },
+  {
+   "pagina": "index.html",
+   "desde": "2027-01-07T00:00:00+01:00",
+   "cambios": [
+    [
+     "<span class=\"etiqueta etq-guias\">Guía · Navidad</span>\n            <h2><a href=\"articulos/regalar-juegos-digitales.html\">",
+     "<span class=\"etiqueta etq-guias\">Guía · Regalos</span>\n            <h2><a href=\"articulos/regalar-juegos-digitales.html\">"
+    ],
+    [
+     "<span class=\"etiqueta etq-guias\">Guía · Navidad</span>\n            <h2><a href=\"articulos/regalos-gamers-navidad.html\">",
+     "<span class=\"etiqueta etq-guias\">Guía · Regalos</span>\n            <h2><a href=\"articulos/regalos-gamers-navidad.html\">"
+    ],
+    [
+     "<span class=\"etiqueta etq-guias\">Guía · Navidad</span>",
+     "<span class=\"etiqueta etq-guias\">Guía · PC</span>"
+    ]
+   ]
+  },
+  {
+   "pagina": "articulos/index.html",
+   "desde": "2027-01-07T00:00:00+01:00",
+   "cambios": [
+    [
+     "<span class=\"etiqueta etq-guias\">Guía · Navidad</span>\n            <h2><a href=\"regalar-juegos-digitales.html\">",
+     "<span class=\"etiqueta etq-guias\">Guía · Regalos</span>\n            <h2><a href=\"regalar-juegos-digitales.html\">"
+    ],
+    [
+     "<span class=\"etiqueta etq-guias\">Guía · Navidad</span>\n            <h2><a href=\"regalos-gamers-navidad.html\">",
+     "<span class=\"etiqueta etq-guias\">Guía · Regalos</span>\n            <h2><a href=\"regalos-gamers-navidad.html\">"
+    ],
+    [
+     "<span class=\"etiqueta etq-guias\">Guía · Navidad</span>",
+     "<span class=\"etiqueta etq-guias\">Guía · PC</span>"
+    ]
+   ]
+  },
+  {
+   "pagina": "pc/index.html",
+   "desde": "2027-01-07T00:00:00+01:00",
+   "cambios": [
+    [
+     "<span class=\"etiqueta etq-guias\">Guía · Navidad</span>",
+     "<span class=\"etiqueta etq-guias\">Guía · PC</span>"
+    ]
+   ]
+  },
+  {
+   "pagina": "ps5/index.html",
+   "desde": "2027-01-07T00:00:00+01:00",
+   "cambios": [
+    [
+     "<span class=\"etiqueta etq-guias\">Guía · Navidad</span>",
+     "<span class=\"etiqueta etq-guias\">Guía · Regalos</span>"
+    ]
+   ]
+  },
+  {
+   "pagina": "switch/index.html",
+   "desde": "2027-01-07T00:00:00+01:00",
+   "cambios": [
+    [
+     "<span class=\"etiqueta etq-guias\">Guía · Navidad</span>",
+     "<span class=\"etiqueta etq-guias\">Guía · Regalos</span>"
     ]
    ]
   }
