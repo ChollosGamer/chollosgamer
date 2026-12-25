@@ -366,6 +366,9 @@ class GuiasReales(unittest.TestCase):
                     tarjetas = " ".join(re.findall(r'<div class="tarjeta".*?</h2>', s, re.S))
                     visible = re.sub(r"<[^>]+>", " ", cabeza + tarjetas)
                     self.assertEqual(re.findall(r"[^\n]*(?:Navidad|Rebajas · Terror)[^\n]*", visible), [])
+                    self.assertNotIn("portadas/juegos-pc-menos-10-euros", s)  # esa portada lleva escrito «Regalos de Navidad»
+                    for img in re.findall(r"img/portadas/juegos-pc-10-euros[^\"?]*", s):
+                        self.assertTrue(os.path.exists(os.path.join(P.RAIZ, img)), img)
 
 
 if __name__ == "__main__":
