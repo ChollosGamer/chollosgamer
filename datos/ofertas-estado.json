@@ -1,7 +1,7 @@
 {
- "comprobado": "2026-12-25T09:41+01:00",
+ "comprobado": "2026-12-26T08:36+01:00",
  "ofertas": 34,
- "con_avisos": 0,
+ "con_avisos": 2,
  "detalle": [
   {
    "juego": "Frostpunk 2",
@@ -117,8 +117,10 @@
    "web_ig": 489,
    "ig_url": "https://www.instant-gaming.com/es/2090-comprar-steam-dead-cells-pc-mac-juego-steam-europe-us-canada/",
    "hoy_steam": 1249,
-   "hoy_ig": 489,
-   "avisos": []
+   "hoy_ig": 479,
+   "avisos": [
+    "Instant Gaming: la web dice 4,89 € y hoy está a 4,79 €"
+   ]
   },
   {
    "juego": "Barotrauma",
@@ -341,8 +343,10 @@
    "web_ig": 289,
    "ig_url": "https://www.instant-gaming.com/es/8003-comprar-steam-celeste-pc-mac-juego-steam/",
    "hoy_steam": 474,
-   "hoy_ig": 289,
-   "avisos": []
+   "hoy_ig": 299,
+   "avisos": [
+    "Instant Gaming: la web dice 2,89 € y hoy está a 2,99 €"
+   ]
   },
   {
    "juego": "Kingdom Come: Deliverance II",
