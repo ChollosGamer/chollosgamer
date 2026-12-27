@@ -1,7 +1,7 @@
 {
- "comprobado": "2026-12-26T08:36+01:00",
+ "comprobado": "2026-12-27T08:36+01:00",
  "ofertas": 34,
- "con_avisos": 2,
+ "con_avisos": 3,
  "detalle": [
   {
    "juego": "Frostpunk 2",
@@ -224,7 +224,9 @@
    "ig_url": "https://www.instant-gaming.com/es/13688-comprar-steam-dredge-pc-juego-steam/",
    "hoy_steam": 999,
    "hoy_ig": 529,
-   "avisos": []
+   "avisos": [
+    "Instant Gaming: agotado"
+   ]
   },
   {
    "juego": "Monster Hunter Rise",
