@@ -1,7 +1,7 @@
 {
- "comprobado": "2026-12-28T09:54+01:00",
+ "comprobado": "2026-12-29T08:36+01:00",
  "ofertas": 34,
- "con_avisos": 4,
+ "con_avisos": 0,
  "detalle": [
   {
    "juego": "Frostpunk 2",
@@ -106,23 +106,6 @@
    "avisos": []
   },
   {
-   "juego": "Dead Cells",
-   "steam": 588650,
-   "caduca": "2027-01-04T19:00:00+01:00",
-   "paginas": [
-    "index.html",
-    "pc/index.html"
-   ],
-   "web_steam": 1249,
-   "web_ig": 489,
-   "ig_url": "https://www.instant-gaming.com/es/2090-comprar-steam-dead-cells-pc-mac-juego-steam-europe-us-canada/",
-   "hoy_steam": 1249,
-   "hoy_ig": 469,
-   "avisos": [
-    "Instant Gaming: la web dice 4,89 € y hoy está a 4,69 €"
-   ]
-  },
-  {
    "juego": "Barotrauma",
    "steam": 602960,
    "caduca": "2027-01-04T19:00:00+01:00",
@@ -135,6 +118,21 @@
    "ig_url": "https://www.instant-gaming.com/es/4793-comprar-steam-barotrauma-pc-mac-juego-steam/",
    "hoy_steam": 1749,
    "hoy_ig": 999,
+   "avisos": []
+  },
+  {
+   "juego": "Dead Cells",
+   "steam": 588650,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 1249,
+   "web_ig": 469,
+   "ig_url": "https://www.instant-gaming.com/es/2090-comprar-steam-dead-cells-pc-mac-juego-steam-europe-us-canada/",
+   "hoy_steam": 1249,
+   "hoy_ig": 469,
    "avisos": []
   },
   {
@@ -220,13 +218,10 @@
     "pc/index.html"
    ],
    "web_steam": 999,
-   "web_ig": 529,
-   "ig_url": "https://www.instant-gaming.com/es/13688-comprar-steam-dredge-pc-juego-steam/",
+   "web_ig": null,
+   "ig_url": null,
    "hoy_steam": 999,
-   "hoy_ig": 529,
-   "avisos": [
-    "Instant Gaming: agotado"
-   ]
+   "avisos": []
   },
   {
    "juego": "Monster Hunter Rise",
@@ -259,34 +254,6 @@
    "avisos": []
   },
   {
-   "juego": "Dave the Diver",
-   "steam": 1868140,
-   "caduca": "2027-01-04T19:00:00+01:00",
-   "paginas": [
-    "index.html",
-    "pc/index.html"
-   ],
-   "web_steam": 999,
-   "web_ig": null,
-   "ig_url": null,
-   "hoy_steam": 999,
-   "avisos": []
-  },
-  {
-   "juego": "Resident Evil 4",
-   "steam": 2050650,
-   "caduca": "2027-01-04T19:00:00+01:00",
-   "paginas": [
-    "index.html",
-    "pc/index.html"
-   ],
-   "web_steam": 999,
-   "web_ig": null,
-   "ig_url": null,
-   "hoy_steam": 999,
-   "avisos": []
-  },
-  {
    "juego": "Red Dead Redemption 2",
    "steam": 1174180,
    "caduca": "2027-01-04T19:00:00+01:00",
@@ -303,6 +270,20 @@
    "avisos": []
   },
   {
+   "juego": "Dave the Diver",
+   "steam": 1868140,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 999,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 999,
+   "avisos": []
+  },
+  {
    "juego": "Resident Evil Village",
    "steam": 1196590,
    "caduca": "2027-01-04T19:00:00+01:00",
@@ -312,13 +293,25 @@
     "minimos-historicos/index.html"
    ],
    "web_steam": 999,
-   "web_ig": 809,
+   "web_ig": 709,
    "ig_url": "https://www.instant-gaming.com/es/6329-comprar-steam-resident-evil-village-pc-steam/",
    "hoy_steam": 999,
    "hoy_ig": 709,
-   "avisos": [
-    "Instant Gaming: la web dice 8,09 € y hoy está a 7,09 €"
-   ]
+   "avisos": []
+  },
+  {
+   "juego": "Resident Evil 4",
+   "steam": 2050650,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 999,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 999,
+   "avisos": []
   },
   {
    "juego": "Resident Evil 2",
@@ -344,13 +337,11 @@
     "pc/index.html"
    ],
    "web_steam": 474,
-   "web_ig": 289,
+   "web_ig": 299,
    "ig_url": "https://www.instant-gaming.com/es/8003-comprar-steam-celeste-pc-mac-juego-steam/",
    "hoy_steam": 474,
    "hoy_ig": 299,
-   "avisos": [
-    "Instant Gaming: la web dice 2,89 € y hoy está a 2,99 €"
-   ]
+   "avisos": []
   },
   {
    "juego": "Kingdom Come: Deliverance II",
@@ -366,20 +357,6 @@
    "ig_url": "https://www.instant-gaming.com/es/8988-comprar-steam-kingdom-come-deliverance-ii-pc-steam/",
    "hoy_steam": 1799,
    "hoy_ig": 1669,
-   "avisos": []
-  },
-  {
-   "juego": "Stellaris",
-   "steam": 281990,
-   "caduca": "2027-01-04T19:00:00+01:00",
-   "paginas": [
-    "index.html",
-    "pc/index.html"
-   ],
-   "web_steam": 499,
-   "web_ig": null,
-   "ig_url": null,
-   "hoy_steam": 499,
    "avisos": []
   },
   {
@@ -441,20 +418,6 @@
    "avisos": []
   },
   {
-   "juego": "POSTAL 2",
-   "steam": 223470,
-   "caduca": "2027-01-04T19:00:00+01:00",
-   "paginas": [
-    "index.html",
-    "pc/index.html"
-   ],
-   "web_steam": 97,
-   "web_ig": null,
-   "ig_url": null,
-   "hoy_steam": 97,
-   "avisos": []
-  },
-  {
    "juego": "Detroit: Become Human",
    "steam": 1222140,
    "caduca": "2027-01-04T19:00:00+01:00",
@@ -480,6 +443,34 @@
    "web_ig": null,
    "ig_url": null,
    "hoy_steam": 147,
+   "avisos": []
+  },
+  {
+   "juego": "Stellaris",
+   "steam": 281990,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 499,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 499,
+   "avisos": []
+  },
+  {
+   "juego": "POSTAL 2",
+   "steam": 223470,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 97,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 97,
    "avisos": []
   },
   {
