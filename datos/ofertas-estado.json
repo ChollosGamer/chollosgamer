@@ -1,7 +1,7 @@
 {
- "comprobado": "2026-12-29T09:46+01:00",
+ "comprobado": "2026-12-30T08:38+01:00",
  "ofertas": 34,
- "con_avisos": 0,
+ "con_avisos": 3,
  "detalle": [
   {
    "juego": "Frostpunk 2",
@@ -106,6 +106,23 @@
    "avisos": []
   },
   {
+   "juego": "Dead Cells",
+   "steam": 588650,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 1249,
+   "web_ig": 469,
+   "ig_url": "https://www.instant-gaming.com/es/2090-comprar-steam-dead-cells-pc-mac-juego-steam-europe-us-canada/",
+   "hoy_steam": 1249,
+   "hoy_ig": 459,
+   "avisos": [
+    "Instant Gaming: la web dice 4,69 € y hoy está a 4,59 €"
+   ]
+  },
+  {
    "juego": "Barotrauma",
    "steam": 602960,
    "caduca": "2027-01-04T19:00:00+01:00",
@@ -118,21 +135,6 @@
    "ig_url": "https://www.instant-gaming.com/es/4793-comprar-steam-barotrauma-pc-mac-juego-steam/",
    "hoy_steam": 1749,
    "hoy_ig": 999,
-   "avisos": []
-  },
-  {
-   "juego": "Dead Cells",
-   "steam": 588650,
-   "caduca": "2027-01-04T19:00:00+01:00",
-   "paginas": [
-    "index.html",
-    "pc/index.html"
-   ],
-   "web_steam": 1249,
-   "web_ig": 469,
-   "ig_url": "https://www.instant-gaming.com/es/2090-comprar-steam-dead-cells-pc-mac-juego-steam-europe-us-canada/",
-   "hoy_steam": 1249,
-   "hoy_ig": 469,
    "avisos": []
   },
   {
@@ -251,7 +253,9 @@
    "ig_url": "https://www.instant-gaming.com/es/8877-comprar-steam-victoria-3-pc-mac-steam/",
    "hoy_steam": 1499,
    "hoy_ig": 1129,
-   "avisos": []
+   "avisos": [
+    "Instant Gaming: agotado"
+   ]
   },
   {
    "juego": "Red Dead Redemption 2",
@@ -373,6 +377,22 @@
    "ig_url": "https://www.instant-gaming.com/es/7072-comprar-steam-hogwarts-legacy-pc-juego-steam-europe-us-canada/",
    "hoy_steam": 599,
    "hoy_ig": 509,
+   "avisos": [
+    "Instant Gaming: agotado"
+   ]
+  },
+  {
+   "juego": "Disco Elysium",
+   "steam": 632470,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 379,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 379,
    "avisos": []
   },
   {
@@ -387,20 +407,6 @@
    "web_ig": null,
    "ig_url": null,
    "hoy_steam": 229,
-   "avisos": []
-  },
-  {
-   "juego": "Disco Elysium",
-   "steam": 632470,
-   "caduca": "2027-01-04T19:00:00+01:00",
-   "paginas": [
-    "index.html",
-    "pc/index.html"
-   ],
-   "web_steam": 379,
-   "web_ig": null,
-   "ig_url": null,
-   "hoy_steam": 379,
    "avisos": []
   },
   {
@@ -432,20 +438,6 @@
    "avisos": []
   },
   {
-   "juego": "Outlast",
-   "steam": 238320,
-   "caduca": "2027-01-04T19:00:00+01:00",
-   "paginas": [
-    "index.html",
-    "pc/index.html"
-   ],
-   "web_steam": 147,
-   "web_ig": null,
-   "ig_url": null,
-   "hoy_steam": 147,
-   "avisos": []
-  },
-  {
    "juego": "Stellaris",
    "steam": 281990,
    "caduca": "2027-01-04T19:00:00+01:00",
@@ -457,6 +449,20 @@
    "web_ig": null,
    "ig_url": null,
    "hoy_steam": 499,
+   "avisos": []
+  },
+  {
+   "juego": "Outlast",
+   "steam": 238320,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 147,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 147,
    "avisos": []
   },
   {
