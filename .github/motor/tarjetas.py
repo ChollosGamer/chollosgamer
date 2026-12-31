@@ -87,8 +87,23 @@ def caduca(tarjeta):
 
 def _total(fila):
     """Precio de reventa que se compara: el total pagando con tarjeta y, si no está, el «desde»."""
-    total = re.search(r'<span class="total-tarjeta">.*?</span>', fila, re.S)
-    return centimos(total.group(0)) if total else centimos(fila)
+    # Si el total lleva cuadrito de desglose (spans dentro), solo cuenta el texto de antes del cuadrito.
+    total = re.search(r'<span class="total-tarjeta[^"]*"[^>]*>(.*?)(?:<span class="desglose"|</span>)', fila, re.S)
+    return centimos(total.group(1)) if total else centimos(fila)
+
+
+def total_con_desglose(tienda, antes, cupon, porcentaje, comision):
+    """Total con tarjeta con cuadrito al pasar el cursor (móvil: tocar). Importes en céntimos.
+    antes = precio sin cupón; con cupón = antes × (1 − porcentaje/100); comisión = lo que suma el pago con tarjeta.
+    Solo para filas de tienda o reventa con cupón o comisión, nunca para tiendas oficiales."""
+    con_cupon = antes - round(antes * porcentaje / 100)
+    total = con_cupon + comision
+    return (f'<span class="total-tarjeta con-desglose" tabindex="0">Total pagando con tarjeta: <strong>desde {euros(total)}</strong> ({esc(tienda)})'
+            f'<span class="desglose" role="tooltip">'
+            f'<span>Precio antes del cupón <b>{euros(antes)}</b></span>'
+            f'<span class="d-menos">Con cupón {esc(cupon)} (−{porcentaje} %) <b>{euros(con_cupon)}</b></span>'
+            f'<span>Comisión de pago (Visa, Mastercard) <b>+{euros(comision)}</b></span>'
+            f'<span class="d-total">Total con tarjeta <b>{euros(total)}</b></span></span></span>')
 
 
 def _con_dia(atributos, contenido, visto):
