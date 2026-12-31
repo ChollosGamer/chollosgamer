@@ -281,5 +281,16 @@ class Pruebas(unittest.TestCase):
         self.assertIsNone(lo.oferta("4"))            # apuntado a mano: es el episodio 1
 
 
+class PruebasDesglose(unittest.TestCase):
+    def test_cuadrito_calcula_y_no_rompe_la_lectura(self):
+        h = T.total_con_desglose("K4G", 1622, "DEALSGG", 18, 177)
+        self.assertIn("<b>16,22 €</b>", h)
+        self.assertIn("<b>13,30 €</b>", h)
+        self.assertIn("<b>+1,77 €</b>", h)
+        self.assertIn("<strong>desde 15,07 €</strong>", h)
+        fila = f'<span class="precio">desde <strong>13,00 €</strong></span>\n{h}\n<small>x</small>'
+        self.assertEqual(T._total(fila), 1507)
+
+
 if __name__ == "__main__":
     unittest.main()
