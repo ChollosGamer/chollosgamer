@@ -1,7 +1,7 @@
 {
- "comprobado": "2026-12-31T09:44+01:00",
+ "comprobado": "2027-01-01T08:37+01:00",
  "ofertas": 34,
- "con_avisos": 3,
+ "con_avisos": 1,
  "detalle": [
   {
    "juego": "Frostpunk 2",
@@ -47,34 +47,6 @@
    "avisos": []
   },
   {
-   "juego": "Dying Light: The Beast",
-   "steam": 3008130,
-   "caduca": "2027-01-04T19:00:00+01:00",
-   "paginas": [
-    "index.html",
-    "pc/index.html"
-   ],
-   "web_steam": 2699,
-   "web_ig": null,
-   "ig_url": null,
-   "hoy_steam": 2699,
-   "avisos": []
-  },
-  {
-   "juego": "Street Fighter 6",
-   "steam": 1364780,
-   "caduca": "2027-01-04T19:00:00+01:00",
-   "paginas": [
-    "index.html",
-    "pc/index.html"
-   ],
-   "web_steam": 1999,
-   "web_ig": null,
-   "ig_url": null,
-   "hoy_steam": 1999,
-   "avisos": []
-  },
-  {
    "juego": "The Last of Us Parte I",
    "steam": 1888930,
    "caduca": "2027-01-04T19:00:00+01:00",
@@ -88,6 +60,20 @@
    "ig_url": "https://www.instant-gaming.com/es/13298-comprar-steam-the-last-of-us-part-i-pc-juego-steam-europe/",
    "hoy_steam": 2999,
    "hoy_ig": 2149,
+   "avisos": []
+  },
+  {
+   "juego": "Dying Light: The Beast",
+   "steam": 3008130,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 2699,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 2699,
    "avisos": []
   },
   {
@@ -106,6 +92,20 @@
    "avisos": []
   },
   {
+   "juego": "Street Fighter 6",
+   "steam": 1364780,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 1999,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 1999,
+   "avisos": []
+  },
+  {
    "juego": "Dead Cells",
    "steam": 588650,
    "caduca": "2027-01-04T19:00:00+01:00",
@@ -114,12 +114,12 @@
     "pc/index.html"
    ],
    "web_steam": 1249,
-   "web_ig": 469,
+   "web_ig": 439,
    "ig_url": "https://www.instant-gaming.com/es/2090-comprar-steam-dead-cells-pc-mac-juego-steam-europe-us-canada/",
    "hoy_steam": 1249,
-   "hoy_ig": 439,
+   "hoy_ig": 399,
    "avisos": [
-    "Instant Gaming: la web dice 4,69 € y hoy está a 4,39 €"
+    "Instant Gaming: la web dice 4,39 € y hoy está a 3,99 €"
    ]
   },
   {
@@ -198,17 +198,18 @@
    "avisos": []
   },
   {
-   "juego": "Borderlands 4",
-   "steam": 1285190,
+   "juego": "Monster Hunter Rise",
+   "steam": 1446780,
    "caduca": "2027-01-04T19:00:00+01:00",
    "paginas": [
     "index.html",
     "pc/index.html"
    ],
-   "web_steam": 2309,
-   "web_ig": null,
-   "ig_url": null,
-   "hoy_steam": 2309,
+   "web_steam": 799,
+   "web_ig": 369,
+   "ig_url": "https://www.instant-gaming.com/es/7893-comprar-steam-monster-hunter-rise-pc-juego-steam-europe/",
+   "hoy_steam": 799,
+   "hoy_ig": 369,
    "avisos": []
   },
   {
@@ -226,18 +227,17 @@
    "avisos": []
   },
   {
-   "juego": "Monster Hunter Rise",
-   "steam": 1446780,
+   "juego": "Borderlands 4",
+   "steam": 1285190,
    "caduca": "2027-01-04T19:00:00+01:00",
    "paginas": [
     "index.html",
     "pc/index.html"
    ],
-   "web_steam": 799,
-   "web_ig": 369,
-   "ig_url": "https://www.instant-gaming.com/es/7893-comprar-steam-monster-hunter-rise-pc-juego-steam-europe/",
-   "hoy_steam": 799,
-   "hoy_ig": 369,
+   "web_steam": 2309,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 2309,
    "avisos": []
   },
   {
@@ -249,13 +249,10 @@
     "pc/index.html"
    ],
    "web_steam": 1499,
-   "web_ig": 1129,
-   "ig_url": "https://www.instant-gaming.com/es/8877-comprar-steam-victoria-3-pc-mac-steam/",
+   "web_ig": null,
+   "ig_url": null,
    "hoy_steam": 1499,
-   "hoy_ig": 1249,
-   "avisos": [
-    "Instant Gaming: la web dice 11,29 € y hoy está a 12,49 €"
-   ]
+   "avisos": []
   },
   {
    "juego": "Red Dead Redemption 2",
@@ -364,24 +361,6 @@
    "avisos": []
   },
   {
-   "juego": "Hogwarts Legacy",
-   "steam": 990080,
-   "caduca": "2027-01-04T19:00:00+01:00",
-   "paginas": [
-    "index.html",
-    "pc/index.html",
-    "minimos-historicos/index.html"
-   ],
-   "web_steam": 599,
-   "web_ig": 509,
-   "ig_url": "https://www.instant-gaming.com/es/7072-comprar-steam-hogwarts-legacy-pc-juego-steam-europe-us-canada/",
-   "hoy_steam": 599,
-   "hoy_ig": 509,
-   "avisos": [
-    "Instant Gaming: agotado"
-   ]
-  },
-  {
    "juego": "Disco Elysium",
    "steam": 632470,
    "caduca": "2027-01-04T19:00:00+01:00",
@@ -393,6 +372,21 @@
    "web_ig": null,
    "ig_url": null,
    "hoy_steam": 379,
+   "avisos": []
+  },
+  {
+   "juego": "Hogwarts Legacy",
+   "steam": 990080,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html",
+    "minimos-historicos/index.html"
+   ],
+   "web_steam": 599,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 599,
    "avisos": []
   },
   {
@@ -424,20 +418,6 @@
    "avisos": []
   },
   {
-   "juego": "Detroit: Become Human",
-   "steam": 1222140,
-   "caduca": "2027-01-04T19:00:00+01:00",
-   "paginas": [
-    "index.html",
-    "pc/index.html"
-   ],
-   "web_steam": 399,
-   "web_ig": null,
-   "ig_url": null,
-   "hoy_steam": 399,
-   "avisos": []
-  },
-  {
    "juego": "Stellaris",
    "steam": 281990,
    "caduca": "2027-01-04T19:00:00+01:00",
@@ -449,6 +429,20 @@
    "web_ig": null,
    "ig_url": null,
    "hoy_steam": 499,
+   "avisos": []
+  },
+  {
+   "juego": "Detroit: Become Human",
+   "steam": 1222140,
+   "caduca": "2027-01-04T19:00:00+01:00",
+   "paginas": [
+    "index.html",
+    "pc/index.html"
+   ],
+   "web_steam": 399,
+   "web_ig": null,
+   "ig_url": null,
+   "hoy_steam": 399,
    "avisos": []
   },
   {
