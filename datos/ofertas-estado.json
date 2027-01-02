@@ -1,7 +1,7 @@
 {
- "comprobado": "2027-01-01T09:44+01:00",
+ "comprobado": "2027-01-02T08:35+01:00",
  "ofertas": 34,
- "con_avisos": 1,
+ "con_avisos": 3,
  "detalle": [
   {
    "juego": "Frostpunk 2",
@@ -119,7 +119,7 @@
    "hoy_steam": 1249,
    "hoy_ig": 399,
    "avisos": [
-    "Instant Gaming: la web dice 4,39 € y hoy está a 3,99 €"
+    "Instant Gaming: agotado"
    ]
   },
   {
@@ -297,8 +297,10 @@
    "web_ig": 709,
    "ig_url": "https://www.instant-gaming.com/es/6329-comprar-steam-resident-evil-village-pc-steam/",
    "hoy_steam": 999,
-   "hoy_ig": 709,
-   "avisos": []
+   "hoy_ig": 719,
+   "avisos": [
+    "Instant Gaming: la web dice 7,09 € y hoy está a 7,19 €"
+   ]
   },
   {
    "juego": "Resident Evil 4",
@@ -357,8 +359,10 @@
    "web_ig": 1669,
    "ig_url": "https://www.instant-gaming.com/es/8988-comprar-steam-kingdom-come-deliverance-ii-pc-steam/",
    "hoy_steam": 1799,
-   "hoy_ig": 1669,
-   "avisos": []
+   "hoy_ig": 1679,
+   "avisos": [
+    "Instant Gaming: la web dice 16,69 € y hoy está a 16,79 €"
+   ]
   },
   {
    "juego": "Disco Elysium",
