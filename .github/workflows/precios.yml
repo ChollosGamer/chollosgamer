@@ -94,7 +94,10 @@ jobs:
           if git diff --cached --quiet; then echo "Nada nuevo."; exit 0; fi
           git commit -q -m "Precios del $(TZ=Europe/Madrid date +%d/%m/%Y)"
           for i in 1 2 3; do
-            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            # Si otra ejecución de hoy (p. ej. la lanzada a mano y luego la programada) ya subió estas mismas páginas, hay choques:
+            # en un rebase «-X theirs» deja la versión recién generada aquí, que es la más nueva. Si aun así queda un choque, se aborta y se reintenta.
+            git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
             sleep 15
           done
           exit 1
